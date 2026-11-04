@@ -32,15 +32,15 @@ mdbook build ../research -d ../website/public/docs
 rm -rf public/docs/public
 
 # learner-theory's pages, served at /learner-theory/: the talk (the folder's
-# landing page), the explainer, and the two model pages they link to. They are
+# landing page), the explainer, the timeline, and the two model pages they link to. They are
 # plain HTML and JavaScript, copied as they are; the explainer's links to the
 # markdown docs are pointed at GitHub, which renders them.
 LT=public/learner-theory
 mkdir -p "$LT/experiments"
-cp -r ../learner-theory/talk ../learner-theory/explainer "$LT/"
+cp -r ../learner-theory/talk ../learner-theory/explainer ../learner-theory/timeline "$LT/"
 cp -r ../learner-theory/experiments/one-model ../learner-theory/experiments/playdough-city "$LT/experiments/"
 find "$LT" \( -name '*.test.mjs' -o -name 'README.md' -o -name 'serve.mjs' \) -delete
-rm -rf "$LT/talk/make" # the scripts that made the talk's pictures
+rm -rf "$LT/talk/make" "$LT/timeline/make" # the scripts that made the pictures and the dots
 sed -i -E 's#href="\.\./((docs/[^"]+|NEXT_STEPS)\.md)#href="https://github.com/libdither/libdither/blob/main/learner-theory/\1#g' "$LT/explainer/index.html"
 cat > "$LT/index.html" <<'EOF'
 <!doctype html>

@@ -1,0 +1,152 @@
+[
+ {
+  "id": "2026-10-07-cellular-automata",
+  "title": "Interaction nets on a cellular automaton",
+  "about": "disp's lattice runtime, iterated over three weeks"
+ },
+ {
+  "id": "2026-10-09-strands-prior-art",
+  "title": "Has the strands design been done before?",
+  "about": "prior art for interaction nets on cellular automata"
+ },
+ {
+  "id": "2026-10-09-chumsky-partial-programs",
+  "title": "Can a parser check partial programs?",
+  "about": "chumsky and valid continuations"
+ },
+ {
+  "id": "2026-10-09-llm-welfare",
+  "title": "A coherent philosophy of LLM welfare",
+  "about": "agent foundations and learner theory on whether to worry"
+ },
+ {
+  "id": "2026-10-12-metr-swarm",
+  "title": "Did METR's agents fail to individuate?",
+  "about": "checking a hypothesis against a METR report"
+ },
+ {
+  "id": "2026-10-13-near-and-dither",
+  "title": "Is NEAR coherent, given Dither?",
+  "about": "a blockchain against Dither's design"
+ },
+ {
+  "id": "2026-10-13-paper-concern",
+  "title": "How concerning is this paper?",
+  "about": "an arXiv result and whether training removes it"
+ },
+ {
+  "id": "2026-10-13-loose-yoneda",
+  "title": "A loose Yoneda theory for equipments",
+  "about": "a talk abstract, taught from what's familiar"
+ },
+ {
+  "id": "2026-10-14-logics-as-functions",
+  "title": "Logics as functions on programs",
+  "about": "why logic feels odd without computation"
+ },
+ {
+  "id": "2026-10-15-marx-and-george",
+  "title": "Marx and George",
+  "about": "did Marx judge capitalists morally, from the German"
+ },
+ {
+  "id": "2026-10-17-type-checkers-and-lob",
+  "title": "Type checkers and Löb's theorem",
+  "about": "what a figure means for disp"
+ },
+ {
+  "id": "2026-10-18-georgist-recessions",
+  "title": "Are recessions land speculation?",
+  "about": "a literature review and data analysis of the Georgist claim"
+ },
+ {
+  "id": "2026-10-19-world-models-and-doom",
+  "title": "World-model ability and AI doom",
+  "about": "does better world modelling raise risk"
+ },
+ {
+  "id": "2026-10-19-lob-via-lenses",
+  "title": "Löb's theorem via lenses in disp",
+  "about": "certificates, lenses and the floor"
+ },
+ {
+  "id": "2026-10-20-learning-rate-claim",
+  "title": "Scott's good/evil learning-rate claim",
+  "about": "power as not having to learn"
+ },
+ {
+  "id": "2026-10-23-type-theory-in-type-theory",
+  "title": "MIRI's type theory in type theory",
+  "about": "what the outputs mean for disp"
+ },
+ {
+  "id": "2026-10-27-quiet-vs-disp",
+  "title": "Quiet's design against disp's problems",
+  "about": "a messaging app's how-it-works page"
+ },
+ {
+  "id": "2026-10-27-evaluation-coherence",
+  "title": "Is disp's evaluation coherent?",
+  "about": "a review of five evaluation goals"
+ },
+ {
+  "id": "2026-10-27-ethereum-algorithm",
+  "title": "The algorithm that broke Ethereum",
+  "about": "reading the paper, the Lean proofs and the commentary"
+ },
+ {
+  "id": "2026-10-28-pientka",
+  "title": "Brigitte Pientka's work and disp",
+  "about": "contextual types and Beluga"
+ },
+ {
+  "id": "2026-10-30-collusion",
+  "title": "Vitalik on the limits of collusion",
+  "about": "mechanism design and empty cores"
+ },
+ {
+  "id": "2026-10-30-capital-and-unlearning",
+  "title": "Capital, unlearning and reversibility",
+  "about": "the lock-in model and forgetting at the churn rate"
+ },
+ {
+  "id": "2026-10-30-disp-problem-and-approach",
+  "title": "Explaining disp's problem and approach",
+  "about": "a history of how programs are checked"
+ },
+ {
+  "id": "2026-10-31-evaluation-substrate",
+  "title": "The evaluation substrate's history and flaws",
+  "about": "what disp's runtimes got wrong"
+ },
+ {
+  "id": "2026-11-01-claims-and-fuzzy-logic",
+  "title": "Claims in type theory and fuzzy logic",
+  "about": "claims over trees as truth values"
+ },
+ {
+  "id": "2026-11-02-neighborhood-semantics",
+  "title": "Understanding neighborhood semantics",
+  "about": "modal logic without Kripke frames"
+ },
+ {
+  "id": "2026-11-03-physical-ca-substrate",
+  "title": "A physical CA substrate paper",
+  "about": "comparing DendroNN with disp's lattice"
+ },
+ {
+  "id": "2026-11-03-weight-space-programming",
+  "title": "Programming in weight space",
+  "about": "weight-space programming against LoRAcles"
+ },
+ {
+  "id": "2026-11-03-patch-theory",
+  "title": "Pijul and categorical patch theory",
+  "about": "version control as category theory"
+ },
+ {
+  "id": "2026-11-03-interaction-nets-tree-calculus",
+  "title": "Interaction nets for tree calculus",
+  "about": "compiling tree calculus to a net"
+ }
+]

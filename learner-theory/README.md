@@ -25,7 +25,7 @@ It started from a video about height limits and urban sprawl, and grew one quest
 [`TRANSCRIPT.md`](TRANSCRIPT.md) tells that story, and [the talk](talk/) is a deck of memes, pictures and links for telling it in
 about 20 minutes, with what came before and after it (November 2026).
 
-The talk, the explainer and the model pages are published at
+The talk, the timeline, the explainer and the model pages are published at
 [dither.link/learner-theory](https://dither.link/learner-theory/).
 
 ## Reading order
@@ -59,6 +59,8 @@ The talk, the explainer and the model pages are published at
 | [`learners`](experiments/learners/) | Engine for learners as staged production economies, tested identities, a comparison of all settings, a market for a dense layer, one price for a mixture of experts | First pass: separate engines, no interactive page | 21 pass |
 | [`explainer`](explainer/) | An interactive walk through the ideas: seven sections, each a small live model (a race, a city on a line, the water level, a wrapping plain with its map, the brigade), in either reading | Complete | 5 pass |
 | [`talk`](talk/) | An 18-slide deck for a 20-minute talk on how this research developed, with what came before it (Dither's learning-loop docs) and after it (disp's physical runtime, a lock-in model, forgetting at the churn rate): memes, pictures from their sources, and screenshots linking into the repo | Complete | 3 pass |
+| [`timeline`](timeline/) | Every doc, page and research conversation from February to November 2026 on one zoomable WebGL timeline, coloured by kind | Complete | 3 pass |
+| [`threads`](threads/) | 30 research conversations from T3 Code (7 Oct on), exported as markdown with the Japanese reading aid put back into English | Complete | |
 
 ## Running it
 
@@ -101,6 +103,8 @@ Each experiment's README has its full details and run options.
 | `NEXT_STEPS.md` | Open gaps and how to close them |
 | `explainer/` | The interactive explainer: a page, its small models, and their tests |
 | `talk/` | The talk: slides, their pictures, and the scripts that made the memes, plots, equations and screenshots |
+| `timeline/` | The timeline page, its generated dots, and the scripts that gather them and export the conversations |
+| `threads/` | The exported conversations |
 | `WALKTHROUGH.md`, `walkthrough/` | The visual walkthrough, its images, and the scripts that make them |
 | `docs/` | Standalone explanations, readable without the code |
 | `experiments/` | The four experiments, each with its own README |
