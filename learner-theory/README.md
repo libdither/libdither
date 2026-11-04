@@ -22,7 +22,7 @@ example, signed and honestly reported; one auction price per expert rations capa
 bias but assigns credit worse; and three uses that each mind the next never settle.
 
 It started from a video about height limits and urban sprawl, and grew one question at a time.
-[`TRANSCRIPT.md`](TRANSCRIPT.md) tells that story, and [the talk](talk/) is a set of toys for telling it in
+[`TRANSCRIPT.md`](TRANSCRIPT.md) tells that story, and [the talk](talk/) is a deck of memes, pictures and links for telling it in
 about 20 minutes, with what came before and after it (November 2026).
 
 The talk, the explainer and the model pages are published at
@@ -58,7 +58,7 @@ The talk, the explainer and the model pages are published at
 | [`one-model`](experiments/one-model/) | One model drawn as an economy and as a neural network, thirteen settings, two solvers, a formal section, taxes, agglomeration, geography and technology, a predicted regime map with its black-hole line and onset time, 120 checked references | Mature prototype | 43 pass |
 | [`learners`](experiments/learners/) | Engine for learners as staged production economies, tested identities, a comparison of all settings, a market for a dense layer, one price for a mixture of experts | First pass: separate engines, no interactive page | 21 pass |
 | [`explainer`](explainer/) | An interactive walk through the ideas: seven sections, each a small live model (a race, a city on a line, the water level, a wrapping plain with its map, the brigade), in either reading | Complete | 5 pass |
-| [`talk`](talk/) | Fifteen toys for a 20-minute talk on how this research developed, with what came before it (Dither's learning-loop docs) and after it (disp's physical runtime, capital and unlearning, a lock-in model); talking points in the speaker notes | Complete | 11 pass |
+| [`talk`](talk/) | An 18-slide deck for a 20-minute talk on how this research developed, with what came before it (Dither's learning-loop docs) and after it (disp's physical runtime, a lock-in model, forgetting at the churn rate): memes, pictures from their sources, and screenshots linking into the repo | Complete | 3 pass |
 
 ## Running it
 
@@ -78,9 +78,9 @@ node --test experiments/one-model/model.test.mjs          # 43 tests, about 5 mi
 xdg-open explainer/index.html
 node --test explainer/explainer.test.mjs                  # 5 tests, about 10 s
 
-# the talk: open the file directly in a browser, no server needed (it uses ../explainer/engine.js)
+# the talk: open the file directly in a browser, no server needed
 xdg-open talk/index.html
-node --test talk/talk.test.mjs                            # 11 tests, about 1 s
+node --test talk/talk.test.mjs                            # 3 tests, under 1 s
 
 # learners
 node --test experiments/learners/learners.test.mjs        # 21 tests, about 6 s
@@ -100,7 +100,7 @@ Each experiment's README has its full details and run options.
 | `transcript/conversation.md` | The prompts and the assistant's answers, word for word |
 | `NEXT_STEPS.md` | Open gaps and how to close them |
 | `explainer/` | The interactive explainer: a page, its small models, and their tests |
-| `talk/` | The talk: slides, the models they run, the content they draw, and tests for the numbers they quote |
+| `talk/` | The talk: slides, their pictures, and the scripts that made the memes, plots, equations and screenshots |
 | `WALKTHROUGH.md`, `walkthrough/` | The visual walkthrough, its images, and the scripts that make them |
 | `docs/` | Standalone explanations, readable without the code |
 | `experiments/` | The four experiments, each with its own README |

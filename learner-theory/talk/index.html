@@ -1,400 +1,394 @@
 <!doctype html>
-<html lang="en" data-reading="city">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Learner theory</title>
-<meta name="description" content="Toys from five months of work on learner theory: land markets, neural nets and learners as price systems.">
+<title>What plays land in a neural network??</title>
+<meta name="description" content="Learner theory, September to November 2026: land markets, neural nets and learners as one kind of price system. A deck of pictures, memes and links into the repo.">
 <link rel="stylesheet" href="talk.css">
 </head>
 <body>
 
-<header class="bar">
-  <a class="brand" href="#start">Learner theory</a>
-  <span class="where" data-where></span>
-  <span class="timer" data-timer></span>
-  <span class="tools">
-    <button class="icon-btn" data-tool="overview" aria-pressed="false" title="All slides (O)">☰</button>
-    <button class="icon-btn" data-tool="theme" title="Light or dark">◐</button>
-  </span>
-</header>
+<!-- ============================================================ 1 -->
+<section class="slide" id="start" data-title="Start">
+  <h1 style="left:100px; top:290px; width:880px">What plays land in a neural network??</h1>
+  <p class="t dim" style="left:100px; top:455px; width:880px">learner theory, Sep–Nov 2026, and the Dither docs before it</p>
+  <p class="s" style="left:100px; top:510px"><a class="mono blue" href="https://dither.link/learner-theory/">dither.link/learner-theory</a> · zyansheep</p>
+  <figure style="left:1010px; top:70px; width:520px">
+    <a href="https://www.youtube.com/watch?v=-Qn4iZgQY8k"><img src="img/src-yt-playdough.webp" alt="Thumbnail of Lars Doucet's video"><figcaption>where it started: Lars Doucet, “Play-dough explains the American City” (2025) <span class="mono">youtube ↗</span></figcaption></a>
+  </figure>
+  <img src="img/meme-handshake.webp" alt="Epic handshake meme: cities and neural nets, one model two readings" style="left:1050px; top:450px; width:470px">
+  <figure style="left:110px; top:615px; width:240px; rotate:-4deg">
+    <a href="https://commons.wikimedia.org/wiki/File:Playdoh.jpg"><img src="img/src-playdoh.webp" alt="Play-Doh"><figcaption>the substrate</figcaption></a>
+  </figure>
+  <p class="s dim" style="left:100px; top:855px">← → or click to move · N for notes · F for full screen</p>
+  <div class="notes">
+    <p>Open the URL and click around while I talk. Pictures link to where they came from; screenshots link into the repo.</p>
+    <p>Mostly long chats with Claude; every correction is kept in the log.</p>
+  </div>
+</section>
 
-<nav class="overview" data-overview aria-label="All slides"><ol></ol></nav>
+<!-- ============================================================ 2 -->
+<section class="slide" id="timeline" data-title="Jun → Nov">
+  <h2>Jun → Nov 2026</h2>
+  <img src="img/plot-timeline.webp" alt="Timeline of the four threads of work" style="left:70px; top:115px; width:1000px">
+  <img src="img/meme-charlie.webp" alt="Charlie conspiracy meme: me explaining how a play-dough city leads to Löb's theorem" style="left:1110px; top:120px; width:420px">
+  <div class="t" style="left:80px; top:540px; width:720px; line-height:1.6">
+    <p><a href="https://github.com/libdither/libdither/tree/main/research/stack">Dither docs (“the stack”), Jun–Aug <span class="mono blue s">research/stack ↗</span></a></p>
+    <p><a href="https://github.com/libdither/libdither/blob/main/learner-theory/TRANSCRIPT.md">learner theory’s log, from Sep 24 <span class="mono blue s">TRANSCRIPT.md ↗</span></a></p>
+    <p><a href="https://github.com/libdither/disp/tree/main/research">disp’s research notes <span class="mono blue s">disp/research ↗</span></a></p>
+    <p><a href="https://github.com/libdither/libdither/tree/main/learner-theory">the whole folder <span class="mono blue s">learner-theory ↗</span></a></p>
+  </div>
+  <figure style="left:860px; top:520px; width:500px">
+    <a href="../explainer/index.html"><img src="img/shot-explainer.webp" alt="Screenshot of the explainer page"><figcaption>the explainer <span class="mono">dither.link/learner-theory/explainer ↗</span></figcaption></a>
+  </figure>
+  <div class="notes">
+    <p>Dither docs Jun 13 → Jul 5 (four rewrites around one learning loop). Learner theory Sep 24 → Oct 7, then Oct 30. disp all along.</p>
+    <p>Side threads if asked: valence as a price, recessions vs land booms, empty cores.</p>
+  </div>
+</section>
 
-<main class="deck">
+<!-- ============================================================ 3 -->
+<section class="slide" id="consensus" data-title="Copying the consensus">
+  <h2>Copying the consensus</h2>
+  <a href="https://github.com/libdither/libdither/blob/main/research/stack/05-immune.md#the-market-that-believes-itself" style="left:90px; top:120px; width:457px"><img src="img/math-consensus.svg" alt="p = λσ(κ(p − ½)) + (1 − λ)π" style="width:100%"></a>
+  <a href="https://github.com/libdither/libdither/blob/main/learner-theory/talk/make/plots.py" style="left:70px; top:190px; width:780px"><img src="img/plot-darkroom.webp" alt="Fixed points of the forecast against the copying weight λ (κ = 8, π = 0.3)" style="width:100%"></a>
+  <img src="img/meme-gru.webp" alt="Gru's plan meme: truth is the unique equilibrium" style="left:960px; top:95px; width:560px">
+  <figure style="left:880px; top:500px; width:680px">
+    <a href="https://github.com/libdither/libdither/blob/main/research/stack/05-immune.md#the-market-that-believes-itself"><img src="img/shot-stack-immune.webp" alt="Screenshot of the stack's chapter 5, with 'truth is the unique equilibrium' circled"><figcaption>the claim, in context <span class="mono">research/stack/05-immune.md ↗</span></figcaption></a>
+  </figure>
+  <div class="notes">
+    <p>From the Dither design docs (Jun–Aug): forecasters partly copy the consensus they're shown. κ = 8, honest π = 0.3.</p>
+    <p>The doc: below L = λκ/4 = 1 (λ = 0.5 here), truth is the unique equilibrium, "quality degrades smoothly as λ grows". Unique, yes; it's 0.22 at λ = 0.4, not 0.3. The second answer appears at λ ≈ 0.75, not at L = 1.</p>
+    <p>Fair objection: L &lt; 1 only promises one answer. With π = ½ this curve splits exactly at L = 1 and stays at π below it; "not π" and "not at L = 1" both come from π = 0.3. The doc's "degrades smoothly" concedes the drift.</p>
+    <p>Q: can we measure λ for models trained on their own outputs?</p>
+  </div>
+</section>
 
-<section class="slide title-slide" id="start" data-title="Learner theory" data-time="30">
-  <canvas class="bg" data-demo="titleplain" aria-hidden="true"></canvas>
-  <div class="hero">
-    <h1>Learner theory</h1>
-    <p class="url">dither.link/learner-theory</p>
-    <p class="byline">zyansheep · Nov 2026 · arrow keys or swipe</p>
+<!-- ============================================================ 4 -->
+<section class="slide" id="playdough" data-title="Play-dough">
+  <figure style="left:70px; top:60px; width:600px">
+    <a href="https://www.youtube.com/watch?v=-Qn4iZgQY8k"><img src="img/src-yt-playdough.webp" alt="Thumbnail of Lars Doucet's video"><figcaption>Sep 24: Lars Doucet, “Play-dough explains the American City” <span class="mono">youtube ↗</span></figcaption></a>
+  </figure>
+  <img src="img/meme-pigeon.webp" alt="Is this a pigeon meme: is this a neural network?" style="left:730px; top:60px; width:420px">
+  <figure style="left:70px; top:480px; width:560px">
+    <a href="../experiments/playdough-city/index.html"><img src="img/shot-playdough.webp" alt="Screenshot of the play-dough city page"><figcaption>the video's city as a standard city model <span class="mono">playdough-city ↗</span></figcaption></a>
+  </figure>
+  <table style="left:700px; top:560px; width:640px; font-size:26px">
+    <thead><tr><th>cap the height</th><th>and the city</th></tr></thead>
+    <tbody>
+      <tr><td>closed city</td><td>takes 45% more land</td></tr>
+      <tr><td>open city</td><td>doesn't spread; 35% leave</td></tr>
+    </tbody>
+  </table>
+  <div class="notes">
+    <p>First prompt: "does this video remind you at all of any particular phenomenon from machine learning?"</p>
+    <p>Standard city model (Alonso–Muth–Mills). A reviewer agent found 5 bugs in the first version.</p>
+    <p>Brain reading: parcel = neuron, rent = adaptation, height limit = firing-rate cap. A land value tax maps to nothing.</p>
+    <p>Q: a compute cap on a closed world: do labs sprawl or leave?</p>
+  </div>
+</section>
+
+<!-- ============================================================ 5 -->
+<section class="slide" id="land" data-title="What plays land?">
+  <h2>What plays land?</h2>
+  <figure style="left:70px; top:100px; width:820px">
+    <a href="https://github.com/libdither/libdither/blob/main/learner-theory/docs/2-what-plays-land-in-a-network.md#a-test-for-land"><img src="img/shot-doc-land.webp" alt="Screenshot of doc 2's six-property test and its verdicts, 'Meets all six' circled"><figcaption>six properties of land, and what fails them <span class="mono">docs/2-what-plays-land-in-a-network.md ↗</span></figcaption></a>
+  </figure>
+  <img src="img/meme-drake.webp" alt="Drake meme: gradient descent is a central planner, no; backprop's signals are Lagrange multipliers, yes" style="left:960px; top:90px; width:380px">
+  <figure style="left:1010px; top:520px; width:400px; rotate:2deg">
+    <a href="http://yann.lecun.com/exdb/publis/pdf/lecun-88.pdf"><img src="img/src-lecun88.webp" alt="First page of LeCun 1988"><figcaption>LeCun 1988: backprop's signals are Lagrange multipliers <span class="mono">pdf ↗</span></figcaption></a>
+  </figure>
+  <div class="notes">
+    <p>Claude first called gradient descent a central planner. I pushed back: it's an error propagator, and predictive coding does it locally.</p>
+    <p>LeCun had the multipliers in 1988, and Kelly's networks call them shadow prices. What doc 7 marks as new: an activation's price is a Samuelson sum, so activations are public goods. Weights are capital, so weight decay is depreciation.</p>
+    <p>901 adapting neurons matched the city model within 1–4%. Superposition came back later as land in shared (mixed) use.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 6 -->
+<section class="slide" id="multiplier" data-title="Prices are Lagrange multipliers">
+  <h2>Prices are Lagrange multipliers</h2>
+  <a href="https://github.com/libdither/libdither/blob/main/learner-theory/docs/7-the-common-core.md" style="left:90px; top:130px; width:539px"><img src="img/math-lagrangian.svg" alt="L = Σ f_i(x_i) + λᵀ(Σ A_i x_i − b)" style="width:100%"></a>
+  <figure style="left:90px; top:260px; width:600px">
+    <a href="../explainer/index.html#level"><img src="img/shot-explainer-level.webp" alt="Screenshot of the explainer's water level"><figcaption>rent is the depth, the water level is the price <span class="mono">explainer/#level ↗</span></figcaption></a>
+  </figure>
+  <img src="img/meme-samepicture.webp" alt="They're the same picture meme: rent and a Lagrange multiplier" style="left:760px; top:100px; width:370px">
+  <figure style="left:1180px; top:140px; width:370px; rotate:2deg">
+    <a href="https://doi.org/10.1057/palgrave.jors.2600523"><img src="img/src-kelly98.webp" alt="First page of Kelly, Maulloo and Tan 1998"><figcaption>networking got here before us: Kelly, Maulloo &amp; Tan 1998 <span class="mono">doi ↗</span></figcaption></a>
+  </figure>
+  <div class="notes">
+    <p>Fix the prices and the problem splits: each part sees its own cost plus the price.</p>
+    <p>The core is textbook. New here: the pairings and a few small derived results (doc 7, "what's textbook and what's new").</p>
+    <p>Q: where should the new part be?</p>
+  </div>
+</section>
+
+<!-- ============================================================ 7 -->
+<section class="slide" id="brigade" data-title="The bucket brigade">
+  <h2>The bucket brigade</h2>
+  <p class="label" style="left:70px; top:105px; width:430px">Credit assignment</p>
+  <figure style="left:70px; top:155px; width:430px">
+    <a href="https://commons.wikimedia.org/wiki/File:Men_working_a_bucket_brigade_along_the_Niukluk_River_to_put_out_a_fire,_Council,_Alaska,_circa_1907_(AL%2BCA_101).jpg"><img src="img/src-bucket.webp" alt="A bucket brigade in Council, Alaska, about 1907"><figcaption>Council, Alaska, c. 1907</figcaption></a>
+  </figure>
+  <figure style="left:560px; top:90px; width:380px">
+    <a href="https://github.com/libdither/libdither/blob/main/learner-theory/docs/5-learners-as-economies.md#from-a-hayek-economy-to-backprop"><img src="img/meme-brain.webp" alt="Expanding brain meme: rules bid for control, Vickrey with clones, bids pass down the chain, exact prices"><figcaption>the ladder, each step tested <span class="mono">docs/5 ↗</span></figcaption></a>
+  </figure>
+  <a href="https://github.com/libdither/libdither/blob/main/learner-theory/docs/6-derivations.md#9-the-bucket-brigade-is-td0" style="left:1010px; top:110px; width:240px"><img src="img/math-discount.svg" alt="γ = bid / (bid + tax)" style="width:100%"></a>
+  <p class="t blue" style="left:1270px; top:130px; width:280px">← the tax sets the discount</p>
+  <figure style="left:1000px; top:260px; width:530px; rotate:1.5deg">
+    <a href="https://doi.org/10.1007/BF00115009"><img src="img/src-sutton88.webp" alt="First page of Sutton 1988, with Holland's bucket brigade highlighted"><figcaption>Sutton 1988 already named it <span class="mono">doi ↗</span></figcaption></a>
+  </figure>
+  <div class="notes">
+    <p>A Hayek economy finds the best action at only 3–5 of 6 states. Vickrey + clones = Q-learning (Chang et al. 2020). Vickrey without clones leaks credit to the runner-up and settles about 3 of 8 points low, at a fixed point predicted before training (matched within 0.1). First price = SARSA.</p>
+    <p>After the brigade: drop the money, a TD critic; one broadcast scalar, REINFORCE; exact prices, backprop.</p>
+    <p>γ = bid/(bid + tax) derived here; haven't checked the classifier-system literature for it.</p>
+    <p>Q: where does a coalition of subagents sit on this ladder?</p>
+  </div>
+</section>
+
+<!-- ============================================================ 8 -->
+<section class="slide" id="prices" data-title="Hidden units need their own prices">
+  <h2>Hidden units need their own prices</h2>
+  <figure style="left:70px; top:100px; width:820px">
+    <a href="https://github.com/libdither/libdither/blob/main/learner-theory/docs/5-learners-as-economies.md#a-market-for-a-dense-layer"><img src="img/shot-doc-breaks.webp" alt="Screenshot of doc 5's dense-layer market, the 0.0077 loss circled"><figcaption>one dense layer, six ways to tell a hidden unit what it's worth <span class="mono">docs/5 · a market for a dense layer ↗</span></figcaption></a>
+  </figure>
+  <p class="t" style="left:70px; top:730px; width:820px"><a href="https://github.com/libdither/libdither/blob/main/learner-theory/docs/7-the-common-core.md#where-the-core-stops">multipliers need: one shared objective, price takers, rival or excludable goods, convexity <span class="mono blue s">docs/7 ↗</span></a></p>
+  <img src="img/meme-anakin.webp" alt="Anakin and Padme meme: each hidden unit just needs one price, right?" style="left:960px; top:90px; width:540px">
+  <div class="notes">
+    <p>Readout-only baseline 0.254. Voluntary payment: only the last layer learns (the public-good failure).</p>
+    <p>Averaged prices can't teach a feature (derivation 15): each example's forward pass has its own multipliers.</p>
+    <p>Q: for a market of AI agents, which condition goes first?</p>
+  </div>
+</section>
+
+<!-- ============================================================ 9 -->
+<section class="slide" id="ring" data-title="Three uses that never settle">
+  <h2>Three uses that never settle</h2>
+  <figure style="left:70px; top:110px; width:430px">
+    <a href="https://commons.wikimedia.org/wiki/File:Common_Side-blotched_Lizard_(Uta_stansburiana)_-_Flickr_-_GregTheBusker.jpg"><img src="img/src-lizard.webp" alt="A side-blotched lizard"><figcaption>side-blotched lizards play rock-paper-scissors (<span class="it">Sinervo &amp; Lively 1996</span>)</figcaption></a>
+  </figure>
+  <figure style="left:540px; top:110px; width:960px">
+    <a href="https://github.com/libdither/libdither/blob/main/learner-theory/WALKTHROUGH.md#three-uses-that-never-settle"><img src="img/fig-three-uses-motion.svg" alt="How much the loads move: the cyclic case stays near 1, the symmetric control falls to nothing"><figcaption>A minds B, B minds C, C minds A: it never stops moving <span class="mono">WALKTHROUGH.md ↗</span></figcaption></a>
+  </figure>
+  <a href="https://github.com/libdither/libdither/blob/main/learner-theory/docs/6-derivations.md#17-without-a-shared-potential" style="left:960px; top:600px; width:170px"><img src="img/math-nuisance.svg" alt="ν* = 2τ/(κx)" style="width:100%"></a>
+  <p class="t blue" style="left:1170px; top:615px; width:290px">predicted 0.116<br>saw 0.11–0.12</p>
+  <table style="left:70px; top:620px; width:760px">
+    <thead><tr><th>who minds whom</th><th>past ν*</th></tr></thead>
+    <tbody>
+      <tr><td>each minds the next</td><td class="blue">chases forever</td></tr>
+      <tr><td>each minds both others half as much</td><td class="orange">separates, settles</td></tr>
+      <tr><td>each minds the next, charged N + Nᵀ</td><td>settles</td></tr>
+    </tbody>
+  </table>
+  <div class="notes">
+    <p>The one-model page's mixed setting: a sheet of radius 12, 3 uses, shared rent. Charging what you cause (Pigou) makes the costs symmetric, and then there's a potential.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 10 -->
+<section class="slide" id="centre" data-title="A downtown nobody placed">
+  <h2>Oct 7: a downtown nobody placed</h2>
+  <figure style="left:70px; top:110px; width:170px">
+    <a href="https://commons.wikimedia.org/wiki/File:Johann_Heinrich_von_Th%C3%BCnen.png"><img src="img/src-thunen.webp" alt="Portrait of von Thünen"><figcaption>von Thünen, 1826: the town is given</figcaption></a>
+  </figure>
+  <img src="img/meme-always.webp" alt="Always has been meme: wait, the downtown is the output of other neurons?" style="left:280px; top:110px; width:620px">
+  <figure style="left:1190px; top:100px; width:330px">
+    <a href="https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg"><img src="img/src-m87.webp" alt="The Event Horizon Telescope's image of M87*"><figcaption>a black hole (EHT, M87*)</figcaption></a>
+  </figure>
+  <a href="https://github.com/libdither/libdither/blob/main/learner-theory/docs/6-derivations.md#22-past-the-map-the-black-holes-condition-a-saturating-gain-and-the-onset-time" style="left:1200px; top:490px; width:234px"><img src="img/math-blackhole.svg" alt="s > Z / (1 − e^(−1/ℓ))" style="width:100%"></a>
+  <figure style="left:70px; top:520px; width:820px">
+    <a href="https://github.com/libdither/libdither/blob/main/learner-theory/docs/6-derivations.md#22-past-the-map-the-black-holes-condition-a-saturating-gain-and-the-onset-time"><img src="img/shot-doc-blackhole.webp" alt="Screenshot of derivation 22, '18.1 at reach 1.25' circled"><figcaption>when one parcel holds everything <span class="mono">docs/6 §22 ↗</span></figcaption></a>
+  </figure>
+  <div class="notes">
+    <p>My pushback: "the downtown is the input, but that is the output of other neurons."</p>
+    <p>Arrivals gain from neighbours and get pushed by competitors. Kernel transforms predict where a flat plain first breaks: a bump at pull 2.0, predicted 1.72.</p>
+    <p>At pull 5 it's a 15–16 parcel cluster; my first "one tower" was the solver hopping.</p>
+    <p>To play with: explainer #centre (the wrapping plain), one-model page (towns, one centre, black hole).</p>
+    <p>Q: is a frontier lab a black hole or a saturated town?</p>
+  </div>
+</section>
+
+<!-- ============================================================ 11 -->
+<section class="slide" id="corrections" data-title="27 corrections">
+  <img src="img/meme-zerodays.webp" alt="Simpsons sign meme: 0 days without a correction, Sep 24 to Oct 7: 27 of them" style="left:70px; top:60px; width:540px">
+  <img src="img/meme-scooby.webp" alt="Scooby-Doo unmasking meme: the black hole at pull 5 was the solver hopping" style="left:660px; top:50px; width:300px">
+  <figure style="left:700px; top:520px; width:840px">
+    <a href="https://github.com/libdither/libdither/blob/main/learner-theory/TRANSCRIPT.md#corrections"><img src="img/shot-transcript.webp" alt="Screenshot of the corrections table"><figcaption>every claim made and later withdrawn <span class="mono">TRANSCRIPT.md#corrections ↗</span></figcaption></a>
+  </figure>
+  <div class="t" style="left:70px; top:470px; width:560px">
+    <p class="dim s">how they were caught</p>
+    <ol>
+      <li>predict the fixed point before running</li>
+      <li>two solvers have to agree</li>
+      <li>reviewer agents told to find errors</li>
+    </ol>
   </div>
   <div class="notes">
-    <ul>
-      <li>Open the URL, play while I talk. Interrupt whenever.</li>
-      <li>Jun–Nov, mostly long chats with Claude; every correction kept.</li>
-      <li>Background: towns that form on their own (slide 9).</li>
-    </ul>
+    <p>3 came from my pushback. No domain expert has reviewed any of it.</p>
+    <p>Citations: DOIs resolved, arXiv IDs checked. Each test was checked to fail when the claim is wrong.</p>
   </div>
 </section>
 
-<section class="slide" id="timeline" data-title="Timeline" data-time="60">
-  <p class="date">Jun–Nov</p>
-  <h2>Timeline</h2>
-  <div class="tl-wrap"><svg class="tl" data-demo="timeline" viewBox="0 0 1120 300" role="img" aria-label="Timeline, June to November 2026"></svg></div>
-  <p class="hint">big dots link to their slides</p>
+<!-- ============================================================ 12 -->
+<section class="slide" id="agents" data-title="Can an agent trust itself?">
+  <h2>Can an agent trust itself?</h2>
+  <a href="https://github.com/libdither/disp/blob/main/research/LOB_AND_CURRY.md" style="left:100px; top:140px; width:380px"><img src="img/math-lob.svg" alt="□(□P → P) → □P" style="width:100%"></a>
+  <p class="s dim" style="left:100px; top:200px">Löb, 1955</p>
+  <img src="img/meme-spiderman.webp" alt="Spider-Man pointing meme: an agent and its successor, I trust all your proofs" style="left:560px; top:100px; width:520px">
+  <figure style="left:1130px; top:100px; width:400px; rotate:-2deg">
+    <a href="https://intelligence.org/files/TilingAgentsDraft.pdf"><img src="img/src-tiling.webp" alt="First page of Tiling Agents"><figcaption>Yudkowsky &amp; Herreshoff 2013 <span class="mono">pdf ↗</span></figcaption></a>
+  </figure>
+  <figure style="left:70px; top:460px; width:820px">
+    <a href="https://github.com/libdither/disp/blob/main/research/LOB_AND_CURRY.md#1-the-answer-in-six-lines"><img src="img/shot-disp-lob.webp" alt="Screenshot of disp's Löb and Curry note, 'the same loop seen through a box' circled"><figcaption>Löb and Curry as programs <span class="mono">disp/research/LOB_AND_CURRY.md ↗</span></figcaption></a>
+  </figure>
+  <p class="s" style="left:960px; top:520px; width:520px"><a href="https://github.com/libdither/disp/blob/main/research/NATURE_OF_AGENTS.md">“No judge can judge itself exactly. What can it give up instead, and which give-up do the prices make cheapest?” <span class="mono blue">NATURE_OF_AGENTS.md ↗</span></a></p>
   <div class="notes">
-    <ul>
-      <li>Dither docs Jun 13 → Jul 5. Learner theory Sep 24 → Oct 7, then Oct 30. disp all along.</li>
-      <li>Side threads if asked: valence as a price, recessions vs land booms, LoRAs, empty cores.</li>
-    </ul>
+    <p>Trust all your own proofs and you prove anything (Curry). This restates known results (Löb, tiling agents); disp's note says so.</p>
+    <p>From an Oct 10 chat, not written up: when is a group one agent? Four dials: credit alignment, bandwidth ratio, shared priors, exit cost.</p>
+    <p>Q: for a successor, what counts as "smaller"?</p>
   </div>
 </section>
 
-<section class="slide" id="stack" data-title="Copying the consensus" data-time="75">
-  <div class="cols">
-    <div class="text">
-      <p class="date">Jun–Aug</p>
-      <h2>Copying the consensus</h2>
-      <ul class="points">
-        <li>Forecasters partly copy the shown consensus</li>
-        <li>Copy enough and two answers become stable</li>
-      </ul>
-    </div>
-    <figure class="demo" data-demo="darkroom">
-      <div class="controls">
-        <label class="ctl"><span class="name"><span>copying λ</span><output data-out="lambda"></output></span><input type="range" data-in="lambda" min="0" max="1" step="0.01" value="0.8"></label>
-      </div>
-      <canvas class="tall" data-cv="plot" aria-label="Forecasts against the shown consensus"></canvas>
-      <div class="readouts"><span class="verdict" data-ro="verdict"></span></div>
-    </figure>
-  </div>
+<!-- ============================================================ 13 -->
+<section class="slide" id="physics" data-title="Programs as physics">
+  <h2>Programs as physics</h2>
+  <img src="img/meme-everywhere.webp" alt="Buzz and Woody meme: copies, copies everywhere" style="left:70px; top:100px; width:480px">
+  <figure style="left:610px; top:110px; width:450px; rotate:2deg">
+    <a href="https://doi.org/10.1147/rd.53.0183"><img src="img/src-landauer61.webp" alt="First page of Landauer 1961"><figcaption>Landauer 1961 <span class="mono">doi ↗</span></figcaption></a>
+  </figure>
+  <a href="https://doi.org/10.1147/rd.53.0183" style="left:1110px; top:200px; width:439px"><img src="img/math-landauer.svg" alt="Q ≥ kT ln 2 per bit erased" style="width:100%"></a>
+  <figure style="left:70px; top:490px; width:820px">
+    <a href="https://github.com/libdither/disp/blob/main/research/LINEAR_TREE_NETS.md#1-the-answer"><img src="img/shot-disp-nets.webp" alt="Screenshot of disp's linear tree nets note, '31–37% of rewrites are duplicators' circled"><figcaption>where the copying comes from <span class="mono">LINEAR_TREE_NETS.md ↗</span></figcaption></a>
+  </figure>
+  <p class="s" style="left:960px; top:560px; width:520px"><a href="https://github.com/libdither/disp/blob/main/research/REVERSIBLE_PIPELINE.md">90–98% of erased pieces are copies <span class="mono blue">REVERSIBLE_PIPELINE.md ↗</span></a></p>
   <div class="notes">
-    <ul>
-      <li>From Dither's design docs (Jun–Aug), rewritten four times around one learning loop.</li>
-      <li>p = λ·σ(κ(p − ½)) + (1 − λ)·π, with κ = 8 and honest π = 0.3.</li>
-      <li>Second stable answer shows up near λ 0.75. Drag left: at λ 0.5 there's one answer, 0.19, still not 0.3. The docs say "truth is the unique equilibrium" below the cliff. Wrong.</li>
-      <li>Q: can we measure this for models trained on their own outputs?</li>
-    </ul>
+    <p>Experimental disp evaluator on a lattice: no addresses, thermal moves. A read-only code table cut copies to 7–14%, but it wasn't local, so it went.</p>
+    <p>Erased copies are free to un-copy. Running back is 10–12× slower, and the history it keeps is 2.4–8× the run's peak sites. Settling on an answer costs erasure.</p>
+    <p>My prompt in an Oct 12 chat (not in the repo): "something like physics, where many things are conceptually reversible, but often times not / you need energy to reverse them."</p>
   </div>
 </section>
 
-<section class="slide" id="playdough" data-title="Play-dough" data-time="75">
-  <div class="cols">
-    <div class="text">
-      <p class="date">Sep 24</p>
-      <h2>Play-dough</h2>
-      <ul class="points">
-        <li>Lars Doucet's play-dough video on height limits</li>
-        <li>Cap the height. Where does the floor space go?</li>
-      </ul>
-    </div>
-    <figure class="demo" data-demo="line">
-      <div class="controls">
-        <label class="ctl"><span class="name"><span><span class="r" data-c="height cap" data-n="firing-rate cap"></span></span><output data-out="cap"></output></span><input type="range" data-in="cap" min="0.3" max="1.2" step="0.01" value="1.2"></label>
-        <div class="btns">
-          <button class="btn" data-act="outside" aria-pressed="false"><span class="r" data-c="people can leave" data-n="inputs can be ignored"></span></button>
-          <span class="seg" role="group" aria-label="Reading"><button data-read="city" aria-pressed="true">city</button><button data-read="net" aria-pressed="false">brain</button></span>
-        </div>
-      </div>
-      <canvas class="tall" data-cv="city" aria-label="Floor space and rent along a line"></canvas>
-      <div class="readouts"><span data-ro="what"></span></div>
-    </figure>
-  </div>
+<!-- ============================================================ 14 -->
+<section class="slide" id="lockin" data-title="Lock-in">
+  <h2>Oct 30: lock-in</h2>
+  <a href="https://github.com/libdither/libdither/blob/main/learner-theory/talk/README.md#lock-in" style="left:80px; top:115px; width:442px"><img src="img/math-lockin.svg" alt="dS_i/dt = F a_i S_i^γ / Σ_j a_j S_j^γ − δ S_i + β" style="width:100%"></a>
+  <a href="https://github.com/libdither/libdither/blob/main/learner-theory/talk/README.md#lock-in" style="left:80px; top:245px; width:438px"><img src="img/math-gstar.svg" alt="γ* = (1 + βN/F)(1 + D/δ)/(1 − κ), where the even split breaks" style="width:100%"></a>
+  <a href="https://github.com/libdither/libdither/blob/main/learner-theory/talk/README.md#lock-in" style="left:560px; top:95px; width:800px"><img src="img/plot-entrant.webp" alt="An equal entrant's resting size against the floor, at grip 1.15" style="width:100%"></a>
+  <img src="img/meme-trade.webp" alt="Trade offer meme: I receive the whole flow, you receive a 5% floor" style="left:80px; top:380px; width:340px">
+  <figure style="left:1180px; top:680px; width:270px; rotate:-3deg">
+    <a href="https://commons.wikimedia.org/wiki/File:The_Sholes_%26_Glidden_Typewriter_of_1873.jpg"><img src="img/src-typewriter.webp" alt="The Sholes and Glidden typewriter of 1873"><figcaption>QWERTY, 1873 (<span class="it">David 1985</span>)</figcaption></a>
+  </figure>
   <div class="notes">
-    <ul>
-      <li>First prompt: does this remind you of anything in ML? (youtube.com/watch?v=-Qn4iZgQY8k)</li>
-      <li>Standard city model (Alonso–Muth–Mills). A reviewer agent found 5 bugs in the first version.</li>
-      <li>Full model: closed city +45% land; open city, no spread and 35% leave.</li>
-      <li>Brain switch: parcel = neuron, rent = adaptation, cap = firing-rate cap. A land value tax maps to nothing.</li>
-      <li>Q: compute cap on a closed world: sprawl across labs, or leave?</li>
-    </ul>
+    <p>The prompt ended: "It feels like there is something here. FIND IT".</p>
+    <p>Grip γ, rust δ, floor β, dividend κ, spillover D. γ* is where the even split breaks; it holds the thread's three lines as special cases; exact for this toy only. No spillover: the tax only sets the speed. Paying it back as a dividend moves the line.</p>
+    <p>The thread said 5% for an equal entrant at grip 1.15; that was a small-share approximation.</p>
   </div>
 </section>
 
-<section class="slide" id="planner" data-title="What plays land?" data-time="60">
-  <div class="cols">
-    <div class="text">
-      <p class="date">Sep 24</p>
-      <h2>What plays land?</h2>
-    </div>
-    <figure class="demo" data-demo="land">
-      <div class="props" data-props></div>
-      <div class="cards" data-cards></div>
-      <div class="readouts" data-why></div>
-    </figure>
-  </div>
+<!-- ============================================================ 15 -->
+<section class="slide" id="forget" data-title="Forget at the rate the world changes">
+  <h2>Forget at the rate the world changes</h2>
+  <a href="https://github.com/libdither/libdither/blob/main/learner-theory/talk/README.md#forgetting-at-the-churn-rate" style="left:70px; top:105px; width:760px"><img src="img/plot-forget.webp" alt="Growth against the forgetting rate for four churn rates" style="width:100%"></a>
+  <a href="https://github.com/libdither/libdither/blob/main/learner-theory/talk/README.md#forgetting-at-the-churn-rate" style="left:80px; top:660px; width:385px"><img src="img/math-fixedshare.svg" alt="w_i ← (1 − f) w_i r_i / Z + f / N" style="width:100%"></a>
+  <p class="s dim" style="left:80px; top:750px; width:600px"><a href="https://doi.org/10.1023/A:1007424614876">fixed share, Herbster &amp; Warmuth 1998 <span class="mono blue">doi ↗</span></a></p>
+  <figure style="left:1200px; top:110px; width:270px; rotate:3deg">
+    <a href="https://openlibrary.org/works/OL4977364W"><img src="img/src-deutsch.webp" alt="Cover of The Nerves of Government"><figcaption>Karl Deutsch, <span class="it">The Nerves of Government</span> (1963), p. 111</figcaption></a>
+  </figure>
+  <p class="it" style="left:700px; top:680px; width:840px; font-size:40px">power is “the ability to afford not to learn”</p>
   <div class="notes">
-    <ul>
-      <li>Claude first called gradient descent a central planner. I pushed back: it's an error propagator, and predictive coding does it locally.</li>
-      <li>LeCun 1988: backprop's signals are Lagrange multipliers. Reading them as prices is the step here.</li>
-      <li>Weights are capital, so weight decay is depreciation. On a 2D sheet you touch at most 6 neighbors, so closeness is scarce.</li>
-      <li>Latent dims fail "exclusive". Superposition came back later as land used in shared mode (mixed use).</li>
-      <li>901 adapting neurons match the city model within 1–4%.</li>
-    </ul>
+    <p>Fixed share is the lock-in model at grip 1 with the rust handed back evenly. Ten assets, 400,000 steps each.</p>
+    <p>Red rings: each churn's best rate on this half-decade grid, which is the churn. At 3% churn, forgetting at the churn rate grew 13× faster than forgetting at 10⁻⁶ (with no forgetting at all, growth goes negative after the first switch).</p>
+    <p>Q: does anything forget at the rate the world changes?</p>
   </div>
 </section>
 
-<section class="slide" id="multiplier" data-title="Prices as multipliers" data-time="60">
-  <div class="cols">
-    <div class="text">
-      <p class="date">Sep 26–Oct 1</p>
-      <h2>Prices as multipliers</h2>
-      <ul class="points">
-        <li>Fix the prices and the problem splits into parts</li>
-        <li>Each part sees its own cost plus the price</li>
-      </ul>
-    </div>
-    <figure class="demo" data-demo="water">
-      <div class="controls">
-        <label class="ctl"><span class="name"><span>households</span><output data-out="demand"></output></span><input type="range" data-in="demand" min="1" max="40" step="0.5" value="12"></label>
-      </div>
-      <canvas class="tall" data-cv="water" aria-label="The commute valley filled to a level"></canvas>
-      <div class="readouts"><span>price of one more household: <b data-ro="mu"></b></span></div>
-    </figure>
-  </div>
+<!-- ============================================================ 16 -->
+<section class="slide" id="predictions" data-title="Predictions for AI">
+  <h2>Predictions for AI</h2>
+  <table style="left:60px; top:115px; width:930px">
+    <thead><tr><th>prediction</th><th>it's wrong if</th></tr></thead>
+    <tbody>
+      <tr><td>progress comes in steps</td><td>growth stays smooth through three more compute doublings</td></tr>
+      <tr><td>rent moves to what doesn’t rust: powered land, grid, permits</td><td>chip margins keep beating the powered-land premium after supply catches up</td></tr>
+      <tr><td>leaders lock in once leaks slow</td><td>open models fall years behind while the leaders keep changing</td></tr>
+      <tr><td>upkeep and policing take a growing share</td><td>that share shrinks as agent fleets grow</td></tr>
+    </tbody>
+  </table>
+  <p class="s dim" style="left:60px; top:520px; width:900px"><a href="https://github.com/libdither/libdither/blob/main/learner-theory/talk/README.md#predictions">from the Oct 30 chat, not yet written up <span class="mono blue">talk/README.md ↗</span></a></p>
+  <img src="img/meme-changemymind.webp" alt="Change my mind meme: rent moves to whatever doesn't rust" style="left:1030px; top:100px; width:500px">
+  <figure style="left:1080px; top:520px; width:420px; rotate:-2deg">
+    <a href="https://arxiv.org/abs/2503.14499"><img src="img/src-metr.webp" alt="First page of METR's paper on task horizons"><figcaption>the step-or-smooth test: METR's task horizons <span class="mono">arXiv ↗</span></figcaption></a>
+  </figure>
   <div class="notes">
-    <ul>
-      <li>ℒ = Σ fᵢ(xᵢ) + λᵀ(Σ Aᵢxᵢ − b). Depth = rent, level μ = price of one more household.</li>
-      <li>The core is textbook: prices as Lagrange multipliers. New: the pairings and a few small derived results.</li>
-      <li>Networking got here first (Kelly's network utility maximization, 1997–98).</li>
-      <li>Q: where should the new part be?</li>
-    </ul>
+    <p>Growth runs until the slowest input binds. Watch closure: how much of AI's own upkeep AI does.</p>
+    <p>Oct 30 evidence (from the thread): METR horizon doubling every 131 days (the thread's post-2024 figure, unchecked; the paper's abstract says about 7 months; smooth so far, which counts against row 1); compute ×2 every 7 months; 5 hyperscalers hold 71%; N. Virginia land $6M vs $4M an acre with vs without power; open models 4 months behind.</p>
   </div>
 </section>
 
-<section class="slide" id="credit" data-title="The bucket brigade" data-time="75">
-  <div class="cols">
-    <div class="text">
-      <p class="date">Oct 1</p>
-      <h2>The bucket brigade</h2>
-      <ul class="points">
-        <li>One model from bidding markets down to backprop</li>
-        <li>The brigade's tax sets the discount</li>
-      </ul>
-    </div>
-    <figure class="demo" data-demo="brigade">
-      <div class="controls">
-        <label class="ctl"><span class="name"><span>tax</span><output data-out="tax"></output></span><input type="range" data-in="tax" min="0.01" max="0.5" step="0.01" value="0.1"></label>
-      </div>
-      <canvas class="tall" data-cv="brigade" aria-label="Rule strengths settling on discounted values"></canvas>
-      <div class="readouts"><span>discount γ = <b data-ro="gamma"></b></span></div>
-    </figure>
-  </div>
+<!-- ============================================================ 17 -->
+<section class="slide" id="questions" data-title="Questions">
+  <ol class="t" style="left:90px; top:150px; width:860px; font-size:32px; line-height:1.4">
+    <li>What plays land in a transformer?</li>
+    <li>Is a frontier lab a black hole or a saturated town?</li>
+    <li>When an agent hands off to a successor, what counts as its “smaller self”?</li>
+    <li>Does anything forget at the rate the world changes?</li>
+    <li>Which of these deserves a real paper?</li>
+  </ol>
+  <img src="img/meme-bernie.webp" alt="Bernie meme: I am once again asking what plays land in a transformer" style="left:1040px; top:120px; width:470px">
   <div class="notes">
-    <ul>
-      <li>Auction for control: Vickrey + clones = Q-learning (Chang et al. 2020). First price = SARSA, fixed point predicted before training, matched within 0.1.</li>
-      <li>Then the brigade = TD(0) (Sutton 1988); drop the money, a TD critic; one broadcast scalar, REINFORCE; exact prices, backprop.</li>
-      <li>Tax as the discount, γ = bid/(bid + tax): derived here. Haven't checked the classifier-system literature.</li>
-      <li>Minimal Hayek population only finds the best action at 3–5 of 6 states.</li>
-      <li>Q: where does a coalition of subagents sit?</li>
-    </ul>
+    <p>More if it's quiet: where does a coalition of subagents sit between the brigade and backprop? For a market of AI agents, which condition breaks first? Is settling on an answer always paid for in erasure? What would a dividend look like for the AI industry?</p>
   </div>
 </section>
 
-<section class="slide" id="stops" data-title="Where it breaks" data-time="75">
-  <div class="cols">
-    <div class="text">
-      <p class="date">Oct 1</p>
-      <h2>Where it breaks</h2>
-      <ul class="points">
-        <li>Needs one objective, price-takers, rival goods, convexity</li>
-        <li>Hidden units need prices that vary per example</li>
-      </ul>
-    </div>
-    <figure class="demo" data-demo="uses">
-      <div class="btns"><span class="seg" role="group" aria-label="Who minds whom"><button data-mode="cycle" aria-pressed="true">each minds the next</button><button data-mode="mutual" aria-pressed="false">all mind all</button><button data-mode="pigou" aria-pressed="false">each minds the next, charged</button></span></div>
-      <canvas class="tall" data-cv="ring" aria-label="Which use holds each site"></canvas>
-      <div class="readouts"><span class="verdict" data-ro="state"></span></div>
-    </figure>
+<!-- ============================================================ 18 -->
+<section class="slide" id="links" data-title="Everything linked">
+  <h2>Everything linked here</h2>
+  <div class="links" style="left:70px; top:105px; width:1460px; height:640px">
+    <h3>In the repos</h3>
+    <p><a href="../explainer/index.html">explainer</a> <span class="src">· dither.link</span></p>
+    <p><a href="../experiments/one-model/index.html">one model, two readings</a> <span class="src">· dither.link</span></p>
+    <p><a href="../experiments/playdough-city/index.html">play-dough city</a> <span class="src">· dither.link</span></p>
+    <p><a href="https://github.com/libdither/libdither/blob/main/learner-theory/TRANSCRIPT.md">TRANSCRIPT.md</a> <span class="src">· the log and its corrections</span></p>
+    <p><a href="https://github.com/libdither/libdither/blob/main/learner-theory/WALKTHROUGH.md">WALKTHROUGH.md</a> <span class="src">· pictures of the experiments</span></p>
+    <p><a href="https://github.com/libdither/libdither/blob/main/learner-theory/docs/2-what-plays-land-in-a-network.md">doc 2: what plays land</a></p>
+    <p><a href="https://github.com/libdither/libdither/blob/main/learner-theory/docs/5-learners-as-economies.md">doc 5: learners as economies</a></p>
+    <p><a href="https://github.com/libdither/libdither/blob/main/learner-theory/docs/6-derivations.md">doc 6: derivations</a></p>
+    <p><a href="https://github.com/libdither/libdither/blob/main/learner-theory/docs/7-the-common-core.md">doc 7: the common core</a></p>
+    <p><a href="https://github.com/libdither/libdither/blob/main/learner-theory/docs/references.md">references</a> <span class="src">· 120 + 38 checked sources</span></p>
+    <p><a href="https://github.com/libdither/libdither/blob/main/research/stack/05-immune.md">stack, chapter 5</a> <span class="src">· the consensus model</span></p>
+    <p><a href="https://github.com/libdither/disp/blob/main/research/LOB_AND_CURRY.md">disp: Löb and Curry</a></p>
+    <p><a href="https://github.com/libdither/disp/blob/main/research/NATURE_OF_AGENTS.md">disp: the nature of agents</a></p>
+    <p><a href="https://github.com/libdither/disp/blob/main/research/LINEAR_TREE_NETS.md">disp: linear tree nets</a></p>
+    <p><a href="https://github.com/libdither/disp/blob/main/research/REVERSIBLE_PIPELINE.md">disp: a reversible pipeline</a></p>
+    <p><a href="https://github.com/libdither/libdither/blob/main/learner-theory/talk/README.md">talk/README.md</a> <span class="src">· the Oct 30 models</span></p>
+    <h3>Papers and talks</h3>
+    <p><a href="https://www.youtube.com/watch?v=-Qn4iZgQY8k">Doucet 2025, the play-dough video</a></p>
+    <p><a href="http://yann.lecun.com/exdb/publis/pdf/lecun-88.pdf">LeCun 1988, backprop's framework</a></p>
+    <p><a href="https://doi.org/10.1057/palgrave.jors.2600523">Kelly, Maulloo &amp; Tan 1998</a></p>
+    <p><a href="https://doi.org/10.1007/BF00115009">Sutton 1988, temporal differences</a></p>
+    <p><a href="https://arxiv.org/abs/2007.02382">Chang et al. 2020, decentralized RL</a></p>
+    <p><a href="https://doi.org/10.1038/380240a0">Sinervo &amp; Lively 1996, the lizards</a></p>
+    <p><a href="https://doi.org/10.1147/rd.53.0183">Landauer 1961</a></p>
+    <p><a href="https://intelligence.org/files/TilingAgentsDraft.pdf">Yudkowsky &amp; Herreshoff 2013, tiling agents</a></p>
+    <p><a href="https://doi.org/10.2307/2234208">Arthur 1989, lock-in</a></p>
+    <p><a href="https://www.jstor.org/stable/1805621">David 1985, QWERTY</a></p>
+    <p><a href="https://doi.org/10.1023/A:1007424614876">Herbster &amp; Warmuth 1998, fixed share</a></p>
+    <p><a href="https://openlibrary.org/works/OL4977364W">Deutsch 1963, The Nerves of Government</a></p>
+    <p><a href="https://arxiv.org/abs/2503.14499">METR 2025, task horizons</a></p>
+    <h3>Pictures</h3>
+    <p>photos from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>; each links to its file page</p>
+    <p>meme templates from <a href="https://imgflip.com/memetemplates">imgflip</a>, captions ours</p>
+    <p>plots, equations, memes and screenshots: <a href="https://github.com/libdither/libdither/tree/main/learner-theory/talk/make">talk/make</a></p>
+    <p>the style: <a href="https://www.youtube.com/channel/UC6_J0wZdqcoRVs0Mck922SQ">Sheafification of G</a></p>
   </div>
-  <div class="notes">
-    <ul>
-      <li>Dense layer losses: honest per-example prices 0.0077, access sold at true value 0.020, node perturbation 0.061, averaged prices 0.21, voluntary payment 0.27 (only the last layer learns).</li>
-      <li>Ring: 24 sites, 3 uses, shared rent, nuisance ν = 0.2. The cycle chases forever; all-mind-all separates and stops; charging what you cause (N + Nᵀ) stops the cycle.</li>
-      <li>Both break at ν = 2τ/(κx): predicted 0.116, saw 0.11–0.12. Like rock-paper-scissors in ecology, minus the space.</li>
-      <li>Q: for a market of AI agents, which condition goes first?</li>
-    </ul>
-  </div>
+  <p class="s dim" style="left:70px; top:790px; width:900px">Made with Claude. Not reviewed by an expert.</p>
+  <p class="merci" style="left:1150px; top:780px">Merci d'avoir regardé !</p>
+  <div class="notes"><p>Everything above is clickable.</p></div>
 </section>
 
-<section class="slide" id="centre" data-title="A downtown nobody placed" data-time="75">
-  <div class="cols">
-    <div class="text">
-      <p class="date">Oct 7</p>
-      <h2>A downtown nobody placed</h2>
-      <ul class="points">
-        <li>Every model so far pinned the downtown</li>
-        <li>Arrivals gain from neighbors, get pushed by competitors</li>
-      </ul>
-    </div>
-    <figure class="demo" data-demo="plain">
-      <div class="btns"><button class="btn" data-preset="centre">one center</button><button class="btn" data-preset="towns">four towns</button><button class="btn" data-preset="hole">black hole</button></div>
-      <canvas class="square" data-cv="plain" aria-label="Load on a plain that wraps around"></canvas>
-      <div class="readouts"><span data-ro="status"></span></div>
-    </figure>
-  </div>
-  <div class="notes">
-    <ul>
-      <li>My critique: "the downtown is the input, but that is the output of other neurons."</li>
-      <li>Kernel transforms predict where a flat plain first breaks: bump at pull 2.0, predicted 1.72.</li>
-      <li>Black hole: s &gt; Z/(1 − e^(−1/ℓ)) = 18 at reach 1.25. At pull 5 it's a 15–16 parcel cluster; my first "one tower" was the solver hopping.</li>
-      <li>Coast city: 42% stays on the coast if what it built is worth living on, 14% if not.</li>
-      <li>Q: frontier lab, black hole or saturated town?</li>
-    </ul>
-  </div>
-</section>
-
-<section class="slide" id="corrections" data-title="27 corrections" data-time="60">
-  <div class="cols">
-    <div class="text">
-      <p class="date">Sep 24–Oct 7</p>
-      <h2>27 corrections</h2>
-      <ul class="points">
-        <li>Predict the fixed point before running</li>
-        <li>Two solvers have to agree</li>
-        <li>Reviewer agents told to find errors</li>
-      </ul>
-    </div>
-    <div class="quiz" data-demo="quiz">
-      <div class="score" data-score></div>
-      <div class="cards" data-quiz></div>
-    </div>
-  </div>
-  <div class="notes">
-    <ul>
-      <li>All 27 in TRANSCRIPT.md. Three came from my pushback.</li>
-      <li>Citations: DOIs resolved, arXiv IDs checked. Each test was checked to fail when the claim is wrong.</li>
-      <li>No domain expert has reviewed any of it.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="slide" id="agents" data-title="Can an agent trust itself?" data-time="75">
-  <div class="cols">
-    <div class="text">
-      <p class="date">Oct 10–17</p>
-      <h2>Can an agent trust itself?</h2>
-      <ul class="points">
-        <li>Trust all your own proofs and you prove anything</li>
-      </ul>
-    </div>
-    <figure class="demo" data-demo="claims">
-      <p class="claim">claim: f(n) is a natural number for every n</p>
-      <div class="btns" data-fns></div>
-      <div class="controls"><label class="ctl"><span class="name"><span>search depth</span><output data-out="budget"></output></span><input type="range" data-in="budget" min="1" max="20" step="1" value="5"></label></div>
-      <div class="btns"><button class="btn" data-act="search">search</button><button class="btn" data-act="prove">prove by induction</button><button class="btn" data-act="self" aria-pressed="false">trust yourself</button></div>
-      <div class="verdict-box" data-verdict>pick an f</div>
-    </figure>
-  </div>
-  <div class="notes">
-    <ul>
-      <li>Oct 10 chat: when is a group one agent? Four dials: credit alignment, bandwidth ratio, shared priors, exit cost.</li>
-      <li>disp note, Oct 14: no judge can judge itself exactly, so what does it give up?</li>
-      <li>Toy: search only refutes. Induction assumes the claim at the smaller k. "Trust yourself" assumes it outright, and false claims prove too (Curry).</li>
-      <li>This restates known results (Löb, tiling agents); disp's note says so.</li>
-      <li>Q: for a successor, what counts as "smaller"?</li>
-    </ul>
-  </div>
-</section>
-
-<section class="slide" id="physics" data-title="Programs as physics" data-time="60">
-  <div class="cols">
-    <div class="text">
-      <p class="date">Oct</p>
-      <h2>Programs as physics</h2>
-      <ul class="points">
-        <li>Copies were a third of the rewrites</li>
-        <li>Settling on an answer costs erasure</li>
-      </ul>
-    </div>
-    <figure class="demo" data-demo="basins">
-      <div class="btns"><span class="seg" role="group" aria-label="Rule"><button data-mode="perm" aria-pressed="true">reversible</button><button data-mode="merge" aria-pressed="false">forgetful</button></span><button class="btn" data-act="step">step</button></div>
-      <canvas class="tall" data-cv="graph" aria-label="Sixteen states and where each goes"></canvas>
-      <div class="readouts"><span>heat ≥ <b data-ro="heat"></b> kT ln 2</span></div>
-    </figure>
-  </div>
-  <div class="notes">
-    <ul>
-      <li>Experimental disp evaluator on a lattice: no addresses, thermal moves.</li>
-      <li>Copies 31–37% of rewrites. A read-only code table cut that to 7–14%, but it wasn't local, so it went.</li>
-      <li>90–98% of erased pieces are copies, free to un-copy. Running back: ~8–13× the program in records, 10–12× slower.</li>
-      <li>My prompt (Oct 12): "something like physics, where many things are conceptually reversible, but often times not / you need energy to reverse them."</li>
-      <li>Toy: a permutation never settles; merging 16 states into 2 erases 3 bits.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="slide" id="capital" data-title="Lock-in" data-time="90">
-  <div class="cols">
-    <div class="text">
-      <p class="date">Oct 30</p>
-      <h2>Lock-in</h2>
-      <ul class="points">
-        <li>Does a holding tax stop a takeover?</li>
-      </ul>
-    </div>
-    <figure class="demo" data-demo="stocks">
-      <div class="controls">
-        <label class="ctl"><span class="name"><span>holding tax δ</span><output data-out="rust"></output></span><input type="range" data-in="rust" min="0.005" max="0.06" step="0.001" value="0.02"></label>
-        <label class="ctl"><span class="name"><span>paid back as dividend</span><output data-out="handBack"></output></span><input type="range" data-in="handBack" min="0" max="0.8" step="0.01" value="0"></label>
-      </div>
-      <canvas class="tall" data-cv="shares" aria-label="Five sites' shares of the stock over time"></canvas>
-      <div class="readouts"><span class="verdict" data-ro="verdict"></span></div>
-    </figure>
-  </div>
-  <div class="notes">
-    <ul>
-      <li>Prompt ended: "It feels like there is something here. FIND IT".</li>
-      <li>dSᵢ/dt = F·aᵢSᵢ^γ / Σⱼ aⱼSⱼ^γ − δSᵢ + β. Grip γ 1.5, floor β 0.05, 5 sites.</li>
-      <li>Even split breaks at γ* = (1 + βN/F)(1 + D/δ)/(1 − κ). No spillover → the tax only sets the speed (faint line = last run); paying it back moves the line.</li>
-      <li>Thresholds are exact for this toy only.</li>
-      <li>Equal entrant at grip 1.15 draws level only from a 7.5% floor. Fixed share at 3% churn: forgetting at the churn rate grew 13× faster than never forgetting.</li>
-      <li>Karl Deutsch (The Nerves of Government, 1963): power is "the ability to afford not to learn".</li>
-    </ul>
-  </div>
-</section>
-
-<section class="slide" id="predictions" data-title="Predictions for AI" data-time="60">
-  <div class="cols">
-    <div class="text">
-      <p class="date">Oct 30</p>
-      <h2>Predictions for AI</h2>
-      <p class="hint">tap a card to see what would prove it wrong</p>
-    </div>
-    <div class="cards flips" data-demo="predictions"></div>
-  </div>
-  <div class="notes">
-    <ul>
-      <li>Growth runs until the slowest input binds. Watch closure: how much of AI's own upkeep AI does.</li>
-      <li>Oct 30 evidence: METR horizon doubling every 131 days (smooth so far, which counts against card 1); compute ×2 every 7 months; 5 hyperscalers hold 71%; N. Virginia land $6M vs $4M an acre with vs without power; open models 4 months behind; Anthropic says &gt;80% of its merged code is by Claude (self-reported).</li>
-    </ul>
-  </div>
-</section>
-
-<section class="slide" id="discuss" data-title="Questions" data-time="60">
-  <h2>Questions</h2>
-  <div class="roulette" data-roulette></div>
-  <div class="btns"><button class="btn" data-act="shuffle">another</button></div>
-  <p class="links">
-    <a href="../explainer/index.html">explainer</a> ·
-    <a href="../experiments/one-model/index.html">one model, two readings</a> ·
-    <a href="https://github.com/libdither/libdither/tree/main/learner-theory">research folder and log</a>
-  </p>
-  <p class="foot">Made with Claude. Not reviewed by an expert.</p>
-  <div class="notes"><ul><li>Rest of the call.</li></ul></div>
-</section>
-
-</main>
-
-<div class="navbtns"><button data-nav="prev" aria-label="Previous slide">←</button><button data-nav="next" aria-label="Next slide">→</button></div>
-<div class="progress" data-progress></div>
-
-<script src="../explainer/engine.js"></script>
-<script src="models.js"></script>
-<script src="data.js"></script>
+<div id="notes"></div>
+<div class="where"></div>
 <script src="deck.js"></script>
-<script src="demos.js"></script>
 </body>
 </html>

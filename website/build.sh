@@ -40,6 +40,7 @@ mkdir -p "$LT/experiments"
 cp -r ../learner-theory/talk ../learner-theory/explainer "$LT/"
 cp -r ../learner-theory/experiments/one-model ../learner-theory/experiments/playdough-city "$LT/experiments/"
 find "$LT" \( -name '*.test.mjs' -o -name 'README.md' -o -name 'serve.mjs' \) -delete
+rm -rf "$LT/talk/make" # the scripts that made the talk's pictures
 sed -i -E 's#href="\.\./((docs/[^"]+|NEXT_STEPS)\.md)#href="https://github.com/libdither/libdither/blob/main/learner-theory/\1#g' "$LT/explainer/index.html"
 cat > "$LT/index.html" <<'EOF'
 <!doctype html>
