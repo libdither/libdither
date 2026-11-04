@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en" data-reading="both">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learner theory: five months of prices, cities, brains and heat</title>
+<meta name="description" content="An interactive talk: how learner theory (land markets, neural networks and learners as one kind of price system) developed between June and November 2026, what it ran into, and the questions it opened.">
+<link rel="stylesheet" href="talk.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="#start">Learner theory</a>
+  <span class="where" data-where></span>
+  <span class="timer" data-timer title="Time since the timer started, against the slides' budget"></span>
+  <span class="tools">
+    <span class="seg hide-narrow" role="group" aria-label="Read the models as">
+      <button data-reading="city" aria-pressed="false" title="Read every model as a city">City</button>
+      <button data-reading="net" aria-pressed="false" title="Read every model as a brain">Brain</button>
+      <button data-reading="both" aria-pressed="true" title="Show both readings">Both</button>
+    </span>
+    <button class="icon-btn" data-tool="overview" aria-pressed="false" title="Every slide (O)">☰</button>
+    <button class="icon-btn hide-narrow" data-tool="notes" aria-pressed="false" title="Speaker notes (N)">Notes</button>
+    <button class="icon-btn hide-narrow" data-tool="timer" aria-pressed="false" title="Timer (T)">⏱</button>
+    <button class="icon-btn" data-tool="theme" title="Light or dark">◐</button>
+  </span>
+</header>
+
+<nav class="overview" data-overview aria-label="Every slide"><ol></ol></nav>
+
+<main class="deck">
+
+<!-- ================================================================== 0 -->
+<section class="slide title-slide" id="start" data-title="Learner theory" data-time="30">
+  <canvas class="bg" data-demo="titleplain" aria-hidden="true"></canvas>
+  <div class="hero">
+    <p class="kicker">A talk for a group call · November 2026</p>
+    <h1>Learner theory: five months of prices, cities, brains and heat</h1>
+    <p class="lede">How one question, <i>what plays the role of land in a neural network?</i>, became the claim that land markets, neural networks and learning algorithms are one kind of price system. What that claim ran into, and where the same question went next: agents that judge themselves, capital that has to be unlearned, and one model of what systems capture.</p>
+    <div class="howto">
+      <div><b>Play along</b>Open <span class="mono">dither.link/learner-theory</span> on your own device. Every slide has something to drag or a guess to make.</div>
+      <div><b>Move around</b><kbd>←</kbd> <kbd>→</kbd>, a swipe, or the buttons at the bottom right. <kbd>O</kbd> lists every slide.</div>
+      <div><b>Argue</b>Each slide ends with questions, and the last slide shuffles all of them.</div>
+      <div><b>Two readings</b>Words with a dotted underline read as a city, a brain, or both: switch with <i>City · Brain · Both</i> in the top bar.</div>
+    </div>
+    <p class="foot">The picture is live: a plain where each <span class="r" data-c="household" data-n="spike"></span> gains from being near the others, and a <span class="r" data-c="downtown" data-n="bump of activity"></span> forms that nobody placed. It is the model on slide 10.</p>
+  </div>
+  <div class="notes">30 s. Say what this is: a walk through about five months of work, most of it done in long conversations with Claude, with the corrections kept. Ask people to open the page themselves; the URL is on screen. The rule for the call: interrupt at any slide with a question.</div>
+</section>
+
+<!-- ================================================================== 1 -->
+<section class="slide" id="timeline" data-title="Five months on one page" data-time="60">
+  <p class="kicker"><span class="date">June → November 2026</span> · the map</p>
+  <h2>Five months, four threads, one question</h2>
+  <p class="lede">What makes a system learn, and what does learning cost? It came up in the design of a decentralized network, in a toy city, in a programming language’s runtime and in side questions. Click any dot; the big ones have slides.</p>
+  <div class="tl-wrap"><svg class="tl" data-demo="timeline" viewBox="0 0 1120 330" role="img" aria-label="Timeline of the work from June to November 2026"></svg></div>
+  <div class="tl-card" data-tl-card><span class="d">How to read it</span><h3>Four lanes</h3><p class="small">Society as a learner: Dither’s design docs, June to August. Prices: learner theory, from 24 September. Programs as physics: disp, a language whose runtime became a physical model. Side questions: one-off threads that fed the others.</p></div>
+  <div class="discuss"><h4>Discuss</h4><ul><li>Which of these threads would you prune, and which deserves a real paper?</li></ul></div>
+  <div class="notes">60 s. The arc: June–August the Dither design docs got reorganised around a learning loop. Learner theory started on 24 Sep from a YouTube video and ran two intense weeks. In parallel disp went from type theory to physics. On 30 Oct the threads met (capital, unlearning, reversibility). Don’t read the dots; invite people to click around during the next few slides.</div>
+</section>
+
+<!-- ================================================================== 2 -->
+<section class="slide" id="stack" data-title="Before: a chat app that became an organism" data-time="75">
+  <p class="kicker"><span class="date">13 June – 4 August</span> · before learner theory</p>
+  <h2>Before: a chat app that became an organism</h2>
+  <div class="cols">
+    <div class="text">
+      <p>Dither’s design notes (“the Decentralization Stack”) went through four versions in three weeks. The first put a prediction market at the root. The second said “there is no single root”. The fourth was organised by one learning loop, run at every scale from one node to the whole network:</p>
+      <ul>
+        <li><b>The loop:</b> spend resources to reduce uncertainty until you are confident enough to act, where “confident enough” scales with the stakes.</li>
+        <li><b>The move:</b> couple with others when the surplus beats the cost.</li>
+        <li><b>Three speeds:</b> the market updates posteriors, governance refines priors, evolution iterates hyperpriors.</li>
+      </ul>
+      <p class="pull">“Every payment is a verified marginal reduction in an identified stakeholder’s convex expected loss, relative to the shared reference.” <span class="muted small">(the stack’s Alignment Invariant)</span></p>
+      <p class="small muted"><span class="tag ai">AI-drafted</span> The stack’s sentences were drafted by Claude and are marked so on the site; the core ideas and the critiques that drove each rewrite (the protocols-as-priors reframe among them) were the human’s. Its section on reflexivity, in the immune-system chapter, gives the demo on the right.</p>
+      <div class="poll" data-poll="darkroom-truth" data-answer="1">
+        <div class="q">Below the cliff (L &lt; 1) the forecasts have exactly one equilibrium. Is it the honest estimate π (what the stack calls the truth)?</div>
+        <div class="choices"><button>Yes</button><button>Not necessarily</button></div>
+        <div class="reveal">Not necessarily. Set λ = 0.5, κ = 4, π = 0.1: L = 0.5, one equilibrium, and it sits at 0.15. The stack page says “truth is the unique equilibrium” below the cliff; only the uniqueness holds. Unique and stable is not the same as true.</div>
+      </div>
+    </div>
+    <figure class="demo" data-demo="darkroom">
+      <div class="demo-title">The dark room: forecasts that defer to the consensus <span class="hint">click the plot to start elsewhere</span></div>
+      <div class="controls">
+        <label class="ctl"><span class="name"><span>Deference λ</span><output data-out="lambda"></output></span><input type="range" data-in="lambda" min="0" max="1" step="0.01" value="0.8"></label>
+        <label class="ctl"><span class="name"><span>Herding κ</span><output data-out="kappa"></output></span><input type="range" data-in="kappa" min="0" max="20" step="0.1" value="8"></label>
+        <label class="ctl"><span class="name"><span>Honest estimate π</span><output data-out="pi"></output></span><input type="range" data-in="pi" min="0" max="1" step="0.01" value="0.3"></label>
+      </div>
+      <canvas class="tall" data-cv="plot" aria-label="Fixed points of the forecast map"></canvas>
+      <div class="readouts"><span>L = λκ/4 = <b data-ro="L"></b></span><span>equilibria: <b data-ro="fps"></b></span><span class="verdict" data-ro="verdict"></span></div>
+      <figcaption>Forecasts settle where <i>p</i> = λ·<i>g</i>(<i>p</i>) + (1 − λ)·π, with <i>g</i>(<i>p</i>) = σ(κ(<i>p</i> − ½)) the pull of the displayed consensus and π the honest posterior given the evidence. Filled dots attract, hollow ones repel; the orange path is the consensus updating from where you clicked. Above L = 1 there can be “fiction equilibria”: which one you get depends on where the consensus started. The stack’s levers (blind resolution, coupling to reality) lower λ.</figcaption>
+    </figure>
+  </div>
+  <div class="discuss"><h4>Discuss</h4><ul><li>Can we measure a deference slope like L for models trained on feedback that their own outputs shape?</li><li>The stack says an echo chamber is, epistemically, a single agent. Are a thousand copies of one model one voice?</li></ul></div>
+  <div class="notes">75 s. Point: the “learning loop” framing came before learner theory, in the design of Dither’s markets and governance. Show the dark room: drag λ up past L = 1 and click the plot low and high to land on different equilibria. Then the poll: uniqueness is not truth, and the AI-drafted page overclaimed it.</div>
+</section>
+
+<!-- ================================================================== 3 -->
+<section class="slide" id="playdough" data-title="It started with play-dough" data-time="75">
+  <p class="kicker"><span class="date">24 September</span> · learner theory begins</p>
+  <h2>It started with play-dough</h2>
+  <div class="cols">
+    <div class="text">
+      <div class="prompt"><span class="who">The first prompt</span>does this video remind you at all of any particular phenomenon from machine learning? <a href="https://www.youtube.com/watch?v=-Qn4iZgQY8k">youtube.com/watch?v=-Qn4iZgQY8k</a></div>
+      <p>In Lars Doucet’s <i>Play-dough explains the American City</i>, a fixed lump of dough (demand) spreads onto farmland when a lid (height limits) presses on it. The first answer: probability mass has to go somewhere, as in a softmax. The first thing built: a standard city model (Alonso–Muth–Mills, with the cost of building tall fitted to Ahlfeldt &amp; McMillen 2018) to score the video’s claim honestly, with the video’s two hidden assumptions on their own dials.</p>
+      <div class="poll" data-poll="lid" data-answer="2">
+        <div class="q">Put a height limit on a city. Where does the squeezed-out floor space go?</div>
+        <div class="choices"><button>Outward: the city sprawls</button><button>Away: people leave</button><button>It depends on one other thing</button></div>
+        <div class="reveal">It depends on whether people can leave. In a closed city the lid spreads the city (+45% land in the full model, and “it has to go somewhere” is nearly exact: only about 6% goes unbuilt). In an open city it doesn’t spread at all, and 35% leave. Try both on the right.</div>
+      </div>
+    </div>
+    <figure class="demo" data-demo="line">
+      <div class="demo-title"><span>A <span class="r" data-c="city" data-n="sheet of neurons"></span> on a line</span> <span class="hint">drag the lid down</span></div>
+      <div class="controls">
+        <label class="ctl"><span class="name"><span><span class="r" data-c="Height limit" data-n="Rate cap"></span></span><output data-out="cap"></output></span><input type="range" data-in="cap" min="0.3" max="1.2" step="0.01" value="1.2"></label>
+        <div class="btns"><button class="btn" data-act="outside" aria-pressed="false"><span class="r" data-c="People can leave" data-n="Inputs can be ignored"></span></button><button class="btn" data-act="reset">Restart</button></div>
+      </div>
+      <canvas class="tall" data-cv="city" aria-label="Floor space and rent along the line"></canvas>
+      <div class="legend"><span style="--c: var(--blue)"><span class="r" data-c="floor space" data-n="firing rate"></span></span><span class="line" style="--c: var(--orange)"><span class="r" data-c="rent (plus the lid’s price)" data-n="adaptation (plus the cap’s)"></span></span><span class="line" style="--c: var(--muted)"><span class="r" data-c="commute" data-n="wiring"></span></span></div>
+      <div class="readouts"><span><span class="r" data-c="parcels in use" data-n="neurons active"></span>: <b data-ro="used"></b></span><span>vs. no lid: <b data-ro="spread"></b></span><span><span class="r" data-c="leaving" data-n="inputs ignored"></span>: <b data-ro="leaving"></b></span></div>
+      <figcaption>Each <span class="r" data-c="household" data-n="input"></span> picks a <span class="r" data-c="parcel" data-n="neuron"></span> by a softmax over <span class="r" data-c="commute plus rent" data-n="wiring plus adaptation"></span>. A capped <span class="r" data-c="parcel" data-n="neuron"></span> gains a second price, the shadow price of the lid. The explainer’s model (<a href="../explainer/index.html">explainer §2</a>; <a href="https://github.com/libdither/libdither/blob/main/learner-theory/docs/1-height-limits-and-sprawl.md">doc 1</a>).</figcaption>
+    </figure>
+  </div>
+  <div class="discuss"><h4>Discuss</h4><ul><li>A compute cap on a closed world: does capability sprawl across many smaller labs, or does it leave? What is AI’s “outside option”?</li></ul></div>
+  <div class="notes">75 s. Run the poll first, then drag the lid down with “people can leave” off (parcels in use climb), then on (people leave instead). Other numbers if asked: the downtown spike is real but reaches 13.5–21 stories, not supertall; the free-market city is a smooth, mostly low-rise mound. An independent reviewer agent found five bugs and about ten overstatements in the first version.</div>
+</section>
+
+<!-- ================================================================== 4 -->
+<section class="slide" id="planner" data-title="Not a central planner" data-time="60">
+  <p class="kicker"><span class="date">24 September</span> · the correction that set the direction</p>
+  <h2>“Gradient descent is <i>not</i> a central planner”</h2>
+  <div class="cols wide-left">
+    <div class="text">
+      <p>The first analogies were loose: weight decay as a land tax, gradient descent as a central planner. Then the pushback:</p>
+      <div class="prompt big"><span class="who">The pushback (excerpt)</span>gradient descent is *not* a central planner, it is a top-down error propagator. […] And there are more decentralized alternatives to gradient descent (predictive coding) that still manage to do the same things. […] could we narrow it even further and make the latent analogy work better by thinking of land as like a 2-3d latent space compared to the very high dimensional latent spaces […]?</div>
+      <p>It was right, and textbook: backprop’s signals are Lagrange multipliers (LeCun 1988), shadow prices that each unit combines with what only it knows, which is Hayek’s description of a market. Predictive coding reaches the same prices, to first order, from local errors. The 2–3D suggestion held too, and the answer said why: land, inside a network, is <b>any space where adjacency is scarce</b>. On a 2D sheet a unit touches at most six neighbours; in high dimensions closeness is nearly free and interference is what’s scarce.</p>
+      <p class="small muted">Weights fail the test for land: they’re produced by training and have no location. They’re capital, so weight decay is depreciation, not a land tax.</p>
+    </div>
+    <figure class="demo" data-demo="land">
+      <div class="demo-title">What plays land in a network? <span class="hint">guess, then click a candidate</span></div>
+      <div class="props" data-props></div>
+      <div class="cards" data-cards></div>
+      <div class="readouts" data-why></div>
+      <figcaption>Land has six properties at once (<a href="https://github.com/libdither/libdither/blob/main/learner-theory/docs/2-what-plays-land-in-a-network.md">doc 2</a>). Each candidate’s verdict is the doc’s; the crossed-out property is the one the verdict names.</figcaption>
+    </figure>
+  </div>
+  <div class="discuss"><h4>Discuss</h4><ul><li>What plays land in a transformer? In the AI economy: powered land, chips, attention, data?</li></ul></div>
+  <div class="notes">60 s. This is the hinge of the whole project: the human’s pushback turned a vague analogy into a price system. Let people guess which candidate passes all six before clicking. Answer: adapting neurons competing on a 2D sheet (cortex is a literal case). 901 of them matched the city model’s equilibrium within 1–4% under every rule from the video.</div>
+</section>
+
+<!-- ================================================================== 5 -->
+<section class="slide" id="two-readings" data-title="One model, two readings" data-time="60">
+  <p class="kicker"><span class="date">25 September</span> · one model</p>
+  <h2>One model, two readings</h2>
+  <div class="cols">
+    <div class="text">
+      <div class="prompt"><span class="who">The prompt (excerpt)</span>Might it be possible to create a single general model that we can visualize in two different ways--a neural network, and an economy--perhaps general enough to represent different architectures for both in order to see the bijection more fully? […]</div>
+      <p>One page, one equation: each arrival picks a site by a softmax over distance, price, mismatch, nuisance and a scale bonus. Architectures in both fields are the same equation with different terms switched on. The switch in the top bar rereads every dotted word on these slides.</p>
+      <div class="scroll-x"><table class="t">
+        <thead><tr><th>A city</th><th>A sheet of neurons</th></tr></thead>
+        <tbody>
+          <tr><td>parcel</td><td>neuron (fixed number, fixed place)</td></tr>
+          <tr><td>household</td><td>input event, a spike</td></tr>
+          <tr><td>floor space</td><td>firing rate</td></tr>
+          <tr><td>rent</td><td>adaptation</td></tr>
+          <tr><td>height limit</td><td>firing-rate cap</td></tr>
+          <tr><td>people leaving</td><td>inputs the network ignores</td></tr>
+          <tr><td>firms that charge fees</td><td>mixture of experts with load balancing</td></tr>
+          <tr><td>mixed use; zoning</td><td>superposition; separated features</td></tr>
+          <tr><td>a tax per resident</td><td>global inhibition</td></tr>
+          <tr><td>a Pigouvian charge</td><td>counting the interference you cause</td></tr>
+          <tr><td>a land value tax</td><td><b>nothing</b>: it moves no one</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <figure class="demo" data-demo="race">
+      <div class="demo-title">A choice is a race <span class="hint">run it a few times</span></div>
+      <div class="controls">
+        <label class="ctl"><span class="name"><span>Temperature τ</span><output data-out="tau"></output></span><input type="range" data-in="tau" min="0.1" max="2" step="0.05" value="0.6"></label>
+        <div class="btns"><button class="btn primary" data-act="one">One race</button><button class="btn" data-act="many">1000 races</button><button class="btn" data-act="clear">Clear</button></div>
+      </div>
+      <canvas class="tall" data-cv="race" aria-label="Clocks racing and the shares they settle on"></canvas>
+      <div class="readouts"><span>races: <b data-ro="n"></b></span><span>largest gap from the law: <b data-ro="gap"></b></span></div>
+      <figcaption>Five options with costs. Each option’s clock rings after an exponential time with rate e<sup>−cost/τ</sup>; the first to ring wins. Over many races the shares (bars) settle on the softmax (marks). Taste noise in a <span class="r" data-c="household’s choice" data-n="neuron’s firing"></span> and the first spike of competing neurons are one fact: the first of exponential clocks is a Gumbel argmax.</figcaption>
+    </figure>
+  </div>
+  <div class="discuss"><h4>Discuss</h4><ul><li>A land value tax maps to nothing in the network. Which entry in this table would you bet is wrong, or only “the same form”?</li></ul></div>
+  <div class="notes">60 s. The one-model page has thirteen settings and two solvers (average flows and individual agents); the second solver caught three wrong claims. Run 1000 races. Say that where a pairing is only “the same form” (ALiBi vs cortex’s wiring fall-off) the page says so. Flip the reading toggle once.</div>
+</section>
+
+<!-- ================================================================== 6 -->
+<section class="slide" id="multiplier" data-title="Every price is a multiplier" data-time="60">
+  <p class="kicker"><span class="date">26 September – 1 October</span> · the common core</p>
+  <h2>Every price is a Lagrange multiplier</h2>
+  <div class="cols">
+    <div class="text">
+      <div class="formula">ℒ = Σᵢ fᵢ(xᵢ) + λᵀ(Σᵢ Aᵢxᵢ − b)
+fix λ: each part minimizes fᵢ(xᵢ) + λᵀAᵢxᵢ on its own</div>
+      <p>Fix the prices and a problem with shared limits splits: each part optimizes its own cost plus what it pays at posted prices. That is Hayek’s market in one line. There are three ways to find the prices, and every price in the research is one of them:</p>
+      <ul>
+        <li><b>A penalty:</b> the price is the slope of a cost of use. <span class="r" data-c="Rent = κ·load" data-n="Adaptation = κ·rate"></span>; predictive coding’s errors.</li>
+        <li><b>Dual ascent:</b> the price moves with excess demand. A height-limit premium, DeepSeek’s balancing bias, Sinkhorn.</li>
+        <li><b>An exact solve:</b> backprop (Lange’s computer, in the socialist-calculation debate).</li>
+      </ul>
+      <p class="pull">“What the folder adds is mostly assembly: one model and one vocabulary across fields that cite each other rarely, every link tested, plus a handful of small derived results. That is useful, but it is not a new mechanism.” <span class="muted small">(doc 7)</span></p>
+    </div>
+    <figure class="demo" data-demo="water">
+      <div class="demo-title">The water level <span class="hint">pour in more</span></div>
+      <div class="controls">
+        <label class="ctl"><span class="name"><span><span class="r" data-c="Households" data-n="Spikes"></span></span><output data-out="demand"></output></span><input type="range" data-in="demand" min="1" max="40" step="0.5" value="12"></label>
+        <label class="ctl"><span class="name"><span><span class="r" data-c="Commute cost" data-n="Wiring cost"></span></span><output data-out="commute"></output></span><input type="range" data-in="commute" min="0.2" max="3" step="0.05" value="1"></label>
+      </div>
+      <canvas class="tall" data-cv="water" aria-label="The commute valley filled to a level"></canvas>
+      <div class="readouts"><span>level μ = <b data-ro="mu"></b></span><span>edge at ±<b data-ro="edge"></b></span></div>
+      <figcaption>Pour the <span class="r" data-c="households" data-n="spikes"></span> into the <span class="r" data-c="commute" data-n="wiring"></span> valley. The depth at each spot is the <span class="r" data-c="rent" data-n="adaptation"></span>; the depth over κ is the <span class="r" data-c="floor space" data-n="firing rate"></span>; and the level μ is what one more <span class="r" data-c="household" data-n="spike"></span> costs: the multiplier of “space in use = demand”.</figcaption>
+    </figure>
+  </div>
+  <div class="discuss"><h4>Discuss</h4><ul><li>If the core is a textbook idea, where should the novelty be?</li><li>Networking solved allocation by prices first (Kelly’s network utility maximization, 1997–98). What did it learn that learning theory hasn’t used?</li></ul></div>
+  <div class="notes">60 s. Be candid: the research itself concluded its core is textbook (doc 7 lists prior work it had missed, most of it from networking). The new parts are the pairings and a handful of derived results (expert collapse line, brigade tax = discount, first price = SARSA). Drag demand: the level rises and the edge moves out.</div>
+</section>
+
+<!-- ================================================================== 7 -->
+<section class="slide" id="credit" data-title="Credit is a price" data-time="75">
+  <p class="kicker"><span class="date">1 October</span> · learners as economies</p>
+  <h2>Credit is a price</h2>
+  <div class="cols">
+    <div class="text">
+      <div class="prompt"><span class="who">The prompt</span>Hmm... is there a general model that can be paired down / specialized to recover various kinds of learners? Can we make a general parametrizable model of learners that goes from full market-based to like simple linear matrices + backprop? What are the various dimensions of variability here? Investigate comprehensively</div>
+      <p>A learner is a chain of stages: goods go forward, prices come back. Learners differ in how the prices are formed and paid. Turn the knobs one at a time (click a rung):</p>
+      <ol class="ladder" data-ladder></ol>
+      <p class="small">So the far end is a market too, but a planned one: “the socialist-calculation debate in miniature”. Lange’s planning board found prices by trial and error (predictive coding), Lange’s computer solves them outright (backprop), and Hayek’s market discovers them by trade (the auction learners).</p>
+    </div>
+    <figure class="demo" data-demo="brigade">
+      <div class="demo-title">The bucket brigade is TD(0) <span class="hint">change the bid and the tax</span></div>
+      <div class="controls">
+        <label class="ctl"><span class="name"><span>Bid β (share of strength paid back)</span><output data-out="bid"></output></span><input type="range" data-in="bid" min="0.05" max="0.9" step="0.01" value="0.5"></label>
+        <label class="ctl"><span class="name"><span>Tax t (paid to nobody)</span><output data-out="tax"></output></span><input type="range" data-in="tax" min="0.01" max="0.5" step="0.01" value="0.1"></label>
+        <div class="btns"><button class="btn" data-act="reset">Reset</button></div>
+      </div>
+      <canvas class="tall" data-cv="brigade" aria-label="Strengths of the stages settling on discounted values"></canvas>
+      <div class="readouts"><span>discount γ = β/(β + t) = <b data-ro="gamma"></b></span><span>episodes: <b data-ro="ep"></b></span></div>
+      <figcaption>Six rules in a chain; the last one acts and is paid. Each rule pays the one before it a bid, a share β of its strength, and a tax t to nobody. The strengths (bars) settle on γ<sup>k</sup>·R/(β + t) for the rule k steps before the paid one, the discounted value TD(0) learns (marks): the tax is the discount (<a href="https://github.com/libdither/libdither/blob/main/learner-theory/docs/5-learners-as-economies.md">doc 5</a>, derivation 9).</figcaption>
+    </figure>
+  </div>
+  <div class="discuss"><h4>Discuss</h4><ul><li>Where does a coalition of subagents sit on this ladder?</li><li>The market end (Hayek, auctions) never learned a representation here. What would it need?</li></ul></div>
+  <div class="notes">75 s. The ladder is the result to remember: a market of bidding agents → Q-learning/SARSA by auction rule → TD(0) via the bucket brigade → TD critic → REINFORCE → backprop. Predicted fixed points: SARSA’s and the leaky Vickrey one, computed before training, matched within 0.1. Honest negative: the minimal Hayek population finds the best action at only 3–5 of 6 states.</div>
+</section>
+
+<!-- ================================================================== 8 -->
+<section class="slide" id="stops" data-title="Where the price idea stops" data-time="75">
+  <p class="kicker"><span class="date">1 October</span> · where it stops</p>
+  <h2>Where the price idea stops</h2>
+  <div class="cols">
+    <div class="text">
+      <p>Multipliers need four things, and each open gap is one of them failing: <b>one shared objective</b>, <b>price takers</b>, <b>rival or excludable goods</b>, and <b>convexity</b>. Three results, each predicted before it was run:</p>
+      <h3>1. A market for a dense layer</h3>
+      <p>A market of units teaches a hidden unit a feature only with prices that are per example. Honest, signed per-example prices are backprop’s; selling access at its true per-example value comes close. Pay voluntarily for a broadcast activation and nobody pays (it’s a public good), so only the last layer learns.</p>
+      <div class="scroll-x"><table class="t">
+        <thead><tr><th>A hidden unit is told</th><th style="text-align:right">loss</th></tr></thead>
+        <tbody>
+          <tr><td>its exact price, per example (backprop; VCG)</td><td class="num">0.0077</td></tr>
+          <tr><td>what its buyers would lose without it</td><td class="num">0.020</td></tr>
+          <tr><td>its exact price, averaged over examples</td><td class="num">0.21</td></tr>
+          <tr><td>nothing: voluntary payment</td><td class="num">0.27</td></tr>
+        </tbody>
+      </table></div>
+      <h3>2. No shared potential</h3>
+      <p>Three uses that each mind the next never settle past ν = 2τ/(κ·x) (predicted 0.116, observed between 0.11 and 0.12), while a symmetric control separates and stops. On the right, a toy of the same equations.</p>
+      <h3>3. One price per expert</h3>
+      <p>An auction price per expert rations capacity better than a balancing bias (it drops the least valuable tokens) but assigns credit worse (a bid has to be right as an amount). It wins when capacity is tight and loses when it’s slack.</p>
+    </div>
+    <figure class="demo" data-demo="uses">
+      <div class="demo-title">Rock, paper, scissors on shared land <span class="hint">push ν past the line</span></div>
+      <div class="controls">
+        <label class="ctl"><span class="name"><span>Nuisance ν</span><output data-out="nu"></output></span><input type="range" data-in="nu" min="0" max="0.3" step="0.005" value="0.2"></label>
+        <div class="btns">
+          <span class="seg" role="group" aria-label="Who minds whom"><button data-mode="cyclic" aria-pressed="true">A minds B minds C minds A</button><button data-mode="symmetric" aria-pressed="false">Everyone minds everyone (control)</button></span>
+          <button class="btn" data-act="pigou" aria-pressed="false">Charge what you cause (Pigou)</button>
+          <button class="btn" data-act="reset">Restart</button>
+        </div>
+      </div>
+      <canvas class="tall" data-cv="kymo" aria-label="Which use holds each site over time"></canvas>
+      <div class="legend"><span style="--c: var(--blue)">use A</span><span style="--c: var(--orange)">use B</span><span style="--c: var(--aqua)">use C</span><span class="muted">time runs left to right; each row is a <span class="r" data-c="parcel" data-n="neuron"></span></span></div>
+      <div class="readouts"><span>predicted break at ν = 2τ/(κx) = <b data-ro="thr"></b></span><span>separation: <b data-ro="sep"></b></span><span class="verdict" data-ro="state"></span></div>
+      <figcaption>24 <span class="r" data-c="parcels" data-n="neurons"></span>, three uses, a shared <span class="r" data-c="rent" data-n="adaptation"></span>, and nuisance ν·κ·Σ N<sub>kq</sub>·r<sub>q</sub> from the uses each one minds. Below the line all three mix. Past it the control separates into stripes and stops; the cycle keeps moving, because whichever use moves away from the one it minds lands next to the one that minds it. Charging each arrival what it causes (N + Nᵀ) restores a potential and it settles (<a href="https://github.com/libdither/libdither/blob/main/learner-theory/docs/6-derivations.md#17-without-a-shared-potential">derivation 17</a>).</figcaption>
+    </figure>
+  </div>
+  <div class="discuss"><h4>Discuss</h4><ul><li>For a market of AI agents, which condition fails first: a shared objective, price-taking, excludable goods, or convexity?</li></ul></div>
+  <div class="notes">75 s. Lead with the dense-layer table: the only market that teaches a hidden unit a feature is one with honest per-example prices, i.e. backprop. Then the toy: set ν = 0.1 (mixed, still), 0.2 cyclic (keeps moving), switch to the control (stripes freeze), back to cyclic and press Pigou (settles). This is the spatial rock–paper–scissors of ecology (Reichenbach, Mobilia &amp; Frey 2007).</div>
+</section>
+
+<!-- ================================================================== 9 -->
+<section class="slide" id="centre" data-title="The centre is an outcome" data-time="90">
+  <p class="kicker"><span class="date">7 October</span> · agglomeration</p>
+  <h2>The centre is an outcome, not an input</h2>
+  <div class="cols">
+    <div class="text">
+      <div class="prompt"><span class="who">The critique (excerpt)</span>Hmm... I think the downtown city model is not quite right, because the downtown is the input, but that is the output of other neurons. I think we need a better model of agglomeration, i.e. I guess its just a matter of maximum connectiveness given some physical substrate? […]</div>
+      <p>Every model so far pinned each <span class="r" data-c="household" data-n="spike"></span> to a <span class="r" data-c="downtown" data-n="input neuron"></span>. Now each arrival gains from being near the others it deals with, within a reach, and is pushed by competitors over a longer one. Before any run, the two kernels predict where a flat plain first breaks, and into how many bumps (under a strong pull the towns then merge); past a line everything piles onto one <span class="r" data-c="parcel" data-n="neuron"></span>, the “black hole”: s &gt; Z/(1 − e<sup>−1/ℓ</sup>), which is 18 at reach 1.25.</p>
+      <p>Then geography became a layer, and technology a layer the arrivals make. A city founded for its coast stays after the coast stops mattering only if what it built is worth living on in itself: 42% of it stays on the coast when it is, 14% when it isn’t. <b>Technology is geography people make.</b></p>
+    </div>
+    <figure class="demo" data-demo="plain">
+      <div class="demo-title">A plain that wraps around <span class="hint">pick a preset or drag the dot</span></div>
+      <div class="btns">
+        <button class="btn" data-preset="flat">flat</button><button class="btn" data-preset="centre">one centre</button><button class="btn" data-preset="towns">four towns</button><button class="btn" data-preset="cluster">dense cluster</button><button class="btn" data-preset="hole">black hole</button><button class="btn" data-preset="saturated">saturated towns</button><button class="btn" data-act="reset">Restart</button>
+      </div>
+      <div class="subgrid">
+        <canvas class="square" data-cv="plain" aria-label="Load on the plain"></canvas>
+        <canvas class="square" data-cv="map" aria-label="The regime map: pull against competition"></canvas>
+      </div>
+      <div class="readouts"><span>pull s = <b data-ro="s"></b></span><span>competition b = <b data-ro="b"></b></span><span>reach <b data-ro="reach"></b></span><span>predicted: <b data-ro="pred"></b></span><span>now: <b data-ro="now"></b></span><span>time <b data-ro="t"></b></span></div>
+      <figcaption>Left: <span class="r" data-c="floor space" data-n="firing rate"></span> on a 21 × 21 plain that wraps around; darker is more. Right: the regime the kernels predict for each pull (log axis) and competition, before anything runs; dark is the single-<span class="r" data-c="parcel" data-n="neuron"></span> region, pale is where the onset would take over 3000 time units. Click the map to move the dot (<a href="../explainer/index.html">explainer §4–5</a>; derivations 19–22).</figcaption>
+    </figure>
+  </div>
+  <div class="discuss"><h4>Discuss</h4><ul><li>Is a frontier lab a black hole, a dense cluster or a saturated town? What plays the saturating gain?</li><li>Where in AI is “technology as geography people make”: what did the field build that now holds it in place?</li></ul></div>
+  <div class="notes">90 s. The human’s critique again moved the model: the centre has to come out of the dynamics. Press one centre, four towns, black hole. The prediction on the map comes from the kernels’ Fourier transforms (threshold θ = 1 + τ/(κ r̄)); on the wrapping plain it predicts onsets exactly (flat at pull 1.6, one bump at 2.0, predicted 1.72). Corrections here: the “one tower” at pull 5 was a dense cluster of 15–16 parcels; the single parcel was the solver hopping.</div>
+</section>
+
+<!-- ================================================================== 10 -->
+<section class="slide" id="corrections" data-title="Twenty-seven corrections" data-time="60">
+  <p class="kicker"><span class="date">24 September – 7 October</span> · method</p>
+  <h2>Twenty-seven corrections</h2>
+  <div class="cols wide-left">
+    <div class="text quiz" data-demo="quiz">
+      <p>The research log keeps every claim that was made and later withdrawn or narrowed: 27 of them in two weeks. Guess which of these held up:</p>
+      <div class="score" data-score></div>
+      <div class="cards" data-quiz></div>
+    </div>
+    <div class="text">
+      <h3>What caught them</h3>
+      <ul>
+        <li><b>Predict, then test.</b> Fixed points computed before training, so a passing test meant something.</li>
+        <li><b>A second solver.</b> Every disagreement between the agents and the average flows was a bug or an artifact in one of them.</li>
+        <li><b>Independent reviewers.</b> Separate agents told to find errors in the model, the claims or the citations found real problems every time.</li>
+        <li><b>One test per claim on a page</b>, and a check that each test can fail.</li>
+        <li><b>Citations checked against the source</b>, never typed from memory: every DOI resolved, every arXiv ID checked, every Wikipedia title tested for redirects.</li>
+      </ul>
+      <p class="small muted">The human’s pushback produced three directly (gradient descent isn’t a planner, superposition is land used in shared mode, the centre isn’t an input) and prompted others with questions; most of the rest came from the machinery above or from working a design out.</p>
+    </div>
+  </div>
+  <div class="discuss"><h4>Discuss</h4><ul><li>Which correction would a domain expert have caught first, and which could only a second solver catch?</li><li>What would you add to this list for AI-assisted research?</li></ul></div>
+  <div class="notes">60 s. Let people play the quiz on their own devices while you talk about method. This is the slide for the group’s meta-interest: research done mostly by an AI model, steered by a human, kept honest by redundancy (second solver, reviewer agents, predictions made before runs). Nobody has reviewed it as a domain expert yet.</div>
+</section>
+
+<!-- ================================================================== 11 -->
+<section class="slide" id="physics" data-title="When programs become physics" data-time="60">
+  <p class="kicker"><span class="date">October</span> · meanwhile, in disp</p>
+  <h2>When programs become physics</h2>
+  <div class="cols">
+    <div class="text">
+      <p>disp is a language where every program, number and type is a binary tree, stored by its hash, and a type is a program that answers yes or no. In October an experimental evaluator for it ran programs on a lattice as local physics: wires are physical paths, nothing has an address, and moves are thermal. What that showed about the cost of computing:</p>
+      <ul>
+        <li><b>Copying is a third of all work</b> (31–37% of rewrites), mostly the program’s own code. “The copies that look unneeded in time are needed in space.”</li>
+        <li><b>One cost law</b> fits 304 runs within ×1.2: clocks ≈ 23·depth + 0.7·work.</li>
+        <li><b>Most erasure isn’t loss.</b> 90–98% of erased pieces are copies, and un-copying is free. What’s truly lost is tens of pieces per run against thousands of rewrites.</li>
+        <li><b>Going back needs the history.</b> At the answer the lattice holds 2.2–2.6× the loaded agents plus 2,500–6,200 records (about 8–13× the program), and running back takes 10–12× the forward clocks, mostly waiting for scattered pieces to meet again.</li>
+      </ul>
+      <div class="prompt"><span class="who">12 October (excerpt)</span>[…] It feels like the end state here is likely to be something like physics, where many things are conceptually reversible, but often times not / you need energy to reverse them. […]</div>
+      <p class="pull">“Forgetting turns paths into basins, and the answer is where a basin bottoms out.” <span class="muted small">(disp’s notes, AI-drafted)</span></p>
+    </div>
+    <figure class="demo" data-demo="basins">
+      <div class="demo-title">Paths or basins <span class="hint">switch the rule, then step</span></div>
+      <div class="btns">
+        <span class="seg" role="group" aria-label="The rule"><button data-mode="perm" aria-pressed="true">Reversible: a permutation</button><button data-mode="merge" aria-pressed="false">Forgetful: two states can become one</button></span>
+        <button class="btn primary" data-act="step">Step</button><button class="btn" data-act="play" aria-pressed="false">Play</button><button class="btn" data-act="reset">Reset</button>
+      </div>
+      <canvas class="tall" data-cv="graph" aria-label="Sixteen states and where each one goes"></canvas>
+      <div class="readouts"><span>steps <b data-ro="ticks"></b></span><span>states occupied <b data-ro="occ"></b> / 16</span><span>bits left <b data-ro="bits"></b></span><span>heat ≥ <b data-ro="heat"></b> × kT ln 2</span></div>
+      <figcaption>Sixteen states, a token on each. A permutation moves every token forever and never merges two: nothing settles, nothing is erased, no heat is owed. A rule that sends two states to one makes basins: the tokens pile up where they bottom out (an answer), and every merge erases information, at least kT·ln 2 of heat per bit (Landauer).</figcaption>
+    </figure>
+  </div>
+  <div class="discuss"><h4>Discuss</h4><ul><li>Is converging on a goal always paid for in erasure? What would a fully reversible agent be?</li></ul></div>
+  <div class="notes">60 s. The disp thread is a parallel track: a programming language whose runtime was pushed toward real physics. The punchline that connects to learner theory: attracting fixed points (answers, beliefs, institutions) require many-to-one maps, which cost heat. Step the forgetful rule five times: 16 states → 2, 3 bits erased. Keep this short; it sets up slide 14.</div>
+</section>
+
+<!-- ================================================================== 12 -->
+<section class="slide" id="agents" data-title="What is an agent, and when is a group one?" data-time="75">
+  <p class="kicker"><span class="date">10–14 October</span> · agents</p>
+  <h2>What is an agent, and when is a group one?</h2>
+  <div class="cols">
+    <div class="text">
+      <h3>A higher mind, in four dials <span class="muted small">(a chat, 10 Oct)</span></h3>
+      <ul>
+        <li><b>Credit alignment:</b> how much of the parts’ game is a potential game whose potential is the group’s survival.</li>
+        <li><b>Bandwidth ratio:</b> how much of each part’s next state comes from the others rather than from itself.</li>
+        <li><b>Shared priors:</b> how cheaply the parts can model each other.</li>
+        <li><b>Exit cost:</b> what a part gains by leaving, or by cheating while bound (cancer).</li>
+      </ul>
+      <p class="small">A slime mold is high on all four; a human society is weak; copies of a model during training are one mind on many machines; AI agents talking in text are a society with identical priors. Score every subset of a system and agents sit at the peaks of an “agent-ness field”.</p>
+      <p class="pull">“Share the checkers and the credit; keep the generators independent.” <span class="muted small">(Claude, in that chat)</span></p>
+      <h3>Judging yourself on a budget <span class="muted small">(disp’s notes, 14 Oct)</span></h3>
+      <p>“No judge can judge itself exactly. What can it give up instead, and which give-up do the prices make cheapest?” Six give-ups: exactness, determinism, immediacy, wholeness, fidelity, self-trust. An agent is “a judge-and-act loop, behind a boundary, that stays an approximate fixed point of judging itself at the substrate’s prices.”</p>
+    </div>
+    <figure class="demo" data-demo="selfjudge">
+      <div class="demo-title">A judge asked about itself <span class="hint">lower the temperature</span></div>
+      <div class="btns"><span class="seg" role="group" aria-label="Which sentence"><button data-mode="teller" aria-pressed="true">Truth-teller</button><button data-mode="liar" aria-pressed="false">Liar</button></span></div>
+      <div class="controls">
+        <label class="ctl"><span class="name"><span>Threshold r</span><output data-out="r"></output></span><input type="range" data-in="r" min="0.05" max="0.95" step="0.01" value="0.5"></label>
+        <label class="ctl"><span class="name"><span>Temperature T</span><output data-out="T"></output></span><input type="range" data-in="T" min="0.02" max="1" step="0.005" value="0.24"></label>
+        <label class="ctl"><span class="name"><span>Step η (1 = naive)</span><output data-out="eta"></output></span><input type="range" data-in="eta" min="0.05" max="1" step="0.01" value="1"></label>
+      </div>
+      <canvas class="tall" data-cv="plot" aria-label="The judge's possible selves"></canvas>
+      <div class="readouts"><span>selves: <b data-ro="fps"></b></span><span class="verdict" data-ro="verdict"></span></div>
+      <figcaption>A sentence asks a soft oracle whether its own chance <i>x</i> of returning true is above <i>r</i>; the oracle says yes with probability σ((<i>x</i> − <i>r</i>)/<i>T</i>). Its possible selves are where the curve meets the diagonal. At <i>r</i> = ½ the truth-teller splits into two selves below <i>T</i> = ¼. The liar has one self, but at low <i>T</i> naive self-simulation flips between two answers forever; a damped step η &lt; 2/(1 + <i>x</i>(1 − <i>x</i>)/<i>T</i>) settles. “The sentence did not change; only the price did.”</figcaption>
+    </figure>
+  </div>
+  <div class="discuss"><h4>Discuss</h4><ul><li>Is agency relative to the auditor’s budget? Does more compute dissolve agents into coalitions?</li><li>Will collectives of AI copies individuate (names, keys, private memories) or merge into one mind?</li></ul></div>
+  <div class="notes">75 s. Two threads that met: a chat that started from the stack’s docs turned “what makes a super-agent” into four measurable dials (with a proposed playground where agent-ness is scored on every subset, never declared), and disp’s self-reference work turned Löb/liar into prices. Demo: truth-teller at r = 0.5, drag T from 0.3 to 0.2 (one self becomes two). Liar at T = 0.2 with η = 1 flips; lower η to 0.5 and it settles. Also mention: “conflict lives exactly where confluence breaks”: in an interaction net order never matters, so contested resources need deliberately non-confluent agents.</div>
+</section>
+
+<!-- ================================================================== 13 -->
+<section class="slide" id="capital" data-title="Capital needs unlearning" data-time="60">
+  <p class="kicker"><span class="date">30 October</span> · the threads meet</p>
+  <h2>Capital needs unlearning</h2>
+  <div class="cols wide-left">
+    <div class="text">
+      <div class="prompt"><span class="who">The prompt (excerpt)</span>[…] [Henry] George identified the actual problem: capital accumulation is only a problem when it can’t be *unlearned* […] Can we think of the nature of learning agents themselves as “things that need to establish fixpoints” and fixpoints can only be established by loosing information / creating entropy / expending energy / i.e. *not reversible*? It feels like there is something here. FIND IT</div>
+      <p>The answer: <b>one ledger with two prices</b>. disp’s reversible substrate exists so that nothing is erased for free; George’s land tax and Gesell’s melting money exist so that nothing is held for free. Learning sits between them: erasure that buys a fixed point.</p>
+      <ul>
+        <li><b>Fixed points are bought with erasure.</b> An attracting fixed point sends many states to one, which is Landauer’s definition of losing information. A finite system whose every step is one-to-one has cycles but no attractors. Memory that doesn’t predict, “useless nostalgia” (Still, Sivak, Bell &amp; Crooks 2012), sets a floor on dissipation.</li>
+        <li><b>Reversible, in the stochastic sense, means no arbitrage.</b> Kolmogorov’s criterion (a Markov chain is in detailed balance iff, around every loop, forward rates multiply to the backward ones) is a no-arbitrage condition; entropy production is flow around loops times their affinity.</li>
+        <li><b>Capital in the blind spot.</b> First-layer weights along directions the training inputs never span don’t move under plain gradient descent; only weight decay, a charge on the stock, removes them. Capital becomes rent when it sits in the blind spot and doesn’t rust. Reinitializing idle units works like a Harberger tax; shrink-and-perturb, like demurrage plus a basic income.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="scroll-x"><table class="t">
+        <thead><tr><th></th><th>Undo (exact reversal)</th><th>Decay (a second forgetting)</th></tr></thead>
+        <tbody>
+          <tr><td><b>needs</b></td><td>the full history</td><td>only a pull toward a prior</td></tr>
+          <tr><td><b>in disp</b></td><td>a history 15–40× the program as an event log, about 8–13× in records on the lattice; going back takes 10–12× the forward clocks</td><td><code>forget</code>, <code>erase</code>: a unit of heat each</td></tr>
+          <tr><td><b>in learning</b></td><td>exact machine unlearning (retrain without the datum)</td><td>weight decay, resets</td></tr>
+          <tr><td><b>in an economy</b></td><td>restitution, re-arguing old titles</td><td>land tax, demurrage (money that slowly melts)</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">George and Gesell both chose decay, which is why their fixes are easy to run: a land tax never needs to work out how anyone got the land. Keynes: “I believe that the future will learn more from the spirit of Gesell than from that of Marx.”</p>
+      <div class="poll" data-poll="tax-only" data-answer="1">
+        <div class="q">A tax on holding stock (rust), with nothing paid back. Does it stop one holder from taking over?</div>
+        <div class="choices"><button>Yes: it erodes the big holder fastest</button><button>No: it only changes how fast</button></div>
+        <div class="reveal">No. In the model on the next slide, with no spillover, the even split breaks at γ* = 1 + βN/F, and the rust δ isn’t in it. Raising the rust only speeds things up. Hand the rust back as a dividend and the line moves: George needs the dividend half.</div>
+      </div>
+    </div>
+  </div>
+  <div class="discuss"><h4>Discuss</h4><ul><li>Is “structure in the learner’s blind spot that doesn’t rust” a good definition of entrenchment? Do patents and backdoors fit it?</li><li>Karl Deutsch: power is “the ability to afford not to learn”. Agree?</li></ul></div>
+  <div class="notes">60 s. This is where the threads meet. Read the prompt’s last line; the answer’s headline is “one ledger, two prices”. The undo vs decay table is the practical bit: you rarely want exact reversal (it needs the history); you want a second, cheap forgetting. Run the poll; its answer is the next slide’s first result.</div>
+</section>
+
+<!-- ================================================================== 14 -->
+<section class="slide" id="lockin" data-title="Captured compute" data-time="105">
+  <p class="kicker"><span class="date">30 October</span> · one model</p>
+  <h2>Captured compute: one model for cells, cities, nets and labs</h2>
+  <div class="cols">
+    <div class="text">
+      <div class="prompt"><span class="who">The prompt (excerpt)</span>[…] What is the model that explains the city development, what makes a good thermodynamic substrate design, etc. and how might we apply this model to predict how things (like perhaps superintelligent AI) might progress? Intuition take it or leave it (feel free to ignore): it seems like systems evolve to capture “compute” (niches? entropy gradients?). […] How can we think reasonably about “captured compute”</div>
+      <div class="formula">dSᵢ/dt = F·aᵢSᵢ^γ / Σⱼ aⱼSⱼ^γ − δSᵢ + β
+F = Φ·(ΣS)^α·e^(−μL)</div>
+      <p class="small">A stock of stored solutions earns a flow by predicting the gradient it lives on, and spends that flow keeping itself from rotting. Knobs: <b>reach</b> α (how total flow grows with total stock), <b>grip</b> γ (how hard stock pulls flow to itself), <b>rust</b> δ, <b>floor</b> β (what every site gets regardless), <b>fidelity</b> μ, and <b>churn</b> (how fast each site’s worth aᵢ changes, the one knob the world owns).</p>
+      <ul>
+        <li><b>The floor decides whether, the rust decides when</b> (with no spillover). Even shares break at γ* = 1 + βN/F, and the rust isn’t in it. Hand back a share κ of the rust and γ* = 1/(1 − κ); spillover at rate D gives 1 + D/δ. Together: γ* = (1 + βN/F)(1 + D/δ)/(1 − κ). It has the same form as learner theory’s expert-collapse line, ρ/τ &gt; 1 + r₀/load.</li>
+        <li><b>Entrants need a floor.</b> At γ = 1.15 an equally good entrant draws level only once the floor is 7.5% of the flow (at 5% it settles at about a quarter of the incumbent’s size), and at a 0.5% floor it must be 42% better to overtake.</li>
+        <li><b>The best forgetting rate equals churn.</b> At grip 1 with the rust handed back evenly, the model is fixed share (Herbster &amp; Warmuth), and forgetting should track how fast the world changes. On a grid of rates about 3× apart, the best rate matched the churn in every case tried (chart below the sandbox).</li>
+      </ul>
+      <p class="small muted">Thresholds are exact for this toy only; real systems need their knobs measured, and six knobs can fit many curves.</p>
+    </div>
+    <div>
+      <figure class="demo" data-demo="stocks">
+        <div class="demo-title">Lock-in sandbox <span class="hint">push the grip past the line</span></div>
+        <div class="btns"><span class="seg" role="group" aria-label="Start"><button data-mode="even" aria-pressed="true">Five equal sites</button><button data-mode="entrant" aria-pressed="false">Incumbent vs. a better entrant</button></span><button class="btn" data-act="reset">Restart</button></div>
+        <div class="controls">
+          <label class="ctl"><span class="name"><span>Grip γ</span><output data-out="grip"></output></span><input type="range" data-in="grip" min="1" max="3" step="0.01" value="1.5"></label>
+          <label class="ctl"><span class="name"><span>Floor β</span><output data-out="floor"></output></span><input type="range" data-in="floor" min="0" max="0.5" step="0.005" value="0.05"></label>
+          <label class="ctl"><span class="name"><span>Rust δ</span><output data-out="rust"></output></span><input type="range" data-in="rust" min="0.005" max="0.1" step="0.001" value="0.02"></label>
+          <label class="ctl" data-only="even"><span class="name"><span>Dividend κ (rust paid back)</span><output data-out="handBack"></output></span><input type="range" data-in="handBack" min="0" max="0.8" step="0.01" value="0"></label>
+          <label class="ctl" data-only="even"><span class="name"><span>Spillover D</span><output data-out="spill"></output></span><input type="range" data-in="spill" min="0" max="0.1" step="0.001" value="0"></label>
+          <label class="ctl" data-only="entrant"><span class="name"><span>Entrant is a× better</span><output data-out="adv"></output></span><input type="range" data-in="adv" min="1" max="4" step="0.01" value="2"></label>
+        </div>
+        <canvas class="mid" data-cv="shares" aria-label="Each site's share of the stock over time"></canvas>
+        <div class="readouts" data-ro-even><span>lock-in line γ* = <b data-ro="gstar"></b></span><span class="verdict" data-ro="verdict"></span><span>top share <b data-ro="top"></b></span><span>time <b data-ro="time"></b></span></div>
+        <div class="readouts" data-ro-entrant hidden><span>floor share β/F = <b data-ro="p"></b></span><span>needed to get through: <b data-ro="pstar"></b></span><span class="verdict" data-ro="everdict"></span><span>time <b data-ro="etime"></b></span></div>
+        <figcaption>Shares of the stock over time (time axis in rust lifetimes, 1/δ, so the picture doesn’t speed up with the rust; the readout gives real time). In the entrant test the dividend and spillover are off and the needed floor is the exact fixed-point condition, which replaced the thread’s first formula when that one failed its simulation.</figcaption>
+      </figure>
+      <figure class="demo" data-demo="forget">
+        <div class="demo-title">Forget at the rate the world churns <span class="hint">pick a churn</span></div>
+        <div class="btns"><span class="seg" role="group" aria-label="Churn per step" data-churns></span></div>
+        <canvas class="short" data-cv="curve" aria-label="Growth against forgetting rate"></canvas>
+        <div class="readouts"><span>best forgetting rate <b data-ro="best"></b></span><span>growth there vs. never forgetting: <b data-ro="gain"></b></span></div>
+        <figcaption>Ten assets, one hot (×1.2 a step against ×0.9, with noise); the hot one changes with probability <i>churn</i> each step. Kelly-betting with fixed share, w ← (1 − f)·w·r/Z + f/N; mean log growth per step against the forgetting rate f, 400,000 steps each. On this grid the best f is the churn every time; at 3% churn, forgetting earns 13× the growth of not forgetting (0.082 against 0.006 a step).</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="discuss"><h4>Discuss</h4><ul><li>Lock-in depends on the floor, not on the rust. What plays the dividend for neural nets? For the AI industry?</li><li>Does any lab, learner or legal system forget at the rate the world churns?</li></ul></div>
+  <div class="notes">105 s. The longest slide. Show: five equal sites at grip 1.5 with floor 0.05 → locks in (γ* = 1.25). Raise the rust: same outcome, only faster in real time. Raise the dividend κ to 0.5: γ* = 2.5, it stays even. Then the entrant: grip 1.5, a = 2: needs a floor share of about 3.9%. Then the forgetting chart. The settings table (bacteria reach 1.7–2.0, animals 0.76–0.79, cities wealth ~1.2 and pipes ~0.8, disputed) is in the thread, not on screen.</div>
+</section>
+
+<!-- ================================================================== 15 -->
+<section class="slide" id="predictions" data-title="What it predicts for AI" data-time="60">
+  <p class="kicker"><span class="date">30 October</span> · applied to AI</p>
+  <h2>What it predicts for AI: shapes, not dates</h2>
+  <p class="lede">Each prediction comes with what would prove it wrong. The thread called its AI knobs rough, and the last two predictions unmeasured. Vote as you read; your votes stay on your device.</p>
+  <div class="scroll-x"><table class="t" data-demo="predictions">
+    <thead><tr><th>Prediction</th><th>Why, in the model</th><th>Wrong if</th><th>You</th></tr></thead>
+    <tbody>
+      <tr data-p="stair"><td><b>A staircase, not a smooth curve</b></td><td>each loop runs until its slowest input binds: ideas, then chips, power and grid, then real-world experiments</td><td>growth stays smooth through three more compute doublings with no change in what’s scarce</td><td class="vote"></td></tr>
+      <tr data-p="rent"><td><b>Rent moves to what doesn’t rust</b></td><td>chips go obsolete; land, grid links and permits don’t</td><td>chip margins keep outrunning the powered-land premium after supply catches up</td><td class="vote"></td></tr>
+      <tr data-p="leak"><td><b>Lock-in arrives when leaks slow</b></td><td>if know-how leaks about as fast as it goes stale, γ* = 1 + D/δ ≈ 2</td><td>the open-weights lag grows to years while the leaders keep changing</td><td class="vote"></td></tr>
+      <tr data-p="old"><td><b>Old firms show gains last</b></td><td>visible gains wait for old organizations to rust</td><td>old firms gain as fast as new ones without reorganizing</td><td class="vote"></td></tr>
+      <tr data-p="police"><td><b>Upkeep and policing take a rising share</b></td><td>bigger stock, more upkeep; reward hacking is the cancer case (not yet measured)</td><td>that share falls as agent fleets grow</td><td class="vote"></td></tr>
+      <tr data-p="drift"><td><b>Aims drift unless selected or proofread</b></td><td>what selection can’t see drifts; proofreading cuts error with each independent, one-way check (an untested guess)</td><td>aims hold across many self-improvement generations with no checks</td><td class="vote"></td></tr>
+    </tbody>
+  </table></div>
+  <p class="pull">The number to watch is <b>closure</b>: how much of AI’s own upkeep and growth AI does. High in code; low in chips, power and lab work.</p>
+  <details class="more"><summary>The evidence cited on 30 October</summary>
+    <ul class="small">
+      <li>AI task length (METR’s time horizon) doubled about every 131 days since 2023: <a href="https://metr.org/blog/2026-01-29-time-horizon-1-1/">METR</a>. Global AI computing capacity doubles about every 7 months: <a href="https://epoch.ai/data-insights/ai-chip-production">Epoch</a>.</li>
+      <li>Five hyperscalers held an estimated 71% of the world’s AI compute at the end of 2025: <a href="https://epoch.ai/data-insights/hyperscalers-control-most-compute">Epoch</a>. In Northern Virginia, land with power fetches at least $6M an acre against about $4M without, by one analyst: <a href="https://www.techtarget.com/news/AI-data-center-land-buying-hits-6B-as-power-premiums-rise/856932/">TechTarget</a>.</li>
+      <li>Open-weight models lag frontier closed models by about 4 months: <a href="https://epoch.ai/data-insights/open-closed-eci-gap">Epoch</a>.</li>
+      <li>Anthropic reports that more than 80% of the code it merges was authored by Claude, and that human code review has become a bottleneck (self-reported): <a href="https://www.anthropic.com/institute/recursive-self-improvement">Anthropic</a>.</li>
+    </ul>
+  </details>
+  <div class="discuss"><h4>Discuss</h4><ul><li>Which input to AI rusts slowest? How would you measure closure?</li><li>Which of these predictions do you think is already wrong?</li></ul></div>
+  <div class="notes">60 s. Shapes, not dates. Ask people to vote and then ask who voted “disagree” on which row. The closure line is the takeaway. If asked about timelines: the model says growth runs until the slowest essential input binds (Baumol-style), so watch what’s scarce.</div>
+</section>
+
+<!-- ================================================================== 16 -->
+<section class="slide" id="claims" data-title="Claims, trust and Löb" data-time="45">
+  <p class="kicker"><span class="date">27 September – 3 November</span> · trust</p>
+  <h2>Claims, trust and Löb</h2>
+  <div class="cols">
+    <div class="text">
+      <p>In disp a claim is a test on bounded runs: <b>some witness passes every challenge</b>. Search can refute a “for all” by finding a counterexample, and never prove one. Checkers are lenses: witnesses go forward, challenges come back. That is the shape of a learner’s backward pass (goods forward, prices back), though the notes mark it as an analogy their tests don’t pin.</p>
+      <p><b>Löb, in one line:</b> you may trust your smaller self, never your current self. disp’s induction rule offers the hypothesis only at the predecessor. A law that a checker relies on can be refuted by search but never proved by it, so a few hand-proved rules are the floor of trust, and verdicts say what they trusted:</p>
+      <p class="mono small">Proved given [laws] · Plausible (sampled) · Open: circular · law broken</p>
+      <p class="pull">“Probability is the logic you use when checking costs too much.”</p>
+      <p class="small muted">From a thread on neighborhood semantics, where Proved, Refuted and Open are the inside, outside and boundary of a claim under a compute budget. Claude offered a conjecture there, as “my own view, not an established result”: intelligence is the shape of what you can settle within a budget.</p>
+    </div>
+    <figure class="demo" data-demo="claims">
+      <div class="demo-title">Claim: “f(n) is a natural number for every n” <span class="hint">pick a witness, then challenge it</span></div>
+      <div class="btns" data-witnesses></div>
+      <div class="controls"><label class="ctl"><span class="name"><span>Challenger’s budget (inputs tried)</span><output data-out="budget"></output></span><input type="range" data-in="budget" min="1" max="20" step="1" value="5"></label></div>
+      <div class="btns"><button class="btn primary" data-act="search">Search for a counterexample</button><button class="btn" data-act="induct">Certify by induction</button><button class="btn" data-act="self" aria-pressed="false">Unlock: trust yourself</button></div>
+      <div class="roulette" data-verdict style="font-size:1.05rem">Pick a witness.</div>
+      <figcaption>Search tries n = 0, 1, 2, … within the budget; a failure is a counterexample you can re-run, and no failure leaves the claim Open, never Proved. Induction may assume the claim only at k, the smaller self. Unlock “trust yourself” and it may assume the claim at k + 1 too: then every witness is Proved, the false ones included. That is Curry’s paradox, Löb’s construction with nothing holding it back.</figcaption>
+    </figure>
+  </div>
+  <div class="discuss"><h4>Discuss</h4><ul><li>When an agent hands off to a successor, what plays “smaller”: budget, version, or capability?</li><li>Would “Proved given [laws] / Plausible / Open: circular” be a useful status vocabulary for claims about AI systems?</li></ul></div>
+  <div class="notes">45 s. Quick. The connection for this group: tiling agents and Löbian obstacles, made concrete in a language. Pick “fails at 7” and search with budget 5 (Open), then 10 (Refuted). Pick “loops from 5 on”: search with budget 10 gives Open (a timeout isn’t a counterexample), then unlock “trust yourself” and everything turns Proved.</div>
+</section>
+
+<!-- ================================================================== 17 -->
+<section class="slide" id="discuss" data-title="Discussion" data-time="60">
+  <p class="kicker">Discussion</p>
+  <h2>Pick a question</h2>
+  <div class="cols wide-left">
+    <div>
+      <div class="roulette" data-roulette></div>
+      <div class="btns"><button class="btn primary" data-act="shuffle">Another question</button><span class="seg" role="group" aria-label="Topic" data-cats></span></div>
+      <details class="more"><summary>All the questions from the talk</summary><div class="cards qwall" data-qwall></div></details>
+    </div>
+    <div class="text">
+      <h3>Play further</h3>
+      <div class="links">
+        <a href="../explainer/index.html">The explainer<span>Seven live models, either reading, in one scrolling page.</span></a>
+        <a href="../experiments/one-model/index.html">One model, two readings<span>Thirteen settings, two solvers, taxes, agglomeration, geography, the regime map.</span></a>
+        <a href="../experiments/playdough-city/index.html">The play-dough city<span>The 3D city that scored the video’s claim. Loads three.js from a CDN.</span></a>
+        <a href="https://github.com/libdither/libdither/blob/main/learner-theory/TRANSCRIPT.md">The research log<span>Every phase’s prompt, what was built, and every correction.</span></a>
+        <a href="https://github.com/libdither/libdither/blob/main/learner-theory/NEXT_STEPS.md">Open gaps<span>Strategic bidding, prices on data, depth and time, calibration against real data.</span></a>
+        <a href="https://github.com/libdither/libdither/tree/main/learner-theory/docs">The docs<span>Seven explanations and every derivation.</span></a>
+        <a href="https://dither.link/docs/stack/overview.html">The Decentralization Stack<span>Dither’s learning-loop design docs (AI-drafted).</span></a>
+        <a href="https://github.com/libdither/disp/tree/main/research">disp’s research notes<span>Optimizers, agents, claims, Löb, the reversible lattice.</span></a>
+      </div>
+    </div>
+  </div>
+  <p class="foot">Research by zyansheep, largely in conversation with Claude (an AI model), between June and November 2026; the learner-theory work ran 24 September – 7 October, with the 30 October thread after it. This page was drafted by Claude from the research folders, their logs and the threads behind them. Its live models are the research’s equations, and the numbers they give are checked by tests (<a href="https://github.com/libdither/libdither/tree/main/learner-theory/talk">talk/</a>). Like the research, it hasn’t been reviewed by an expert in either field.</p>
+  <div class="notes">The rest of the call. Let someone pick a topic, shuffle, argue. If it stalls: “Is power the ability to afford not to learn?” and “What plays the dividend for the AI industry?” tend to work.</div>
+</section>
+
+</main>
+
+<div class="navbtns"><button data-nav="prev" aria-label="Previous slide">←</button><button data-nav="next" aria-label="Next slide">→</button></div>
+<div class="progress" data-progress></div>
+<div class="tip" data-tip></div>
+
+<script src="../explainer/engine.js"></script>
+<script src="models.js"></script>
+<script src="data.js"></script>
+<script src="deck.js"></script>
+<script src="demos.js"></script>
+</body>
+</html>

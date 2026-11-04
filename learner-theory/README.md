@@ -22,7 +22,11 @@ example, signed and honestly reported; one auction price per expert rations capa
 bias but assigns credit worse; and three uses that each mind the next never settle.
 
 It started from a video about height limits and urban sprawl, and grew one question at a time.
-[`TRANSCRIPT.md`](TRANSCRIPT.md) tells that story.
+[`TRANSCRIPT.md`](TRANSCRIPT.md) tells that story, and [the talk](talk/) tells it in about 20 minutes with
+live models, together with what came before and after it (November 2026).
+
+The talk, the explainer and the model pages are published at
+[dither.link/learner-theory](https://dither.link/learner-theory/).
 
 ## Reading order
 
@@ -32,7 +36,7 @@ It started from a video about height limits and urban sprawl, and grew one quest
 1. [Do height limits cause sprawl?](docs/1-height-limits-and-sprawl.md): the city model the rest builds on.
 2. [What plays the role of land in a learning system?](docs/2-what-plays-land-in-a-network.md): the search
    for land inside a network, plus sharing (superposition as mixed use) and individuation (hotels vs homes).
-3. [One model, two readings](docs/3-one-model-two-readings.md): the shared model, its nine settings, and
+3. [One model, two readings](docs/3-one-model-two-readings.md): the shared model, its thirteen settings, and
    why each pairing is exact.
 4. [Taxes](docs/4-taxes.md): which taxes have network counterparts, and why income and wealth taxes need
    agents with budgets.
@@ -54,6 +58,7 @@ It started from a video about height limits and urban sprawl, and grew one quest
 | [`one-model`](experiments/one-model/) | One model drawn as an economy and as a neural network, thirteen settings, two solvers, a formal section, taxes, agglomeration, geography and technology, a predicted regime map with its black-hole line and onset time, 120 checked references | Mature prototype | 43 pass |
 | [`learners`](experiments/learners/) | Engine for learners as staged production economies, tested identities, a comparison of all settings, a market for a dense layer, one price for a mixture of experts | First pass: separate engines, no interactive page | 21 pass |
 | [`explainer`](explainer/) | An interactive walk through the ideas: seven sections, each a small live model (a race, a city on a line, the water level, a wrapping plain with its map, the brigade), in either reading | Complete | 5 pass |
+| [`talk`](talk/) | A 20-minute interactive talk on how this research developed, with what came before it (Dither's learning-loop docs) and after it (disp's physical runtime, capital and unlearning, a captured-compute model); a live model or a guess on every slide, and questions for discussion | Complete | 11 pass |
 
 ## Running it
 
@@ -73,6 +78,10 @@ node --test experiments/one-model/model.test.mjs          # 43 tests, about 5 mi
 xdg-open explainer/index.html
 node --test explainer/explainer.test.mjs                  # 5 tests, about 10 s
 
+# the talk: open the file directly in a browser, no server needed (it uses ../explainer/engine.js)
+xdg-open talk/index.html
+node --test talk/talk.test.mjs                            # 11 tests, about 1 s
+
 # learners
 node --test experiments/learners/learners.test.mjs        # 21 tests, about 6 s
 node experiments/learners/ladder.mjs                      # every setting on shared tasks, about 55 s
@@ -91,6 +100,7 @@ Each experiment's README has its full details and run options.
 | `transcript/conversation.md` | The prompts and the assistant's answers, word for word |
 | `NEXT_STEPS.md` | Open gaps and how to close them |
 | `explainer/` | The interactive explainer: a page, its small models, and their tests |
+| `talk/` | The talk: slides, the models they run, the content they draw, and tests for the numbers they quote |
 | `WALKTHROUGH.md`, `walkthrough/` | The visual walkthrough, its images, and the scripts that make them |
 | `docs/` | Standalone explanations, readable without the code |
 | `experiments/` | The four experiments, each with its own README |
