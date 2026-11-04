@@ -22,8 +22,8 @@ example, signed and honestly reported; one auction price per expert rations capa
 bias but assigns credit worse; and three uses that each mind the next never settle.
 
 It started from a video about height limits and urban sprawl, and grew one question at a time.
-[`TRANSCRIPT.md`](TRANSCRIPT.md) tells that story, and [the talk](talk/) tells it in about 20 minutes with
-live models, together with what came before and after it (November 2026).
+[`TRANSCRIPT.md`](TRANSCRIPT.md) tells that story, and [the talk](talk/) is a set of toys for telling it in
+about 20 minutes, with what came before and after it (November 2026).
 
 The talk, the explainer and the model pages are published at
 [dither.link/learner-theory](https://dither.link/learner-theory/).
@@ -58,7 +58,7 @@ The talk, the explainer and the model pages are published at
 | [`one-model`](experiments/one-model/) | One model drawn as an economy and as a neural network, thirteen settings, two solvers, a formal section, taxes, agglomeration, geography and technology, a predicted regime map with its black-hole line and onset time, 120 checked references | Mature prototype | 43 pass |
 | [`learners`](experiments/learners/) | Engine for learners as staged production economies, tested identities, a comparison of all settings, a market for a dense layer, one price for a mixture of experts | First pass: separate engines, no interactive page | 21 pass |
 | [`explainer`](explainer/) | An interactive walk through the ideas: seven sections, each a small live model (a race, a city on a line, the water level, a wrapping plain with its map, the brigade), in either reading | Complete | 5 pass |
-| [`talk`](talk/) | A 20-minute interactive talk on how this research developed, with what came before it (Dither's learning-loop docs) and after it (disp's physical runtime, capital and unlearning, a captured-compute model); a live model or a guess on every slide, and questions for discussion | Complete | 11 pass |
+| [`talk`](talk/) | Fifteen toys for a 20-minute talk on how this research developed, with what came before it (Dither's learning-loop docs) and after it (disp's physical runtime, capital and unlearning, a lock-in model); talking points in the speaker notes | Complete | 11 pass |
 
 ## Running it
 

@@ -5,7 +5,6 @@
 //
 //   fixedPoints, classify, iterate   fixed points of x = f(x) and how an update rule meets them
 //   darkRoom                         forecasts that partly defer to the displayed consensus (stack, ch. 5)
-//   selfJudge                        a judge asked about itself, softened by a temperature (disp, NATURE_OF_AGENTS)
 //   waterLevel                       the commute valley filled to the multiplier (explainer §3)
 //   Uses                             three uses on shared sites, nuisance as a matrix (learner-theory doc 6 §17)
 //   Basins                           sixteen states under a permutation or a merging map (disp's substrate notes)
@@ -85,16 +84,6 @@ var TalkModels = (() => {
   // the "fiction equilibria".
   const darkRoom = ({ lambda, kappa, pi }) => (p) => lambda * sigma(kappa * (p - 0.5)) + (1 - lambda) * pi;
   const darkRoomL = ({ lambda, kappa }) => (lambda * kappa) / 4;
-
-  // ------------------------------------------------------------------ judging yourself (disp, NATURE_OF_AGENTS)
-  // A sentence asks a soft oracle whether its own chance x of returning true is above r; the oracle says
-  // yes with probability σ((x − r)/T). The truth-teller returns what the oracle says, the liar the opposite.
-  // Its possible selves are the fixed points. The truth-teller at r = ½ is m = tanh(m/4T) with m = 2x − 1,
-  // so it splits at T = ¼.
-  const selfJudge = ({ r, T, liar }) => (x) => {
-    const s = sigma((x - r) / T);
-    return liar ? 1 - s : s;
-  };
 
   // ------------------------------------------------------------------ the water level (explainer §3)
   // Sites x = −R..R, a commute t·|x|, building cost κ·load²/2 so rent = κ·load. With no taste noise the
@@ -359,5 +348,5 @@ var TalkModels = (() => {
     },
   };
 
-  return { sigma, rng, fixedPoints, classify, iterate, slope, darkRoom, darkRoomL, selfJudge, waterLevel, Uses, CYCLIC, SYMMETRIC, Basins, PERMUTATION, MERGING, Stocks, gStar, entrantFloor, growth, FORGET };
+  return { sigma, rng, fixedPoints, classify, iterate, slope, darkRoom, darkRoomL, waterLevel, Uses, CYCLIC, SYMMETRIC, Basins, PERMUTATION, MERGING, Stocks, gStar, entrantFloor, growth, FORGET };
 })();

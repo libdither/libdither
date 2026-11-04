@@ -27,28 +27,6 @@ test('the dark room: fiction equilibria above L = 1, one biased equilibrium belo
   near(one[0], 0.15, 0.005, 'the unique equilibrium at λ = 0.5, κ = 4, π = 0.1');
 });
 
-test('judging yourself: the truth-teller splits at T = 1/4; the liar flips unless damped', () => {
-  const teller = (T) => M.fixedPoints(M.selfJudge({ r: 0.5, T, liar: false }));
-  assert.equal(teller(0.3).length, 1);
-  const split = M.classify(M.selfJudge({ r: 0.5, T: 0.24, liar: false }), teller(0.24)).filter((p) => p.stable).map((p) => p.x);
-  near(split[0], 0.33, 0.01, 'lower self at T = 0.24');
-  near(split[1], 0.67, 0.01, 'upper self at T = 0.24');
-  const at02 = teller(0.2);
-  near(at02[0], 0.145, 0.003, 'lower self at T = 0.2');
-  // the liar at r = 0.3 lands at 0.46 / 0.41 / 0.31 for T = 1 / 0.3 / 0.01 (NATURE_OF_AGENTS)
-  for (const [T, x] of [[1, 0.46], [0.3, 0.41], [0.01, 0.31]]) near(M.fixedPoints(M.selfJudge({ r: 0.3, T, liar: true }))[0], x, 0.006, `liar at T = ${T}`);
-  // the liar at r = ½, T = 0.2: one self, which naive self-simulation never reaches
-  const liar = M.selfJudge({ r: 0.5, T: 0.2, liar: true });
-  const [fp] = M.classify(liar, M.fixedPoints(liar), 1);
-  assert.equal(fp.stable, false, 'naive self-simulation is repelled');
-  const flips = M.iterate(liar, 0.9, 1, 4000).slice(-2);
-  near(Math.min(...flips), 0.145, 0.003, 'it flips between 0.145…');
-  near(Math.max(...flips), 0.855, 0.003, '…and 0.855');
-  // damped: converges iff η < 2/(1 + x(1 − x)/T) = 0.889 here
-  assert.equal(M.classify(liar, [0.5], 0.85)[0].stable, true);
-  assert.equal(M.classify(liar, [0.5], 0.93)[0].stable, false);
-});
-
 test('the water level: the load fills the valley to a level that sums to the demand', () => {
   const s = M.waterLevel({ radius: 20, commute: 1, kappa: 10, demand: 12 });
   near(s.load.reduce((a, b) => a + b, 0), 12, 1e-9, 'total');
@@ -167,17 +145,27 @@ test('the explainer numbers the slides quote', () => {
   b.target().forEach((v, k) => near(b.S[k], v, 1e-6, `brigade stage ${k}`));
 });
 
-test('the content: every slide link and event points at a slide, and the quiz has two that held', () => {
+test('the content: links and events point at slides, two quiz claims held, one candidate is land', () => {
   const html = fs.readFileSync(path.join(here, 'index.html'), 'utf8');
   const ids = new Set([...html.matchAll(/<section class="slide[^"]*" id="([^"]+)"/g)].map((m) => m[1]));
   for (const e of D.EVENTS) if (e.slide) assert.ok(ids.has(e.slide), `event ${e.title} → ${e.slide}`);
-  for (const [, from] of D.QUESTIONS) assert.ok(ids.has(from), `question from ${from}`);
   for (const m of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(m[1]), `link #${m[1]}`);
   assert.equal(D.QUIZ.filter((q) => q.held).length, 2);
-  assert.equal(D.LAND.filter((c) => !c.fails.length).length, 1, 'one candidate is land');
+  assert.equal(D.LAND.filter((c) => !c.fails.length).length, 1);
   // the transcript's corrections table has as many rows as the slide says
   const log = fs.readFileSync(path.join(here, '../TRANSCRIPT.md'), 'utf8');
   const rows = log.split('## Corrections')[1].split('**Still unresolved')[0].split('\n').filter((l) => l.startsWith('| ')).length - 1;
   assert.equal(rows, 27, 'corrections in TRANSCRIPT.md');
-  assert.ok(html.includes('Twenty-seven corrections'));
+  assert.ok(html.includes('<h2>27 corrections</h2>'));
+});
+
+test('every slide stays light: at most three bullets, ten words each', () => {
+  const html = fs.readFileSync(path.join(here, 'index.html'), 'utf8');
+  for (const [, id, body] of html.matchAll(/<section class="slide[^"]*" id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)) {
+    const shown = body.replace(/<div class="notes">[\s\S]*?<\/div>/, '');
+    const points = [...shown.matchAll(/<ul class="points">([\s\S]*?)<\/ul>/g)].flatMap((m) => [...m[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((l) => l[1]));
+    assert.ok(points.length <= 3, `${id}: ${points.length} bullets`);
+    for (const p of points) assert.ok(p.replace(/<[^>]+>/g, '').trim().split(/\s+/).length <= 10, `${id}: "${p}"`);
+    assert.ok(!/class="(prompt|pull|discuss|poll|kicker)"/.test(shown), `${id}: an old box is back`);
+  }
 });
