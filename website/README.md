@@ -19,6 +19,10 @@ The disp interactive walkthrough (`/disp/interactive-walkthrough.html`) is not
 a submodule: `build.sh` fetches it from the disp repo pinned to the commit in
 its `DISP_REV` variable. Bump that rev to publish a newer walkthrough.
 
+The learner-theory pages (`/learner-theory/`: the talk, the explainer and the
+model pages) are copied from `../learner-theory/` by `build.sh` on every
+build, so editing them there and pushing publishes them.
+
 ## Local development
 
 Requires [nix](https://nixos.org) with flakes (or hugo-extended, mdbook,

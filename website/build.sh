@@ -31,6 +31,26 @@ mdbook build ../research -d ../website/public/docs
 # has none; drop it so local builds match.
 rm -rf public/docs/public
 
+# learner-theory's pages, served at /learner-theory/: the talk (the folder's
+# landing page), the explainer, and the two model pages they link to. They are
+# plain HTML and JavaScript, copied as they are; the explainer's links to the
+# markdown docs are pointed at GitHub, which renders them.
+LT=public/learner-theory
+mkdir -p "$LT/experiments"
+cp -r ../learner-theory/talk ../learner-theory/explainer "$LT/"
+cp -r ../learner-theory/experiments/one-model ../learner-theory/experiments/playdough-city "$LT/experiments/"
+find "$LT" \( -name '*.test.mjs' -o -name 'README.md' -o -name 'serve.mjs' \) -delete
+sed -i -E 's#href="\.\./((docs/[^"]+|NEXT_STEPS)\.md)#href="https://github.com/libdither/libdither/blob/main/learner-theory/\1#g' "$LT/explainer/index.html"
+cat > "$LT/index.html" <<'EOF'
+<!doctype html>
+<meta charset="utf-8">
+<title>Learner theory</title>
+<meta http-equiv="refresh" content="0; url=talk/">
+<link rel="canonical" href="https://dither.link/learner-theory/talk/">
+<p>Moved to <a href="talk/">the talk</a>. Also: <a href="explainer/">the explainer</a>,
+<a href="experiments/one-model/">one model, two readings</a>.</p>
+EOF
+
 # Fail on dangling internal links. Offline: only file links are checked, never
 # http(s). --base resolves root-relative hrefs (/docs/...) from the Hugo pages
 # against public/. print.html is mdbook's concatenation of every chapter, and

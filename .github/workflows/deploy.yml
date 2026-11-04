@@ -4,10 +4,12 @@ on:
   push:
     branches: [main]
     # The site lives under website/ (plus the research/ spec it renders into
-    # /docs/); Rust-only commits shouldn't redeploy it.
+    # /docs/, and learner-theory/'s pages under /learner-theory/); Rust-only
+    # commits shouldn't redeploy it.
     paths:
       - "website/**"
       - "research/**"
+      - "learner-theory/**"
       - ".github/workflows/deploy.yml"
   # Build (but don't deploy) on PRs, so a broken build or dangling link is
   # caught before merge.
@@ -15,6 +17,7 @@ on:
     paths:
       - "website/**"
       - "research/**"
+      - "learner-theory/**"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
