@@ -21,6 +21,17 @@ test('every dot has a date in range, an area, a kind, a title and a link', () =>
   }
 });
 
+test('efforts list their files, and the highlights are a small share that includes every live page', () => {
+  for (const e of events.filter((e) => e.items)) {
+    assert.ok(e.items.length >= 2, e.title);
+    for (const x of e.items) assert.match(x.url, /^https:\/\//, `${e.title}: ${x.path}`);
+    if (e.d2) assert.ok(e.d2 > e.d, e.title);
+  }
+  const stars = events.filter((e) => e.star);
+  assert.ok(stars.length >= 30 && stars.length <= events.length / 2, `${stars.length} highlights`);
+  for (const e of events.filter((e) => e.kind === 'page' && !e.gone)) assert.ok(e.star, e.title);
+});
+
 test('every exported conversation is on the timeline, and every conversation dot exists', () => {
   const files = readdirSync(threads).filter((f) => f !== 'README.md');
   const linked = new Set(events.filter((e) => e.path.startsWith('learner-theory/threads/')).map((e) => e.path.split('/').pop()));

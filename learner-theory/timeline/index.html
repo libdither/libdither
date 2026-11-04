@@ -10,8 +10,9 @@
 <body>
 <header>
   <h1>Feb → Nov 2026</h1>
-  <p class="how">scroll or pinch to zoom · drag to pan · click a dot to open it</p>
+  <p class="how">scroll or pinch to zoom · drag to pan · click a dot to open it · bigger dots are pages to play with</p>
   <nav class="kinds">
+    <button data-highlights aria-pressed="true">highlights only</button>
     <button data-kind="0" aria-pressed="true"><i></i>docs <span></span></button>
     <button data-kind="1" aria-pressed="true"><i></i>pages <span></span></button>
     <button data-kind="2" aria-pressed="true"><i></i>conversations <span></span></button>
@@ -24,6 +25,7 @@
   <canvas></canvas>
   <div class="overlay"></div>
   <div class="tip" hidden></div>
+  <aside class="panel" hidden></aside>
 </main>
 <noscript><p class="fallback">This page draws with JavaScript and WebGL.</p></noscript>
 <script src="events.js"></script>
