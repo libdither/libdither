@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    .edge { stroke: #111111; }
+    .node { stroke: #111111; fill: #fffff8; }
+    @media (prefers-color-scheme: dark) {
+      .edge { stroke: #e5e0d5; }
+      .node { stroke: #e5e0d5; fill: #151412; }
+    }
+  </style>
+  <g class="edge">
+    <line x1="18" y1="12" x2="55" y2="19"/>
+    <line x1="18" y1="12" x2="7" y2="33"/>
+    <line x1="18" y1="12" x2="36" y2="27"/>
+    <line x1="55" y1="19" x2="36" y2="27"/>
+    <line x1="55" y1="19" x2="52" y2="52"/>
+    <line x1="7" y1="33" x2="36" y2="27"/>
+    <line x1="7" y1="33" x2="25" y2="52"/>
+    <line x1="36" y1="27" x2="25" y2="52"/>
+    <line x1="36" y1="27" x2="52" y2="52"/>
+    <line x1="25" y1="52" x2="52" y2="52"/>
+  </g>
+  <g class="node">
+    <circle cx="18" cy="12" r="5"/>
+    <circle cx="55" cy="19" r="5"/>
+    <circle cx="7" cy="33" r="5"/>
+    <circle cx="36" cy="27" r="5"/>
+    <circle cx="25" cy="52" r="5"/>
+    <circle cx="52" cy="52" r="5"/>
+  </g>
+</svg>

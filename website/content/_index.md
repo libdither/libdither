@@ -11,7 +11,7 @@ Vast swaths of the internet depend on a handful of companies to stay running. Th
 Three principles guide the design:{{< note >}}Most of Dither is still in design and simulation rather than finished software.{{< /note >}}
 
 - Dither should be as modular and comprehensible as possible.
-- Protocols, formats, and communities should be adversarially interoperable with existing ones.
+- Protocols, formats, and communities should be adversarially interoperable with existing ones.{{< note >}}In progress on the client side: [dither-chat](https://github.com/libdither/dither-chat) ([notes](/docs/applications/dither-chat.html)), a self-hosted inbox unifying Discord, Signal, WhatsApp, Matrix, Telegram, X, and email.{{< /note >}}
 - Dither should rely on itself rather than centralized infrastructure.
 
 ![Figure 1. Planned node layout: a sandboxed core process hosting a modular swarm of peer-to-peer services beneath thin application interfaces.](/diagrams/node.svg)
@@ -72,5 +72,6 @@ It (allegedly) shows that urban land markets (rent, height limits, sprawl) and c
 | Anonymous routing | simulated | [spec](/docs/dither/02-routing.html), [whitepaper PDF](/papers/distance-based-routing-whitepaper.pdf), Rust simulator in `node/` |
 | Trail search | design notes | [Directional Trail Search](/docs/dither/directional-trail-search.html) |
 | Disp language | prototype | [repository](https://github.com/libdither/disp), [disp-lang.net](https://disp-lang.net) |
+| Dither Chat | daily-driven (early) | [repository](https://github.com/libdither/dither-chat), [notes](/docs/applications/dither-chat.html) |
 | Decentralization stack | design draft | [7-chapter overview](/docs/stack/overview.html), [mathematical core](/docs/stack/mathematical-core.html) |
 | Learner Theory | published | [talk](/learner-theory/), [interactive explainer](/learner-theory/explainer/) (Quality Slop), [timeline](/learner-theory/timeline/) |
