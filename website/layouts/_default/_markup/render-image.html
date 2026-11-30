@@ -1,0 +1,5 @@
+{{- if .Page.IsHome -}}
+<span class="figure"><img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}">{{- with .Text -}}<span class="figcaption">{{ . | safeHTML }}</span>{{- end -}}</span>
+{{- else -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- end -}}

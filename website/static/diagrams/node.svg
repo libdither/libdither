@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 156" width="760" height="156" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="760" height="156" fill="#ffffff"/>
+
+  <!-- User interfaces -->
+  <rect x="10" y="8" width="500" height="30" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <text x="260" y="27" text-anchor="middle" font-size="12" fill="#111">User Interfaces (Dither Chat, comments, search)</text>
+
+  <line x1="260" y1="38" x2="260" y2="52" stroke="#111" stroke-width="1" marker-end="url(#arr)"/>
+
+  <!-- Service swarm -->
+  <rect x="10" y="54" width="118" height="42" fill="#fff" stroke="#0645ad" stroke-width="1.4"/>
+  <text x="69" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0645ad">Routing</text>
+  <text x="69" y="87" text-anchor="middle" font-size="10" fill="#444">coords, onion</text>
+
+  <rect x="137" y="54" width="118" height="42" fill="#fff" stroke="#111" stroke-width="1.1"/>
+  <text x="196" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111">Storage</text>
+  <text x="196" y="87" text-anchor="middle" font-size="10" fill="#444">DAG, trails, RHL</text>
+
+  <rect x="265" y="54" width="118" height="42" fill="#fff" stroke="#111" stroke-width="1.1"/>
+  <text x="324" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111">Disp</text>
+  <text x="324" y="87" text-anchor="middle" font-size="10" fill="#444">checked code</text>
+
+  <rect x="392" y="54" width="118" height="42" fill="#fff" stroke="#111" stroke-width="1.1"/>
+  <text x="451" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111">Economy</text>
+  <text x="451" y="87" text-anchor="middle" font-size="10" fill="#444">markets, n_eff</text>
+
+  <line x1="260" y1="96" x2="260" y2="110" stroke="#111" stroke-width="1" marker-end="url(#arr)"/>
+
+  <!-- Core process -->
+  <rect x="10" y="112" width="500" height="34" fill="#f5f5f5" stroke="#111" stroke-width="1.3"/>
+  <text x="260" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#111">Core Process (peer transport, sandboxing, local IPC)</text>
+
+  <!-- Right labels -->
+  <line x1="522" y1="23" x2="540" y2="23" stroke="#666" stroke-width="0.9"/>
+  <text x="546" y="27" font-size="11" fill="#444">thin application UIs</text>
+
+  <line x1="522" y1="75" x2="540" y2="75" stroke="#666" stroke-width="0.9"/>
+  <text x="546" y="79" font-size="11" fill="#444">service swarm (swappable)</text>
+
+  <line x1="522" y1="129" x2="540" y2="129" stroke="#666" stroke-width="0.9"/>
+  <text x="546" y="133" font-size="11" fill="#444">OS boundary &amp; encrypted links</text>
+</svg>

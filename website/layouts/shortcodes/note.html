@@ -1,0 +1,3 @@
+{{- .Page.Scratch.Add "sn" 1 -}}
+{{- $n := .Page.Scratch.Get "sn" -}}
+<sup class="sn-ref">{{ $n }}</sup><span class="sidenote"><span class="sn-num">{{ $n }}.</span> {{ .Inner | $.Page.RenderString }}</span>
