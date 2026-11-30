@@ -15,10 +15,6 @@ hand — `public/` is build output and is no longer committed.
 The spec lives directly in this repo at `research/` — edit it, commit, and
 push like any other file; a push to `main` touching it triggers the deploy.
 
-The disp interactive walkthrough (`/disp/interactive-walkthrough.html`) is not
-a submodule: `build.sh` fetches it from the disp repo pinned to the commit in
-its `DISP_REV` variable. Bump that rev to publish a newer walkthrough.
-
 The learner-theory pages (`/learner-theory/`: the talk, the explainer and the
 model pages) are copied from `../learner-theory/` by `build.sh` on every
 build, so editing them there and pushing publishes them.

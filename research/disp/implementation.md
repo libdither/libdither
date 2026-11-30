@@ -1,6 +1,6 @@
 # Implementation
 
-Disp has a working prototype, developed at [github.com/libdither/disp](https://github.com/libdither/disp). This page is a snapshot of how it is built and how far along it is. There is also an [interactive walkthrough](/disp/interactive-walkthrough.html) that builds everything below from scratch with runnable examples, though fair warning: it describes an older version of Disp, and it was largely AI-generated, so it reads like it.
+Disp has a working prototype, developed at [github.com/libdither/disp](https://github.com/libdither/disp). This page is a snapshot of how it is built and how far along it is.
 
 ## The Substrate
 
