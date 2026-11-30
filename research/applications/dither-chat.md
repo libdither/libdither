@@ -1,5 +1,19 @@
 # Dither Chat
 
+## Current Implementation & Status
+
+Active development lives in [**github.com/libdither/dither-chat**](https://github.com/libdither/dither-chat) (alongside [**dither-accounts**](https://github.com/libdither/dither-accounts) for managing sandboxed/linked network sessions).
+
+Today, `dither-chat` is a working, self-hosted unified messenger rather than a pure P2P protocol client. It runs on your own machine (a Bun + SQLite hub serving a Preact PWA and a thin Android wrapper, typically accessed over Tailscale) and pulls Discord, Signal, WhatsApp, Matrix, Telegram, Zulip, X, email (IMAP), Luma, and Partiful into one inbox—merging a friend's accounts across networks into one person, unifying cross-network search and calls, and running a local notification-ranking model ("For you" + tiered alerts) without any third-party bridge server.
+
+**How far along it is:** the author uses it daily on phone and desktop with real accounts across most of the networks above. It is still young—some newer features have only been exercised against a local demo world or test Matrix server—and right now it focuses on Dither's *adversarial interoperability* goal first, with native Dither peer-to-peer transport deferred until the underlying protocol exists.
+
+---
+
+## Original Decentralized Protocol Sketch (early design notes)
+
+> The notes below are the original early sketch for running Dither Chat natively over a peer-to-peer Dither network. Parts of it (such as references to Stellar Consensus Protocol quorums and single-owner servers) predate [The Decentralization Stack](../stack/overview.md).
+
 - [Dither Chat](#dither-chat)
   - [What is it](#what-is-it)
   - [Users & Sync](#users--sync)

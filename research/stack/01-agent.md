@@ -16,7 +16,7 @@ Say a peer hands your node a computed result — a search index over the archive
 Because checks come at every price point, and they form a single curve of certainty-per-cost:
 
 - **A sniff test.** Does the result look like what a cheap local model expects? Nearly free, and worth nearly what you paid.
-- **A predicate check.** [disp](../disp/disp.md) types are predicates on results, and checking is usually far cheaper than computing (the whole of NP is built on this asymmetry). Cheap, strong, the workhorse.
+- **A predicate check.** [Disp](https://disp-lang.net) types are predicates on results, and checking is usually far cheaper than computing (the whole of NP is built on this asymmetry). Cheap, strong, the workhorse.
 - **Sampled re-execution.** Ask `k` independent executors. Undetected fraud now requires every one of them to collude on the same wrong answer, so confidence compounds like `(1−h)^k` — exponential certainty at linear cost, which is the kind of deal you should distrust and this time is real.
 - **Bisection.** Two executors disagree; reduction traces are Merklizable; a referee finds the first wrong step in `O(log T)` checks. The expensive path, walked only on disagreement.
 - **Full re-execution.** The top of the curve. Always available, rarely worth it.

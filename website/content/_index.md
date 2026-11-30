@@ -46,7 +46,7 @@ In addition to moving data around, peer-to-peer protocols need to be ideally unh
 
 ### The Decentralization Stack: markets, immunity, and forks
 
-*Rough Drafts (AI-written): [7-chapter overview](/docs/stack/overview.html) · [open questions](/docs/stack/open-questions.html)*
+*Rough Drafts (AI-written): [7-chapter overview](/docs/stack/overview.html) · [mathematical core](/docs/stack/mathematical-core.html)*
 
 Even with fast routing and verifiable code, there still needs to be mechanisms that bind peers together and allow them to cooperate effectively with reduced risks of defection. This is arguably the hardest layer to build, and most other p2p networks fall back to centralization (Matrix, AT Proto, Mastodon/Lemmy), reduced service (Briar, Quiet), or non-scalable goodwill (Tor, I2P, Freenet). All of which either make the protocol ineffective, or capturable/influenceable by different existing coordination structures (e.g. governments).{{< note >}}Chapters were drafted with an AI collaborator under author direction ([disclosure](/docs/stack/ai-disclosure.html)).{{< /note >}} To solve this problem there needs to be notions of:
 
@@ -72,5 +72,5 @@ It (allegedly) shows that urban land markets (rent, height limits, sprawl) and c
 | Anonymous routing | simulated | [spec](/docs/dither/02-routing.html), [whitepaper PDF](/papers/distance-based-routing-whitepaper.pdf), Rust simulator in `node/` |
 | Trail search | design notes | [Directional Trail Search](/docs/dither/directional-trail-search.html) |
 | Disp language | prototype | [repository](https://github.com/libdither/disp), [disp-lang.net](https://disp-lang.net) |
-| Decentralization stack | design draft | [7-chapter overview](/docs/stack/overview.html), [open questions](/docs/stack/open-questions.html) |
+| Decentralization stack | design draft | [7-chapter overview](/docs/stack/overview.html), [mathematical core](/docs/stack/mathematical-core.html) |
 | Learner Theory | published | [talk](/learner-theory/), [interactive explainer](/learner-theory/explainer/) (Quality Slop), [timeline](/learner-theory/timeline/) |
