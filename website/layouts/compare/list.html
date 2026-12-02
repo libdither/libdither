@@ -80,7 +80,7 @@
   </p>
 
 {{ partial "footer.html" . }}</div>
-<script id="compare-data" type="application/json">{{ $data | jsonify | safeJS }}</script>
+{{ partial "score-tip.html" . }}<script id="compare-data" type="application/json">{{ $data | jsonify | safeJS }}</script>
 <script>
 (function () {
   var DATA = JSON.parse(document.getElementById('compare-data').textContent);
@@ -118,10 +118,8 @@
     }).join('');
   }
 
-  function cellHtml(sc, ax, isProject) {
-    var tip = ax.clauses.map(function (c, i) { return c + ': ' + sc.vals[i]; }).join('\n');
-    if (sc.why) tip += '\n— ' + sc.why;
-    return '<td class="cell' + (isProject && sc.ahead ? ' ahead' : '') + '" style="--f:' + sc.pct + '" title="' + esc(tip) + '">' +
+  function cellHtml(sc, ax, rowKey, isProject) {
+    return '<td class="cell' + (isProject && sc.ahead ? ' ahead' : '') + '" style="--f:' + sc.pct + '" tabindex="0" data-tip-row="' + esc(rowKey) + '" data-tip-ax="' + esc(ax.id) + '">' +
       dotsHtml(sc.dots) + '<span class="p">' + sc.pct + '%</span>' +
       '<span class="how">' + esc(sc.how) + '</span></td>';
   }
@@ -139,13 +137,13 @@
 
     var avgAria = sortId === 'avg' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none';
     var head = '<thead><tr><th class="name' + (sortId === 'avg' ? ' on' : '') + '" aria-sort="' + avgAria + '">' +
-      '<button type="button" class="th-btn th-name" data-sort="avg" title="Sort projects by overall average score">' +
+      '<button type="button" class="th-btn th-name" data-sort="avg" data-tip-avg="1">' +
       '<span class="th-meta"><span class="id">' + projects.length + ' protocols</span><span class="sort-lbl">Avg ' + sortIcon('avg') + '</span></span>' +
       '<span class="th-title">Project</span></button></th>' +
       axes.map(function (a) {
         var aria = sortId === a.id ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none';
-        return '<th class="' + (sortId === a.id ? 'on' : '') + '" aria-sort="' + aria + '" title="' + esc(a.blurb) + '">' +
-          '<button type="button" class="th-btn" data-sort="' + esc(a.id) + '">' +
+        return '<th class="' + (sortId === a.id ? 'on' : '') + '" aria-sort="' + aria + '">' +
+          '<button type="button" class="th-btn" data-sort="' + esc(a.id) + '" data-tip-header="' + esc(a.id) + '">' +
           '<span class="th-meta"><span class="id">' + esc(a.id) + '</span>' + sortIcon(a.id) + '</span>' +
           '<span class="th-title">' + esc(a.name) + '</span></button></th>';
       }).join('') + '</tr></thead>';
@@ -153,7 +151,7 @@
     function drow(k, label, note, avgVal) {
       return '<tr class="dither ' + k + '"><td class="name">' + label +
         '<span class="avg num">' + avgVal + '%</span><span class="kind">' + esc(note) + '</span></td>' +
-        axes.map(function (a) { return cellHtml(dither[k][a.id], a, false); }).join('') + '</tr>';
+        axes.map(function (a) { return cellHtml(dither[k][a.id], a, '__' + k, false); }).join('') + '</tr>';
     }
 
     var body =
@@ -165,11 +163,13 @@
           '<td class="name"><button type="button" data-toggle="' + esc(p.slug) + '"><i class="sw"></i>' + esc(p.name) + '</button>' +
           '<span class="avg num">' + p.avg + '%</span>' +
           '<span class="kind">' + esc(p.kind) + ' · <a class="vs-link" href="' + esc(p.url) + '">vs →</a></span></td>' +
-          axes.map(function (a) { return cellHtml(p.scores[a.id], a, true); }).join('') + '</tr>';
+          axes.map(function (a) { return cellHtml(p.scores[a.id], a, p.slug, true); }).join('') + '</tr>';
       }).join('');
 
     var tbl = document.getElementById('matrix-table');
     tbl.innerHTML = head + '<tbody>' + body + '</tbody>';
+    var TIP = window.DitherScoreTip;
+    if (TIP) TIP.hide();
     tbl.querySelectorAll('[data-sort]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var id = btn.dataset.sort;
@@ -185,6 +185,53 @@
         render();
       });
     });
+
+    if (TIP) {
+      var axById = {};
+      axes.forEach(function (a) { axById[a.id] = a; });
+      var projBySlug = {};
+      projects.forEach(function (p) { projBySlug[p.slug] = p; });
+
+      tbl.querySelectorAll('[data-tip-row]').forEach(function (td) {
+        function trigger(ev) {
+          var rk = td.dataset.tipRow;
+          var ax = axById[td.dataset.tipAx];
+          if (!ax) return;
+          if (rk === '__theory') {
+            TIP.showScore(ev, td, 'Dither in theory', ax, dither.theory[ax.id], { isDither: true, isTheory: true });
+          } else if (rk === '__today') {
+            TIP.showScore(ev, td, 'Dither today', ax, dither.today[ax.id], { isDither: true });
+          } else if (projBySlug[rk]) {
+            var p = projBySlug[rk];
+            TIP.showScore(ev, td, p.name, ax, p.scores[ax.id], { isDither: false });
+          }
+        }
+        td.addEventListener('mouseenter', trigger);
+        td.addEventListener('mousemove', function (ev) { TIP.move(ev, td); });
+        td.addEventListener('mouseleave', TIP.hide);
+        td.addEventListener('focus', function () { trigger(null); });
+        td.addEventListener('blur', TIP.hide);
+      });
+
+      tbl.querySelectorAll('[data-tip-header]').forEach(function (btn) {
+        var ax = axById[btn.dataset.tipHeader];
+        if (!ax) return;
+        btn.addEventListener('mouseenter', function (ev) { TIP.showAxis(ev, btn, ax); });
+        btn.addEventListener('mousemove', function (ev) { TIP.move(ev, btn); });
+        btn.addEventListener('mouseleave', TIP.hide);
+        btn.addEventListener('focus', function () { TIP.showAxis(null, btn, ax); });
+        btn.addEventListener('blur', TIP.hide);
+      });
+
+      var avgBtn = tbl.querySelector('[data-tip-avg]');
+      if (avgBtn) {
+        avgBtn.addEventListener('mouseenter', function (ev) { TIP.showAvg(ev, avgBtn, projects.length); });
+        avgBtn.addEventListener('mousemove', function (ev) { TIP.move(ev, avgBtn); });
+        avgBtn.addEventListener('mouseleave', TIP.hide);
+        avgBtn.addEventListener('focus', function () { TIP.showAvg(null, avgBtn, projects.length); });
+        avgBtn.addEventListener('blur', TIP.hide);
+      }
+    }
 
     var statusEl = document.getElementById('sort-status');
     if (statusEl) {

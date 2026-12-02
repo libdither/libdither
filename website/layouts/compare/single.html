@@ -44,14 +44,14 @@
       {{- $hi := $thPct -}}
       {{- if lt $thPct $v }}{{ $lo = $thPct }}{{ $hi = $v }}{{ end -}}
       {{- $w := sub $hi $lo -}}
-      <div class="bell">
+      <div class="bell" tabindex="0" data-bell-ax="{{ $ax.id }}">
         <div class="ax">{{ $ax.name }}<small>{{ $ax.blurb }}</small></div>
         <div class="bt">
           <div class="base"></div>
           <div class="gap" style="left:{{ $lo }}%;width:{{ $w }}%"></div>
-          <i class="theory" style="left:{{ $thPct }}%" title="Dither in theory: {{ $thPct }}%"></i>
-          <i class="today" style="left:{{ $tdPct }}%" title="Dither today: {{ $tdPct }}%"></i>
-          <i class="them" style="left:{{ $v }}%" title="{{ $proj.name }}: {{ $v }}%"></i>
+          <i class="theory" style="left:{{ $thPct }}%"></i>
+          <i class="today" style="left:{{ $tdPct }}%"></i>
+          <i class="them" style="left:{{ $v }}%"></i>
         </div>
         <div class="how">
           <b>{{ $ps.how }}</b> <span class="v num">{{ $v }}%</span>
@@ -105,5 +105,31 @@
   </section>
 
 {{ partial "footer.html" . }}</div>
+{{ partial "score-tip.html" . }}<script id="versus-tip-data" type="application/json">{{ dict "axes" $data.axes "proj" $proj "dither" $data.dither | jsonify | safeJS }}</script>
+<script>
+(function () {
+  var TIP = window.DitherScoreTip;
+  if (!TIP) return;
+  var D = JSON.parse(document.getElementById('versus-tip-data').textContent);
+  var axById = {};
+  D.axes.forEach(function (a) { axById[a.id] = a; });
+  document.querySelectorAll('[data-bell-ax]').forEach(function (row) {
+    var ax = axById[row.dataset.bellAx];
+    if (!ax) return;
+    var ps = D.proj.scores[ax.id];
+    var th = D.dither.theory[ax.id];
+    var td = D.dither.today[ax.id];
+    var foot = 'Dither in theory: <strong>' + th.pct + '%</strong> (' + th.vals.join(' · ') + ') · today ' + td.pct + '%';
+    function trigger(ev) {
+      TIP.showScore(ev, row, D.proj.name, ax, ps, { isDither: false, footerHtml: foot });
+    }
+    row.addEventListener('mouseenter', trigger);
+    row.addEventListener('mousemove', function (ev) { TIP.move(ev, row); });
+    row.addEventListener('mouseleave', TIP.hide);
+    row.addEventListener('focus', function () { trigger(null); });
+    row.addEventListener('blur', TIP.hide);
+  });
+})();
+</script>
 {{ partial "theme-script.html" . }}</body>
 </html>

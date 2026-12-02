@@ -81,16 +81,25 @@ def parse_axes() -> tuple[list[dict[str, Any]], dict[str, str]]:
         if m and m.group(1) in by_id:
             raw_clauses = [c.strip() for c in m.group(2).split("·")]
             clauses = []
-            for c in raw_clauses:
+            clause_details = []
+            for idx, c in enumerate(raw_clauses):
                 c = c.strip()
                 if not c:
                     continue
-                bm = re.match(r"^\([a-z]\)\s*\*\*(.+?)\*\*", c)
-                if bm:
-                    clauses.append(bm.group(1).strip())
+                cm = re.match(r"^\(([a-z])\)\s*\*\*(.+?)\*\*(?:\s*—\s*(.+?))?(?:\s*\(weight\s+(\d+(?:\.\d+)?)\))?$", c)
+                if cm:
+                    key = cm.group(1)
+                    label = cm.group(2).strip()
+                    detail = (cm.group(3) or "").strip()
+                    wt = float(cm.group(4)) if cm.group(4) else None
+                    clauses.append(label)
+                    clause_details.append({"key": key, "label": label, "detail": detail, "weight": int(wt) if (wt is not None and wt.is_integer()) else wt})
                 else:
-                    clauses.append(re.sub(r"^\([a-z]\)\s*", "", c).strip())
+                    label = re.sub(r"^\([a-z]\)\s*", "", c).strip()
+                    clauses.append(label)
+                    clause_details.append({"key": chr(ord("a") + idx), "label": label, "detail": "", "weight": None})
             by_id[m.group(1)]["clauses"] = clauses
+            by_id[m.group(1)]["clauseDetails"] = clause_details
 
     if not axes:
         sys.exit("ERROR: no axes found in _AXES.md")
