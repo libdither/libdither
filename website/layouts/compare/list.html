@@ -13,15 +13,15 @@
 <div class="page">
 {{ partial "nav.html" . }}
   <main class="page-main">
-  <h1>How Dither compares{{ if $data.meta.draft }}<span class="draft">draft scores</span>{{ end }}</h1>
-  <p class="lede">Every network Dither learns from, scored on the same {{ len $data.axes }} things Dither has to get right, as a
-    percentage of what Dither needs on each. <em>Dither in theory</em> is what the design documents argue it can reach;
-    <em>Dither today</em> is what runs. Most projects here are deployed and Dither is not, so read the second row first.</p>
+  <h1>{{ .Title | default "How Dither compares" }}{{ if $data.meta.draft }}<span class="draft">draft scores</span>{{ end }}</h1>
+  {{- if .Content }}
+  <div class="lede">{{ .Content }}</div>
+  {{- end }}
 
   <div class="top-grid">
     <div>
       <div class="tools">
-        <span class="hint">click any column header to sort · click a project to overlay on the radar (up to two) · click <em>vs →</em> for a head-to-head page</span>
+        <span class="hint"><strong>Hover for details</strong> · <strong>Click to sort</strong> · <strong>Check two to compare below</strong></span>
         <span class="sort-status" id="sort-status"></span>
       </div>
       <div class="wrap"><table class="matrix" id="matrix-table"></table></div>
@@ -163,7 +163,7 @@
       rows.map(function (p) {
         var pk = picks.find(function (x) { return x.slug === p.slug; });
         return '<tr class="' + (pk ? 'picked' : '') + '" style="' + (pk ? '--pc:' + COLORS[pk.slot] : '') + '">' +
-          '<td class="name"><button type="button" data-toggle="' + esc(p.slug) + '"><i class="sw"></i>' + esc(p.name) + '</button>' +
+          '<td class="name"><button type="button" data-toggle="' + esc(p.slug) + '" aria-pressed="' + (pk ? 'true' : 'false') + '"><i class="sw" aria-hidden="true"></i>' + esc(p.name) + '</button>' +
           '<span class="avg num">' + p.avg + '%</span>' +
           '<span class="kind">' + esc(p.kind) + ' · <a class="vs-link" href="' + esc(p.url) + '">vs →</a></span></td>' +
           axes.map(function (a) { return cellHtml(p.scores[a.id], a, p.slug, true); }).join('') + '</tr>';
