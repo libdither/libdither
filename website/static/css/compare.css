@@ -89,6 +89,12 @@ nav.top {
   font-size: 14.5px;
 }
 
+nav.top .nav-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
 nav.top .brand {
   display: inline-flex;
   align-items: center;
@@ -1216,7 +1222,10 @@ footer {
 
 @media (max-width: 920px) {
   .top-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .top-grid > * {
+    min-width: 0;
   }
   aside.radar-box {
     max-width: 340px;
@@ -1225,6 +1234,9 @@ footer {
 }
 
 @media (max-width: 800px) {
+  body {
+    overflow-x: clip;
+  }
   .page {
     padding: 20px 18px 52px;
   }
@@ -1236,14 +1248,19 @@ footer {
     font-size: 1.9rem;
   }
   .cols {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
   .bell {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 4px;
   }
   .bt {
     margin: 4px 10px;
+  }
+  .writeup table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 }

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-page-kind="docs">
+{{- $nav := .Site.Data.docs_nav -}}
+{{- $currentUrl := .Params.docsUrl | default .RelPermalink -}}
+{{- $tocHtml := .TableOfContents -}}
+{{- $hasToc := in $tocHtml "<li>" -}}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }} · Dither Docs</title>
+  <meta name="description" content="{{ .Summary | plainify | truncate 160 | default "Dither research documentation and decentralization stack." }}">
+  {{- with .Params.canonicalUrl }}
+  <link rel="canonical" href="{{ . }}">
+  {{- end }}
+{{ partial "theme-head.html" . }}{{ partial "transitions-head.html" . }}  <link rel="stylesheet" href="/css/transitions.css">
+  <link rel="stylesheet" href="/css/docs.css">
+  {{- if .Params.hasMath }}
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+  {{- end }}
+</head>
+<body class="docs-page">
+  <header class="docs-header">
+    <div class="docs-header-inner">
+{{ partial "nav.html" . }}
+    </div>
+  </header>
+
+  <div class="docs-backdrop" id="docs-backdrop" hidden></div>
+
+  <div class="docs-shell">
+    <aside class="toc-left" id="docs-sidebar" aria-label="Documentation chapters">
+      <div class="drawer-head">
+        <span class="drawer-title">Chapters</span>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Close chapters menu">&times;</button>
+      </div>
+      <nav class="toc-nav">
+        <ul class="sec-tree">
+          {{- range $nav.tree }}
+            {{ partial "docs-nav-item.html" (dict "node" . "current" $currentUrl) }}
+          {{- end }}
+        </ul>
+      </nav>
+      <div class="ai-key">Italics mark AI-drafted chapters not yet human-edited.</div>
+    </aside>
+
+    <div class="doc-col">
+      <main class="doc-main" id="doc-main">
+        <div class="doc-meta-row">
+          <span class="doc-crumb">{{ .Params.crumb | default "Documentation" }}</span>
+          {{- with .Params.sourcePath }}
+          <a class="doc-edit" href="https://github.com/libdither/libdither/blob/main/{{ . }}">source</a>
+          {{- end }}
+        </div>
+
+        {{- if $hasToc }}
+        <details class="mobile-toc">
+          <summary>On this page</summary>
+          {{ $tocHtml }}
+        </details>
+        {{- end }}
+
+        <article class="doc-body">
+          {{ .Content }}
+        </article>
+      </main>
+
+      <nav class="pager" aria-label="Chapter navigation">
+        <div class="pager-slot">
+          {{- with .Params.prev }}
+          <a class="pager-link prev" href="{{ .url }}" data-nav-prev>
+            <small>&larr; Previous</small>
+            <span>{{ .title }}</span>
+          </a>
+          {{- end }}
+        </div>
+        <div class="pager-slot pager-right">
+          {{- with .Params.next }}
+          <a class="pager-link next" href="{{ .url }}" data-nav-next>
+            <small>Next &rarr;</small>
+            <span>{{ .title }}</span>
+          </a>
+          {{- end }}
+        </div>
+      </nav>
+
+{{ partial "footer.html" . }}
+    </div>
+
+    <aside class="toc-right" aria-label="On this page">
+      {{- if $hasToc }}
+      <div class="toc-right-inner">
+        <div class="on-page">On this page</div>
+        {{ $tocHtml }}
+      </div>
+      {{- end }}
+    </aside>
+  </div>
+
+  <!-- Search modal -->
+  <div class="search-modal" id="docs-search-modal" hidden role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <svg class="search-ic" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4" stroke-linecap="round"/>
+        </svg>
+        <input type="search" id="docs-search-input" placeholder="Search docs…" autocomplete="off" spellcheck="false" aria-label="Search documentation">
+        <button type="button" class="search-esc" id="docs-search-close" aria-label="Close search"><kbd>Esc</kbd></button>
+      </div>
+      <div class="search-results" id="docs-search-results" role="listbox"></div>
+      <div class="search-foot">
+        <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+        <span><kbd>Enter</kbd> open</span>
+        <span><kbd>Esc</kbd> close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/docs.js" defer></script>
+{{ partial "theme-script.html" . }}</body>
+</html>

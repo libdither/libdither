@@ -3,3 +3,6 @@ resources
 public
 .direnv
 .hugo_build.lock
+content/docs
+static/docs
+data/docs_nav.json

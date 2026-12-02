@@ -7,15 +7,10 @@ cd "$(dirname "$0")"
 # across builds. Start clean instead.
 rm -rf public
 
-# Hugo first: it owns the site root. mdbook then fills in /docs/ underneath.
+# Stage research/ chapters (SUMMARY.md, pre-rendered KaTeX, search index, assets)
+# into Hugo's docs section, then build the entire site in one Hugo pass.
+node scripts/stage-docs.mjs
 hugo --gc
-mdbook build ../research -d ../website/public/docs
-
-# research/book.toml sets src = ".", so mdbook copies every non-markdown
-# file in that directory into the output -- including any stale build dir
-# left behind by running `mdbook build` there without -d. A fresh CI checkout
-# has none; drop it so local builds match.
-rm -rf public/docs/public
 
 # learner-theory's pages, served at /learner-theory/: the talk (the folder's
 # landing page), the explainer, the timeline, and the two model pages they link to. They are
@@ -40,9 +35,6 @@ EOF
 
 # Fail on dangling internal links. Offline: only file links are checked, never
 # http(s). --base resolves root-relative hrefs (/docs/...) from the Hugo pages
-# against public/. print.html is mdbook's concatenation of every chapter, and
-# its rewritten relative links are artifacts of that concatenation, not of the
-# sources. Known-dangling links that predate this check are allowlisted in
-# .lycheeignore, which lychee reads from the working directory.
-lychee --offline --no-progress --base public \
-  --exclude-path public/docs/print.html public
+# against public/. Known-dangling links that predate this check are allowlisted
+# in .lycheeignore, which lychee reads from the working directory.
+lychee --offline --no-progress --base public public

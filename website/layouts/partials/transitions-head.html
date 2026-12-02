@@ -1,0 +1,75 @@
+  <script>
+    (function () {
+      var html = document.documentElement;
+      function kindOf(urlStr) {
+        try {
+          var p = new URL(urlStr, location.href).pathname;
+          if (p === '/docs' || p.indexOf('/docs/') === 0) return 'docs';
+          if (p === '/compare' || p.indexOf('/compare/') === 0) return 'compare';
+          return 'home';
+        } catch (e) { return 'home'; }
+      }
+      function pairType(fromK, toK) {
+        if (fromK === toK) {
+          if (fromK === 'docs') return 'docs-to-docs';
+          if (fromK === 'compare') return 'compare-to-compare';
+          return 'same';
+        }
+        if (toK === 'docs') return 'site-to-docs';
+        if (fromK === 'docs') return 'docs-to-site';
+        if (toK === 'compare') return 'site-to-compare';
+        return 'compare-to-site';
+      }
+      var curKind = html.dataset.pageKind || kindOf(location.href);
+      var handledByVT = false;
+
+      if ('onpageswap' in window) {
+        window.addEventListener('pageswap', function (e) {
+          if (!e.viewTransition || !e.activation || !e.activation.entry) return;
+          var toK = kindOf(e.activation.entry.url);
+          html.dataset.vt = pairType(curKind, toK);
+          e.viewTransition.finished.finally(function () { delete html.dataset.vt; });
+        });
+      }
+      if ('onpagereveal' in window) {
+        window.addEventListener('pagereveal', function (e) {
+          if (!e.viewTransition) return;
+          handledByVT = true;
+          var fromUrl = (window.navigation && navigation.activation && navigation.activation.from)
+            ? navigation.activation.from.url : document.referrer;
+          var fromK = fromUrl ? kindOf(fromUrl) : curKind;
+          html.dataset.vt = pairType(fromK, curKind);
+          e.viewTransition.finished.finally(function () { delete html.dataset.vt; });
+        });
+      }
+
+      /* Fallback entrance for browsers without cross-document View Transitions */
+      try {
+        var raw = sessionStorage.getItem('dither-vt');
+        if (raw) {
+          sessionStorage.removeItem('dither-vt');
+          var rec = JSON.parse(raw);
+          if (rec && (Date.now() - rec.at) < 2500 && rec.from !== curKind) {
+            var fbClass = curKind === 'docs' ? 'vt-fb-docs' : 'vt-fb-page';
+            window.addEventListener('DOMContentLoaded', function () {
+              if (handledByVT) return;
+              html.classList.add(fbClass);
+              setTimeout(function () { html.classList.remove(fbClass); }, 520);
+            });
+          }
+        }
+      } catch (e) {}
+
+      document.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+        try {
+          var u = new URL(a.href, location.href);
+          if (u.origin !== location.origin) return;
+          if (u.pathname === location.pathname && u.search === location.search) return;
+          sessionStorage.setItem('dither-vt', JSON.stringify({ from: curKind, at: Date.now() }));
+        } catch (err) {}
+      });
+    })();
+  </script>

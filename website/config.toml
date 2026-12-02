@@ -20,8 +20,22 @@ theme = "book"
   url = 'https://matrix.to/#/#dither:matrix.org'
   weight = 5
 
-[markup.goldmark.parser.attribute]
-block = true
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.parser]
+      autoHeadingID = true
+      autoHeadingIDType = "github"
+      [markup.goldmark.parser.attribute]
+        block = true
+        title = true
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    noClasses = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
 
 [params]
   BookTheme = 'auto'

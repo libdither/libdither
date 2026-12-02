@@ -1,16 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page-kind="compare">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How Dither compares · Dither</title>
   <meta name="description" content="{{ .Description | default "Comparing decentralized, peer-to-peer, and privacy networks against the core things Dither has to get right." }}">
-{{ partial "theme-head.html" . }}  <link rel="stylesheet" href="/css/compare.css">
+{{ partial "theme-head.html" . }}{{ partial "transitions-head.html" . }}  <link rel="stylesheet" href="/css/transitions.css">
+  <link rel="stylesheet" href="/css/compare.css">
 </head>
 <body>
 {{- $data := .Site.Data.compare -}}
 <div class="page">
 {{ partial "nav.html" . }}
+  <main class="page-main">
   <h1>How Dither compares{{ if $data.meta.draft }}<span class="draft">draft scores</span>{{ end }}</h1>
   <p class="lede">Every network Dither learns from, scored on the same {{ len $data.axes }} things Dither has to get right, as a
     percentage of what Dither needs on each. <em>Dither in theory</em> is what the design documents argue it can reach;
@@ -78,6 +80,7 @@
     (Dither today checked at commit <code>{{ $data.meta.todayCommit }}</code>).
     Long-form prose mirror in <a href="/docs/comparisons.html">Docs &rarr; Comparisons</a>.
   </p>
+  </main>
 
 {{ partial "footer.html" . }}</div>
 {{ partial "score-tip.html" . }}<script id="compare-data" type="application/json">{{ $data | jsonify | safeJS }}</script>
