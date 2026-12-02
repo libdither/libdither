@@ -5,97 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dither</title>
   <meta name="description" content="An open-source toolbox and research program for privacy-respecting decentralized applications.">
-  <link rel="icon" href="/logo.svg" type="image/svg+xml">
-  <link rel="icon" href="/favicon.ico">
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('dither-theme');
-        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-      } catch (e) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="/css/home.css">
+{{ partial "theme-head.html" . }}  <link rel="stylesheet" href="/css/home.css">
 </head>
 <body>
 <div class="page">
-  <nav class="top">
-    <a class="brand" href="/">
-      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="18" y1="12" x2="55" y2="19"/>
-        <line x1="18" y1="12" x2="7" y2="33"/>
-        <line x1="18" y1="12" x2="36" y2="27"/>
-        <line x1="55" y1="19" x2="36" y2="27"/>
-        <line x1="55" y1="19" x2="52" y2="52"/>
-        <line x1="7" y1="33" x2="36" y2="27"/>
-        <line x1="7" y1="33" x2="25" y2="52"/>
-        <line x1="36" y1="27" x2="25" y2="52"/>
-        <line x1="36" y1="27" x2="52" y2="52"/>
-        <line x1="25" y1="52" x2="52" y2="52"/>
-        <circle cx="18" cy="12" r="5" fill="var(--bg)"/>
-        <circle cx="55" cy="19" r="5" fill="var(--bg)"/>
-        <circle cx="7" cy="33" r="5" fill="var(--bg)"/>
-        <circle cx="36" cy="27" r="5" fill="var(--bg)"/>
-        <circle cx="25" cy="52" r="5" fill="var(--bg)"/>
-        <circle cx="52" cy="52" r="5" fill="var(--bg)"/>
-      </svg>
-      <span>Dither</span>
-    </a>
-    <div class="nav-right">
-      <div class="links">
-        <a href="/docs/dither.html">Docs</a>
-        <a href="/docs/comparisons.html">Comparisons</a>
-        <a href="/docs/stack/overview.html">Stack</a>
-        <a href="/papers/distance-based-routing-whitepaper.pdf">Paper</a>
-        <a href="/learner-theory/">Learner Theory</a>
-        <a href="https://github.com/libdither/libdither">GitHub</a>
-      </div>
-      <div class="theme-toggle" role="group" aria-label="Color theme">
-        <button type="button" data-set-theme="light">Light</button>/
-        <button type="button" data-set-theme="dark">Dark</button>/
-        <button type="button" data-set-theme="system">System</button>
-      </div>
-    </div>
-  </nav>
-
+{{ partial "nav.html" . }}
   <article>
     {{ .Content }}
   </article>
 
-  <footer>
-    Solo project by zyansheep for now. Discussion and critique on
-    <a href="https://github.com/libdither/libdither">GitHub</a> and in Dither's
-    <a href="https://matrix.to/#/#dither:matrix.org">Matrix Space</a>.
-  </footer>
-</div>
-<script>
-  (function () {
-    var btns = document.querySelectorAll('[data-set-theme]');
-    function current() {
-      var t = document.documentElement.dataset.theme;
-      return (t === 'light' || t === 'dark') ? t : 'system';
-    }
-    function sync() {
-      var cur = current();
-      btns.forEach(function (b) {
-        b.setAttribute('aria-pressed', b.dataset.setTheme === cur ? 'true' : 'false');
-      });
-    }
-    btns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var next = b.dataset.setTheme;
-        if (next === 'system') {
-          delete document.documentElement.dataset.theme;
-          try { localStorage.removeItem('dither-theme'); } catch (e) {}
-        } else {
-          document.documentElement.dataset.theme = next;
-          try { localStorage.setItem('dither-theme', next); } catch (e) {}
-        }
-        sync();
-      });
-    });
-    sync();
-  })();
-</script>
-</body>
+{{ partial "footer.html" . }}</div>
+{{ partial "theme-script.html" . }}</body>
 </html>

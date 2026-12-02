@@ -1,0 +1,1346 @@
+{
+  "meta": {
+    "draft": true,
+    "todayCommit": "6f9663b9c60f",
+    "todayDate": "2026-12-01",
+    "todayNote": "routing sim + Noise TCP node"
+  },
+  "axes": [
+    {
+      "id": "D1",
+      "name": "Speed",
+      "blurb": "Fast enough for interactive apps, and getting faster as people join",
+      "clauses": [
+        "routes follow measured latency and bandwidth",
+        "lookups take few round trips",
+        "capacity grows with users"
+      ]
+    },
+    {
+      "id": "D2",
+      "name": "Privacy",
+      "blurb": "Hides who talks to whom and what you look up, at a level each app picks",
+      "clauses": [
+        "hides who talks to whom",
+        "hides what you fetch or look up",
+        "anonymity is a per-app dial"
+      ]
+    },
+    {
+      "id": "D3",
+      "name": "Persistence",
+      "blurb": "Data stays reachable while its owners sleep, without every phone holding everything",
+      "clauses": [
+        "reachable while the owner is offline",
+        "rare data survives",
+        "light devices hold only their share"
+      ]
+    },
+    {
+      "id": "D4",
+      "name": "Incentives",
+      "blurb": "Every resource someone spends on the network gets paid for",
+      "clauses": [
+        "routing work is counted",
+        "storage and bandwidth are paid",
+        "a light device can pay in another resource"
+      ]
+    },
+    {
+      "id": "D5",
+      "name": "Sybil & moderation",
+      "blurb": "Fake identities are costly and groups judge collectively, with no single king",
+      "clauses": [
+        "Sybil accounting in the protocol",
+        "moderation without one owner",
+        "governance and forks"
+      ]
+    },
+    {
+      "id": "D6",
+      "name": "No center",
+      "blurb": "Nothing central to seize: no directory, no DNS root, no hosted servers, data checks itself",
+      "clauses": [
+        "no central directory or identity root",
+        "no hosted servers needed",
+        "data verifies against its hash"
+      ]
+    },
+    {
+      "id": "D7",
+      "name": "Apps",
+      "blurb": "A platform for any app, not one silo: shared mutable state with live updates",
+      "clauses": [
+        "shared mutable state",
+        "live updates fan out",
+        "any app, not one silo"
+      ]
+    }
+  ],
+  "dither": {
+    "theoryAvg": 93,
+    "todayAvg": 5,
+    "todayNote": "routing sim + Noise TCP node",
+    "theory": {
+      "D1": {
+        "dots": [
+          "1",
+          "1",
+          "1"
+        ],
+        "vals": [
+          "1",
+          "1",
+          "1"
+        ],
+        "pct": 100,
+        "how": "latency coords",
+        "why": "latency-coordinate routing + directional trail search + every peer contributes capacity",
+        "prov": false,
+        "ahead": false
+      },
+      "D2": {
+        "dots": [
+          "1",
+          "0.5",
+          "1"
+        ],
+        "vals": [
+          "1",
+          "½",
+          "1"
+        ],
+        "pct": 83,
+        "how": "DAR + dial",
+        "why": "onion/garlic routing with per-app dial; latency coordinates leak coarse geography",
+        "prov": false,
+        "ahead": false
+      },
+      "D3": {
+        "dots": [
+          "1",
+          "0.5",
+          "1"
+        ],
+        "vals": [
+          "1",
+          "½",
+          "1"
+        ],
+        "pct": 83,
+        "how": "storage market",
+        "why": "paid stranger storage for offline owners; rare unpaid data still lacks a guarantee on trail search",
+        "prov": false,
+        "ahead": false
+      },
+      "D4": {
+        "dots": [
+          "1",
+          "1",
+          "1"
+        ],
+        "vals": [
+          "1",
+          "1",
+          "1"
+        ],
+        "pct": 100,
+        "how": "market",
+        "why": "cross-network contribution accounting and resource market for routing, storage, and compute",
+        "prov": false,
+        "ahead": false
+      },
+      "D5": {
+        "dots": [
+          "1",
+          "1",
+          "1"
+        ],
+        "vals": [
+          "1",
+          "1",
+          "1"
+        ],
+        "pct": 100,
+        "how": "n_eff",
+        "why": "correlation-based independence weighting (n_eff), collective judgment, and survivable forks",
+        "prov": false,
+        "ahead": false
+      },
+      "D6": {
+        "dots": [
+          "1",
+          "1",
+          "1"
+        ],
+        "vals": [
+          "1",
+          "1",
+          "1"
+        ],
+        "pct": 100,
+        "how": "hash DAG",
+        "why": "no directory authorities or hosted servers; immutable hash-linked DAG verified locally",
+        "prov": false,
+        "ahead": false
+      },
+      "D7": {
+        "dots": [
+          "1",
+          "0.5",
+          "1"
+        ],
+        "vals": [
+          "1",
+          "½",
+          "1"
+        ],
+        "pct": 83,
+        "how": "RHL links",
+        "why": "general app platform with signed mutable hash links; live subscription fan-out still to be designed",
+        "prov": false,
+        "ahead": false
+      }
+    },
+    "today": {
+      "D1": {
+        "dots": [
+          "0.5",
+          "0",
+          "0"
+        ],
+        "vals": [
+          "½",
+          "0",
+          "0"
+        ],
+        "pct": 17,
+        "how": "simulated",
+        "why": "coordinate routing runs in simulation only; no live lookup or network",
+        "prov": false,
+        "ahead": false
+      },
+      "D2": {
+        "dots": [
+          "0.5",
+          "0",
+          "0"
+        ],
+        "vals": [
+          "½",
+          "0",
+          "0"
+        ],
+        "pct": 17,
+        "how": "simulated",
+        "why": "Noise-encrypted links and simulated routing; no live onion routing",
+        "prov": false,
+        "ahead": false
+      },
+      "D3": {
+        "dots": [
+          "0",
+          "0",
+          "0"
+        ],
+        "vals": [
+          "0",
+          "0",
+          "0"
+        ],
+        "pct": 0,
+        "how": "designed",
+        "why": "design docs only",
+        "prov": false,
+        "ahead": false
+      },
+      "D4": {
+        "dots": [
+          "0",
+          "0",
+          "0"
+        ],
+        "vals": [
+          "0",
+          "0",
+          "0"
+        ],
+        "pct": 0,
+        "how": "designed",
+        "why": "design docs only",
+        "prov": false,
+        "ahead": false
+      },
+      "D5": {
+        "dots": [
+          "0",
+          "0",
+          "0"
+        ],
+        "vals": [
+          "0",
+          "0",
+          "0"
+        ],
+        "pct": 0,
+        "how": "designed",
+        "why": "design docs only",
+        "prov": false,
+        "ahead": false
+      },
+      "D6": {
+        "dots": [
+          "0",
+          "0",
+          "0"
+        ],
+        "vals": [
+          "0",
+          "0",
+          "0"
+        ],
+        "pct": 0,
+        "how": "designed",
+        "why": "design docs only",
+        "prov": false,
+        "ahead": false
+      },
+      "D7": {
+        "dots": [
+          "0",
+          "0",
+          "0"
+        ],
+        "vals": [
+          "0",
+          "0",
+          "0"
+        ],
+        "pct": 0,
+        "how": "designed",
+        "why": "design docs only",
+        "prov": false,
+        "ahead": false
+      }
+    }
+  },
+  "projects": [
+    {
+      "slug": "bittorrent",
+      "name": "BitTorrent",
+      "kind": "file sharing",
+      "status": "deployed, huge",
+      "anchor": "bittorrent",
+      "url": "/compare/bittorrent/",
+      "docsUrl": "/docs/comparisons.html#bittorrent",
+      "sourceFile": "research/awesome-protocols/bittorrent.md",
+      "avg": 26,
+      "scores": {
+        "D1": {
+          "dots": [
+            "0",
+            "0",
+            "1"
+          ],
+          "vals": [
+            "0",
+            "0",
+            "1"
+          ],
+          "pct": 33,
+          "how": "swarm bandwidth",
+          "why": "iterative DHT lookups take seconds across distant peers, but swarm download capacity scales with peers",
+          "prov": false,
+          "ahead": false
+        },
+        "D2": {
+          "dots": [
+            "0",
+            "0",
+            "0"
+          ],
+          "vals": [
+            "0",
+            "0",
+            "0"
+          ],
+          "pct": 0,
+          "how": "IPs public",
+          "why": "peer IPs are visible to swarms and trackers; DHT queries broadcast what hash you want",
+          "prov": false,
+          "ahead": false
+        },
+        "D3": {
+          "dots": [
+            "0.5",
+            "0",
+            "1"
+          ],
+          "vals": [
+            "½",
+            "0",
+            "1"
+          ],
+          "pct": 50,
+          "how": "while seeded",
+          "why": "stays online only while seeders remain up; rare files with few seeders die",
+          "prov": false,
+          "ahead": false
+        },
+        "D4": {
+          "dots": [
+            "0",
+            "0.5",
+            "0"
+          ],
+          "vals": [
+            "0",
+            "½",
+            "0"
+          ],
+          "pct": 17,
+          "how": "tit-for-tat",
+          "why": "tit-for-tat choking incentivizes bandwidth only within one active download swarm",
+          "prov": false,
+          "ahead": false
+        },
+        "D5": {
+          "dots": [
+            "0",
+            "0",
+            "0"
+          ],
+          "vals": [
+            "0",
+            "0",
+            "0"
+          ],
+          "pct": 0,
+          "how": "none",
+          "why": "no identity, Sybil, or moderation layer",
+          "prov": false,
+          "ahead": false
+        },
+        "D6": {
+          "dots": [
+            "0.5",
+            "1",
+            "1"
+          ],
+          "vals": [
+            "½",
+            "1",
+            "1"
+          ],
+          "pct": 83,
+          "how": "infohash",
+          "why": "Mainline DHT needs no central tracker once bootstrapped; piece hashes verify every downloaded chunk",
+          "prov": false,
+          "ahead": false
+        },
+        "D7": {
+          "dots": [
+            "0",
+            "0",
+            "0"
+          ],
+          "vals": [
+            "0",
+            "0",
+            "0"
+          ],
+          "pct": 0,
+          "how": "files only",
+          "why": "distributes static immutable file blobs only",
+          "prov": false,
+          "ahead": false
+        }
+      },
+      "issues": [
+        "<strong>High-latency content discovery.</strong> Finding providers for a hash means iterative DHT lookups — many round trips to far-away nodes before a transfer can even start, and cold lookups routinely take seconds.",
+        "<strong>No anonymity.</strong> Every peer&#x27;s IP address is visible to the swarm, to the DHT, and to anyone monitoring a tracker. DHT lookups also broadcast <em>what you are looking for</em> to every node on the lookup path.",
+        "<strong>Narrow incentives.</strong> Tit-for-tat works only inside one swarm for as long as you are actively downloading. There is no accounting across swarms or for routing, so rare files with few seeders simply die.",
+        "<strong>Files only.</strong> The protocol distributes static blobs; there is no notion of mutable data, naming, or interactive applications."
+      ],
+      "issuesPlain": [
+        "High-latency content discovery. Finding providers for a hash means iterative DHT lookups — many round trips to far-away nodes before a transfer can even start, and cold lookups routinely take seconds.",
+        "No anonymity. Every peer's IP address is visible to the swarm, to the DHT, and to anyone monitoring a tracker. DHT lookups also broadcast what you are looking for to every node on the lookup path.",
+        "Narrow incentives. Tit-for-tat works only inside one swarm for as long as you are actively downloading. There is no accounting across swarms or for routing, so rare files with few seeders simply die.",
+        "Files only. The protocol distributes static blobs; there is no notion of mutable data, naming, or interactive applications."
+      ],
+      "approach": [
+        "<a href=\"/docs/dither/directional-trail-search.html\">Directional Trail Search</a> replaces DHT lookups with data trails laid toward routing coordinates and announced through counting bloom filters, aiming for far fewer round trips to popular data. The admitted trade-off: no persistence guarantee for rare data (see the &quot;Downsides&quot; section there).",
+        "Hosting and retrieval can run over <a href=\"/docs/dither/02-routing.html\">Dither Anonymous Routing</a>, so neither seeders nor leechers expose their addresses to each other.",
+        "Contribution accounting applies across the whole network (routing, hosting, and fetching all count), rather than barter inside a single swarm — see &quot;Preventing Network Abuse&quot; in the routing doc."
+      ],
+      "learn": [],
+      "honesty": "Deployed at enormous scale for twenty years; Dither&#x27;s lookup design is only sketched and simulated.",
+      "hasNotes": false
+    },
+    {
+      "slug": "tor",
+      "name": "Tor",
+      "kind": "onion routing",
+      "status": "deployed, millions of users",
+      "anchor": "tor",
+      "url": "/compare/tor/",
+      "docsUrl": "/docs/comparisons.html#tor",
+      "sourceFile": "research/awesome-protocols/tor.md",
+      "avg": 20,
+      "scores": {
+        "D1": {
+          "dots": [
+            "0",
+            "0.5",
+            "0"
+          ],
+          "vals": [
+            "0",
+            "½",
+            "0"
+          ],
+          "pct": 17,
+          "how": "random relays",
+          "why": "topology-oblivious 3-hop circuits over a few thousand volunteer relays",
+          "prov": false,
+          "ahead": false
+        },
+        "D2": {
+          "dots": [
+            "1",
+            "0.5",
+            "0"
+          ],
+          "vals": [
+            "1",
+            "½",
+            "0"
+          ],
+          "pct": 50,
+          "how": "3 hops, fixed",
+          "why": "strong 3-hop onion routing hides endpoints, but fixed circuit length with no per-app dial",
+          "prov": false,
+          "ahead": false
+        },
+        "D3": {
+          "dots": [
+            "0",
+            "0",
+            "—"
+          ],
+          "vals": [
+            "0",
+            "0",
+            "—"
+          ],
+          "pct": 0,
+          "how": "no storage",
+          "why": "transport layer only; no persistence model",
+          "prov": false,
+          "ahead": false
+        },
+        "D4": {
+          "dots": [
+            "0",
+            "0",
+            "0"
+          ],
+          "vals": [
+            "0",
+            "0",
+            "0"
+          ],
+          "pct": 0,
+          "how": "volunteers",
+          "why": "purely unpaid volunteer relays",
+          "prov": false,
+          "ahead": false
+        },
+        "D5": {
+          "dots": [
+            "0.5",
+            "0",
+            "0"
+          ],
+          "vals": [
+            "½",
+            "0",
+            "0"
+          ],
+          "pct": 17,
+          "how": "dir. authorities",
+          "why": "directory authorities manually vet relays and block bad exits",
+          "prov": false,
+          "ahead": false
+        },
+        "D6": {
+          "dots": [
+            "0",
+            "0.5",
+            "—"
+          ],
+          "vals": [
+            "0",
+            "½",
+            "—"
+          ],
+          "pct": 25,
+          "how": "dir. authorities",
+          "why": "small fixed set of centrally operated directory authorities enumerate the relay consensus",
+          "prov": false,
+          "ahead": false
+        },
+        "D7": {
+          "dots": [
+            "0",
+            "0",
+            "1"
+          ],
+          "vals": [
+            "0",
+            "0",
+            "1"
+          ],
+          "pct": 33,
+          "how": "a transport",
+          "why": "general TCP transport for any app, with no built-in state or pub-sub layer",
+          "prov": false,
+          "ahead": false
+        }
+      },
+      "issues": [
+        "<strong>Too few relays.</strong> Routing is unpaid and purely voluntary, so a few thousand relays carry traffic for millions of users. The result is chronically low bandwidth and high latency.",
+        "<strong>Topology-oblivious relay selection.</strong> Relays are chosen randomly, ignoring latency and bandwidth between them. Circuits routinely cross oceans multiple times, making Tor unusable for latency-sensitive or high-throughput applications.",
+        "<strong>One-size-fits-all anonymity.</strong> Every application gets the same three-hop circuit whether it needs strong anonymity or just a little cover traffic. There is no dial.",
+        "<strong>Centralized trust root.</strong> The directory authorities that enumerate the network are a small set of centrally managed servers — a structural single point of failure and pressure target for an otherwise decentralized system."
+      ],
+      "issuesPlain": [
+        "Too few relays. Routing is unpaid and purely voluntary, so a few thousand relays carry traffic for millions of users. The result is chronically low bandwidth and high latency.",
+        "Topology-oblivious relay selection. Relays are chosen randomly, ignoring latency and bandwidth between them. Circuits routinely cross oceans multiple times, making Tor unusable for latency-sensitive or high-throughput applications.",
+        "One-size-fits-all anonymity. Every application gets the same three-hop circuit whether it needs strong anonymity or just a little cover traffic. There is no dial.",
+        "Centralized trust root. The directory authorities that enumerate the network are a small set of centrally managed servers — a structural single point of failure and pressure target for an otherwise decentralized system."
+      ],
+      "approach": [
+        "Nodes self-organize into a latency-based coordinate space, and a world model predicts latency/bandwidth/cost between nodes, so relay chains can be chosen to <em>meet targets</em> instead of at random (<a href=\"/docs/dither/02-routing.html\">Dither Anonymous Routing</a>).",
+        "The anonymity/performance trade-off is explicit and per-application: the user or developer states the latency, bandwidth, cost, and anonymity requirements, and the protocol selects routes accordingly.",
+        "Every node is a potential relay, and contribution accounting (route in proportion to what you contribute) targets a far larger relay pool than volunteer-only networks achieve.",
+        "Route setup plans to use a modified <a href=\"https://arxiv.org/abs/1507.05724v3\">HORNET</a>-style stateless onion protocol, with support for onion, garlic, multi-path, and pool routing, and pluggable encryption/transport schemes to hedge against any single one breaking.",
+        "There are no directory authorities; peer discovery is designed to expose as little of the network&#x27;s structure as possible (see <a href=\"/docs/dither/discovery.html\">Discovery</a>)."
+      ],
+      "learn": [],
+      "honesty": "Tor works today for millions of users and has decades of attack research behind it; Dither&#x27;s routing exists only in a Rust simulator.",
+      "hasNotes": false
+    },
+    {
+      "slug": "i2p",
+      "name": "I2P",
+      "kind": "garlic routing",
+      "status": "deployed, small",
+      "anchor": "i2p",
+      "url": "/compare/i2p/",
+      "docsUrl": "/docs/comparisons.html#i2p",
+      "sourceFile": "research/awesome-protocols/i2p.md",
+      "avg": 35,
+      "scores": {
+        "D1": {
+          "dots": [
+            "0",
+            "0.5",
+            "0.5"
+          ],
+          "vals": [
+            "0",
+            "½",
+            "½"
+          ],
+          "pct": 33,
+          "how": "random tunnels",
+          "why": "tunnel hops mostly ignore latency, though every router contributes transit by default",
+          "prov": false,
+          "ahead": false
+        },
+        "D2": {
+          "dots": [
+            "1",
+            "1",
+            "0.5"
+          ],
+          "vals": [
+            "1",
+            "1",
+            "½"
+          ],
+          "pct": 83,
+          "how": "garlic routing",
+          "why": "internal garlic-routed tunnels hide endpoints and lookups; apps can tune tunnel hop counts (without latency targeting)",
+          "prov": false,
+          "ahead": false
+        },
+        "D3": {
+          "dots": [
+            "0",
+            "0",
+            "—"
+          ],
+          "vals": [
+            "0",
+            "0",
+            "—"
+          ],
+          "pct": 0,
+          "how": "no storage",
+          "why": "transport layer only; no persistence model",
+          "prov": false,
+          "ahead": false
+        },
+        "D4": {
+          "dots": [
+            "0.5",
+            "0",
+            "0"
+          ],
+          "vals": [
+            "½",
+            "0",
+            "0"
+          ],
+          "pct": 17,
+          "how": "routes by default",
+          "why": "every router carries transit traffic by default, but light devices cannot trade another resource for bandwidth",
+          "prov": false,
+          "ahead": false
+        },
+        "D5": {
+          "dots": [
+            "0.5",
+            "0",
+            "0"
+          ],
+          "vals": [
+            "½",
+            "0",
+            "0"
+          ],
+          "pct": 17,
+          "how": "peer profiling",
+          "why": "local peer profiling mitigates bad routers, but small enumerable netDb faces Sybil pressure",
+          "prov": false,
+          "ahead": false
+        },
+        "D6": {
+          "dots": [
+            "0.5",
+            "1",
+            "—"
+          ],
+          "vals": [
+            "½",
+            "1",
+            "—"
+          ],
+          "pct": 75,
+          "how": "reseed servers",
+          "why": "peer-to-peer floodfill netDb needs no central servers after initial reseed bootstrap",
+          "prov": false,
+          "ahead": false
+        },
+        "D7": {
+          "dots": [
+            "0",
+            "0",
+            "0.5"
+          ],
+          "vals": [
+            "0",
+            "0",
+            "½"
+          ],
+          "pct": 17,
+          "how": "silo",
+          "why": "transport overlay mostly used by I2P-specific internal apps",
+          "prov": false,
+          "ahead": false
+        }
+      },
+      "issues": [
+        "<strong>Same slowness class as Tor.</strong> Tunnel hops are still selected with little regard for measured latency or bandwidth, so I2P inherits low data rates and high latency.",
+        "<strong>Unfriendly to light devices.</strong> The participation model assumes every node contributes routing bandwidth. Phones, metered connections, and low-uptime laptops can&#x27;t meaningfully pull their weight, and there is no good mechanism for them to trade some other resource (storage, compute, money) for network use.",
+        "<strong>Small, enumerable network.</strong> The netDb floodfill mechanism lets anyone enumerate most of the network&#x27;s routers, and the total network is small enough that traffic-analysis and Sybil pressure are realistic concerns.",
+        "<strong>Application silo.</strong> I2P is its own walled garden; using it means building specifically for it, and reaching the normal internet through it is marginal."
+      ],
+      "issuesPlain": [
+        "Same slowness class as Tor. Tunnel hops are still selected with little regard for measured latency or bandwidth, so I2P inherits low data rates and high latency.",
+        "Unfriendly to light devices. The participation model assumes every node contributes routing bandwidth. Phones, metered connections, and low-uptime laptops can't meaningfully pull their weight, and there is no good mechanism for them to trade some other resource (storage, compute, money) for network use.",
+        "Small, enumerable network. The netDb floodfill mechanism lets anyone enumerate most of the network's routers, and the total network is small enough that traffic-analysis and Sybil pressure are realistic concerns.",
+        "Application silo. I2P is its own walled garden; using it means building specifically for it, and reaching the normal internet through it is marginal."
+      ],
+      "approach": [
+        "The same latency/bandwidth-aware relay selection as described for Tor applies here: DAR&#x27;s coordinate routing and world model directly target I2P&#x27;s &quot;random hops are slow&quot; problem.",
+        "The bandwidth-exchange scheme is meant to be friendly to devices that can&#x27;t contribute much bandwidth: contribution is measured across resource types (routing, storage, compute), and the planned market layers let a light device pay for network use with whatever it <em>can</em> provide — see the routing doc&#x27;s incentive analysis and the <a href=\"/docs/stack/overview.html\">stack overview</a> for the economic layers.",
+        "Dither aims to be a general application platform (chat, comments, files, search), not a single-purpose anonymity silo."
+      ],
+      "learn": [],
+      "honesty": "Running since 2003 with every node routing by default; Dither has no live network yet.",
+      "hasNotes": false
+    },
+    {
+      "slug": "freenet",
+      "name": "Freenet",
+      "kind": "decentralized app platform",
+      "status": "live alpha, ~440 peers",
+      "anchor": "freenet",
+      "url": "/compare/freenet/",
+      "docsUrl": "/docs/comparisons.html#freenet",
+      "sourceFile": "research/awesome-protocols/freenet.md",
+      "avg": 45,
+      "scores": {
+        "D1": {
+          "dots": [
+            "0.5",
+            "0.5",
+            "0.5"
+          ],
+          "vals": [
+            "½",
+            "½",
+            "½"
+          ],
+          "pct": 50,
+          "how": "learned routing",
+          "why": "hash-ring locations are geographically random, partially recovered by per-neighbor isotonic models; tail hops hit the 10-hop cap at ~440 peers",
+          "prov": false,
+          "ahead": false
+        },
+        "D2": {
+          "dots": [
+            "0",
+            "0",
+            "0"
+          ],
+          "vals": [
+            "0",
+            "0",
+            "0"
+          ],
+          "pct": 0,
+          "how": "removed",
+          "why": "anonymity was deliberately removed from core; ring locations leak IP /24 prefixes",
+          "prov": false,
+          "ahead": false
+        },
+        "D3": {
+          "dots": [
+            "1",
+            "0.5",
+            "1"
+          ],
+          "vals": [
+            "1",
+            "½",
+            "1"
+          ],
+          "pct": 83,
+          "how": "replicated contracts",
+          "why": "contract state is replicated across peer network while peers stay up; altruism-only caching risks eviction of rare state",
+          "prov": false,
+          "ahead": false
+        },
+        "D4": {
+          "dots": [
+            "0",
+            "0",
+            "0"
+          ],
+          "vals": [
+            "0",
+            "0",
+            "0"
+          ],
+          "pct": 0,
+          "how": "goodwill",
+          "why": "relies on donated surplus capacity; whitepaper flags missing incentive layer as an open problem",
+          "prov": false,
+          "ahead": false
+        },
+        "D5": {
+          "dots": [
+            "0.5",
+            "0",
+            "0"
+          ],
+          "vals": [
+            "½",
+            "0",
+            "0"
+          ],
+          "pct": 17,
+          "how": "IP prefixes",
+          "why": "locations hash IP /24 prefixes to raise grinding cost; reputation contracts deferred to app layer",
+          "prov": false,
+          "ahead": false
+        },
+        "D6": {
+          "dots": [
+            "0.5",
+            "1",
+            "0.5"
+          ],
+          "vals": [
+            "½",
+            "1",
+            "½"
+          ],
+          "pct": 67,
+          "how": "state unverified",
+          "why": "peer-to-peer after gateway join, but contract keys commit to code/params rather than state (stale-but-valid state possible)",
+          "prov": false,
+          "ahead": false
+        },
+        "D7": {
+          "dots": [
+            "1",
+            "1",
+            "1"
+          ],
+          "vals": [
+            "1",
+            "1",
+            "1"
+          ],
+          "pct": 100,
+          "how": "WASM contracts",
+          "why": "WebAssembly CRDT contracts with leased subscription trees for real-time general-purpose apps",
+          "prov": false,
+          "ahead": true
+        }
+      },
+      "issues": [
+        "<strong>No anonymity, by design.</strong> Unlike classic Freenet (and unlike Dither), anonymity was deliberately removed from the core and deferred to future application-layer services that do not exist yet. Today, peer locations leak your IP prefix and traffic is only hop-by-hop encrypted.",
+        "<strong>No incentive layer.</strong> Peers are expected to donate &quot;surplus resources&quot; out of goodwill. The whitepaper itself lists the missing incentive/abuse layer as the open problem that &quot;determines whether the network grows past a small community.&quot;",
+        "<strong>Weak Sybil resistance.</strong> Locations are hashes of IP /24 prefixes — a mitigation that raises, not eliminates, the cost of grinding chosen ring locations. Defenses (reputation contracts like &quot;Ghost Keys&quot;) are deferred to the application layer, which itself routes through the same vulnerable ring — a bootstrap circularity the whitepaper concedes.",
+        "<strong>State is not content-verifiable.</strong> A contract key commits to code and params, not to state. Readers must trust replicas&#x27; <code>valid</code> predicates, and nothing stops a peer from serving <em>stale-but-valid</em> state. Correctness of the merge function is entirely the contract author&#x27;s burden — if it isn&#x27;t truly associative/commutative/idempotent, replicas silently diverge, and the platform &quot;detects this as a downstream symptom.&quot;",
+        "<strong>Unproven at scale.</strong> Deployed evidence is a single 24-hour snapshot at ~440 concurrent peers, where p95/p99 GET path lengths were already at the 10-hop cap (truncating the tail, so the real tail is unmeasured). Congestion control is unsolved (the production default is a fixed-rate token bucket; LEDBAT/BBR variants are experimental). The live network is alpha-quality: mandatory telemetry, forced auto-updates, and an issue tracker full of propagation-stall and replica-divergence bugs.",
+        "<strong>Community baggage.</strong> The 2023 rewrite was pushed through over the objection of the existing maintainers, who took the old network (and its anonymity mission) to Hyphanet. The new project kept the famous name but dropped the purpose the name stood for — alienating part of its own base while inheriting the old network&#x27;s reputation."
+      ],
+      "issuesPlain": [
+        "No anonymity, by design. Unlike classic Freenet (and unlike Dither), anonymity was deliberately removed from the core and deferred to future application-layer services that do not exist yet. Today, peer locations leak your IP prefix and traffic is only hop-by-hop encrypted.",
+        "No incentive layer. Peers are expected to donate \"surplus resources\" out of goodwill. The whitepaper itself lists the missing incentive/abuse layer as the open problem that \"determines whether the network grows past a small community.\"",
+        "Weak Sybil resistance. Locations are hashes of IP /24 prefixes — a mitigation that raises, not eliminates, the cost of grinding chosen ring locations. Defenses (reputation contracts like \"Ghost Keys\") are deferred to the application layer, which itself routes through the same vulnerable ring — a bootstrap circularity the whitepaper concedes.",
+        "State is not content-verifiable. A contract key commits to code and params, not to state. Readers must trust replicas' valid predicates, and nothing stops a peer from serving stale-but-valid state. Correctness of the merge function is entirely the contract author's burden — if it isn't truly associative/commutative/idempotent, replicas silently diverge, and the platform \"detects this as a downstream symptom.\"",
+        "Unproven at scale. Deployed evidence is a single 24-hour snapshot at ~440 concurrent peers, where p95/p99 GET path lengths were already at the 10-hop cap (truncating the tail, so the real tail is unmeasured). Congestion control is unsolved (the production default is a fixed-rate token bucket; LEDBAT/BBR variants are experimental). The live network is alpha-quality: mandatory telemetry, forced auto-updates, and an issue tracker full of propagation-stall and replica-divergence bugs.",
+        "Community baggage. The 2023 rewrite was pushed through over the objection of the existing maintainers, who took the old network (and its anonymity mission) to Hyphanet. The new project kept the famous name but dropped the purpose the name stood for — alienating part of its own base while inheriting the old network's reputation."
+      ],
+      "approach": [
+        "<strong>Anonymity is first-class, not a future service.</strong> DAR onion-routes connections by default and exposes anonymity as a per-application dial alongside latency, bandwidth, and cost (<a href=\"/docs/dither/02-routing.html\">routing</a>, <a href=\"/docs/dither/measuring-anonymity.html\">measuring anonymity</a>). Freenet&#x27;s answer to anonymity is currently &quot;build it yourself on top.&quot;",
+        "<strong>Data stays verifiable.</strong> Dither&#x27;s substrate is an immutable hash-linked DAG — any fetched object checks against its hash — with mutability layered on top via <a href=\"/docs/dither/reverse-hash-lookup.html\">Reverse Hash Lookup</a> links rather than by trusting unverifiable mutable state held by strangers.",
+        "<strong>Latency-coordinate routing instead of a hash ring.</strong> Freenet&#x27;s ring locations are cryptographic (geographically random) and recover performance through a learned per-neighbor cost model; Dither&#x27;s routing coordinates <em>are</em> measured latency, so the overlay reflects physical topology directly. Dither accepts the coarse-location leak this implies because it makes efficient onion routing cheap; Freenet avoids the leak but pays with geography-oblivious routes and a more complex adaptive layer.",
+        "<strong>The economy is designed in, not deferred.</strong> Freenet runs on altruism and lists incentives, Sybil resistance, and abuse-resistance as open problems. Dither&#x27;s <a href=\"/docs/stack/overview.html\">stack</a> is built around exactly these layers from the start: markets for storage/bandwidth/compute, pool-equity money with demurrage, correlation-aware (n_eff) Sybil accounting, and governance mechanisms. The bet is that a network without an economy never grows one; Freenet&#x27;s trajectory will test the opposite bet.",
+        "<strong>Verification has a budget ladder.</strong> Where Freenet offers per-contract validity predicates, Dither&#x27;s <a href=\"/docs/stack/01-agent.html\">agent layer</a> treats verification as a certainty-per-cost dial: predicate checks in <a href=\"https://disp-lang.net\">Disp</a>, sampled k-replication, and Truebit-style bisection of execution traces, chosen per stake of the claim."
+      ],
+      "learn": [
+        "<strong>Application-defined summary/delta sync</strong> is a clean generalization of anti-entropy: each application supplies its own summary and delta types, so reconciliation cost tracks application semantics. Something like it would fit naturally over DTS/RHL data structures.",
+        "<strong>Learned adaptive routing</strong> (per-neighbor isotonic-regression models of latency/failure/throughput) is a concrete, deployed mechanism for the &quot;world model&quot; DAR wants, and simpler than full RL.",
+        "<strong>Leased subscription trees</strong> are a working solution for real-time update fan-out that Dither Chat will need some equivalent of.",
+        "<strong>Deterministic whole-network simulation</strong> (Freenet uses a Turmoil-based harness where an entire network replays bit-for-bit from a seed) is the right way to test DBR/DTS before deployment.",
+        "<strong>Honesty as documentation practice</strong>: the whitepaper&#x27;s explicit deployed/implemented/experimental/open status table is worth imitating."
+      ],
+      "honesty": "Freenet is ahead of Dither in the only currency that ultimately counts: it has a running network, a working real-time chat app (River), and published measurements. Dither has, so far, a deeper design — especially on incentives, Sybil resistance, verification, and anonymity, which are precisely the areas where Freenet&#x27;s own whitepaper admits it has no solution yet. Whether those layers can be retrofitted onto a running network (Freenet&#x27;s path) or must be designed in from the start (Dither&#x27;s path) is an open empirical question, and Freenet is the experiment most worth watching.",
+      "hasNotes": true
+    },
+    {
+      "slug": "quiet",
+      "name": "Quiet",
+      "kind": "serverless team chat",
+      "status": "ships desktop & Android",
+      "anchor": "quiet",
+      "url": "/compare/quiet/",
+      "docsUrl": "/docs/comparisons.html#quiet",
+      "sourceFile": "research/awesome-protocols/quiet.md",
+      "avg": 29,
+      "scores": {
+        "D1": {
+          "dots": [
+            "0",
+            "0.5",
+            "0"
+          ],
+          "vals": [
+            "0",
+            "½",
+            "0"
+          ],
+          "pct": 17,
+          "how": "via Tor",
+          "why": "routes exclusively over Tor onion services; peer list comes from the synced community log",
+          "prov": false,
+          "ahead": false
+        },
+        "D2": {
+          "dots": [
+            "1",
+            "1",
+            "0"
+          ],
+          "vals": [
+            "1",
+            "1",
+            "0"
+          ],
+          "pct": 67,
+          "how": "Tor onions",
+          "why": "members connect only over Tor onion services with no dial; global passive observer still sees member activity",
+          "prov": false,
+          "ahead": false
+        },
+        "D3": {
+          "dots": [
+            "0",
+            "0",
+            "0"
+          ],
+          "vals": [
+            "0",
+            "0",
+            "0"
+          ],
+          "pct": 0,
+          "how": "overlapping online",
+          "why": "requires a continuous chain of online members and full community replication on every device",
+          "prov": false,
+          "ahead": false
+        },
+        "D4": {
+          "dots": [
+            "0",
+            "0",
+            "0"
+          ],
+          "vals": [
+            "0",
+            "0",
+            "0"
+          ],
+          "pct": 0,
+          "how": "none",
+          "why": "no strangers host data, so no payment layer exists",
+          "prov": false,
+          "ahead": false
+        },
+        "D5": {
+          "dots": [
+            "0.5",
+            "0",
+            "0"
+          ],
+          "vals": [
+            "½",
+            "0",
+            "0"
+          ],
+          "pct": 17,
+          "how": "owner is CA",
+          "why": "community owner signs member certs; owner is single mod-king and member removal is incomplete",
+          "prov": false,
+          "ahead": false
+        },
+        "D6": {
+          "dots": [
+            "0",
+            "1",
+            "0.5"
+          ],
+          "vals": [
+            "0",
+            "1",
+            "½"
+          ],
+          "pct": 50,
+          "how": "owner CA",
+          "why": "almost no servers (GitHub updates + Apple push), but community owner acts as central CA; message order trusts timestamps",
+          "prov": false,
+          "ahead": false
+        },
+        "D7": {
+          "dots": [
+            "1",
+            "0.5",
+            "0"
+          ],
+          "vals": [
+            "1",
+            "½",
+            "0"
+          ],
+          "pct": 50,
+          "how": "chat only",
+          "why": "OrbitDB CRDT log for team chat; live delivery requires online peers; single-app silo",
+          "prov": false,
+          "ahead": false
+        }
+      },
+      "issues": [
+        "<strong>Liveness-bound delivery.</strong> Messages arrive only through &quot;a continuous chain of online peers&quot; (<a href=\"https://github.com/TryQuiet/quiet/#technical-overview\">README</a>); communities &quot;rely on community members being online, at continuously overlapping times&quot; (<a href=\"https://github.com/TryQuiet/quiet/wiki/Quiet-FAQ#session\">FAQ</a>). The owner must be online for anyone to join (<a href=\"https://github.com/TryQuiet/quiet/wiki/Quiet-FAQ#why-is-joining-a-community-so-slow-sometimes\">FAQ</a>). This is wall 1 of the descent (&quot;laptops sleep&quot;), unsolved.",
+        "<strong>Full replication on every device.</strong> No stranger ever holds data, so there is nothing to pay for — but a group&#x27;s state &quot;will grow and grow until it is too big for any user&#x27;s device&quot; (<a href=\"https://github.com/TryQuiet/quiet/wiki/Quiet-FAQ#how-does-sending-images-and-files-work-in-quiet\">FAQ</a>), and the planned answer is timed deletion. A multi-year community archive is exactly what the design gives up. Phones carry the full replica too, and the iOS app has no notifications without a central push service (<a href=\"https://github.com/TryQuiet/quiet/#features\">README</a>).",
+        "<strong>Inherits Tor&#x27;s problems.</strong> Everything listed under <a href=\"/compare/tor/\">Tor</a> applies: few relays, topology-oblivious routes, one fixed anonymity level, central directory authorities. If Tor is down, Quiet does not work (<a href=\"https://github.com/TryQuiet/quiet/wiki/Quiet-FAQ#if-the-tor-network-goes-down-will-quiet-still-work\">FAQ</a>), and a global passive observer still &quot;learns which MEMBERS are communicating to each other, and when&quot; (<a href=\"https://github.com/TryQuiet/quiet/wiki/Threat-Model#known-weaknesses\">threat model</a>).",
+        "<strong>The owner is the mod-king.</strong> Sybil resistance, membership, moderation, and governance all reduce to one owner&#x27;s key. A malicious owner can issue duplicate usernames (<a href=\"https://github.com/TryQuiet/quiet/wiki/Quiet-FAQ#how-does-username-registration-work\">FAQ</a>); member removal and moderation tools are not yet built (<a href=\"https://github.com/TryQuiet/quiet/#post-10-features\">README</a>), and the threat model concedes a member can &quot;prevent the owner from removing them&quot; and send messages that appear to come from another member (<a href=\"https://github.com/TryQuiet/quiet/wiki/Threat-Model#known-weaknesses\">threat model</a>).",
+        "<strong>Small by construction.</strong> The stated limit is roughly 30–100 members per community (<a href=\"https://github.com/TryQuiet/quiet/#post-10-features\">README</a>). Message order trusts senders&#x27; timestamps (<a href=\"https://github.com/TryQuiet/quiet/wiki/Quiet-FAQ#how-does-quiet-order-messages-right-now\">FAQ</a>). The project describes itself as unaudited and not for security-critical use (<a href=\"https://github.com/TryQuiet/quiet/#contributing-to-quiet\">README</a>)."
+      ],
+      "issuesPlain": [
+        "Liveness-bound delivery. Messages arrive only through \"a continuous chain of online peers\" (README); communities \"rely on community members being online, at continuously overlapping times\" (FAQ). The owner must be online for anyone to join (FAQ). This is wall 1 of the descent (\"laptops sleep\"), unsolved.",
+        "Full replication on every device. No stranger ever holds data, so there is nothing to pay for — but a group's state \"will grow and grow until it is too big for any user's device\" (FAQ), and the planned answer is timed deletion. A multi-year community archive is exactly what the design gives up. Phones carry the full replica too, and the iOS app has no notifications without a central push service (README).",
+        "Inherits Tor's problems. Everything listed under Tor applies: few relays, topology-oblivious routes, one fixed anonymity level, central directory authorities. If Tor is down, Quiet does not work (FAQ), and a global passive observer still \"learns which MEMBERS are communicating to each other, and when\" (threat model).",
+        "The owner is the mod-king. Sybil resistance, membership, moderation, and governance all reduce to one owner's key. A malicious owner can issue duplicate usernames (FAQ); member removal and moderation tools are not yet built (README), and the threat model concedes a member can \"prevent the owner from removing them\" and send messages that appear to come from another member (threat model).",
+        "Small by construction. The stated limit is roughly 30–100 members per community (README). Message order trusts senders' timestamps (FAQ). The project describes itself as unaudited and not for security-critical use (README)."
+      ],
+      "approach": [
+        "For a small group that trusts its owner and is online at overlapping times, Quiet&#x27;s design is close to sufficient, and most of Dither&#x27;s machinery would be overkill. Dither&#x27;s case begins exactly where Quiet&#x27;s assumptions break: members who are rarely online together, history larger than a phone, groups too large or too open for a single owner, and adversaries who watch traffic.",
+        "Persistence across sleeping members is meant to come from paid storage by non-members (<a href=\"/docs/stack/03-market.html\">3 · The Market</a>), with possession checked rather than trusted (<a href=\"/docs/stack/01-agent.html\">1 · The Agent</a>), instead of from full replication on every member&#x27;s device.",
+        "Membership and moderation are meant to rest on correlation-aware Sybil accounting and group mechanisms (<a href=\"/docs/stack/05-immune.html\">5 · The Immune System</a>, <a href=\"/docs/stack/06-governance.html\">6 · Governance</a>) rather than a single certificate authority.",
+        "Anonymity comes from <a href=\"/docs/dither/02-routing.html\">Dither Anonymous Routing</a> instead of a dependency on Tor, with the same caveats as in the <a href=\"/compare/tor/\">Tor</a> section."
+      ],
+      "learn": [],
+      "honesty": "Quiet ships working desktop and Android apps today; Dither Chat does not exist yet. Quiet is the baseline Dither Chat has to beat for small groups, and the honest pitch is the list of conditions above under which Quiet stops working.",
+      "hasNotes": true
+    },
+    {
+      "slug": "atproto",
+      "name": "AT Protocol",
+      "kind": "unbundled social servers",
+      "status": "tens of millions of accounts",
+      "anchor": "at-protocol",
+      "url": "/compare/atproto/",
+      "docsUrl": "/docs/comparisons.html#at-protocol",
+      "sourceFile": "research/awesome-protocols/atproto.md",
+      "avg": 48,
+      "scores": {
+        "D1": {
+          "dots": [
+            "1",
+            "1",
+            "0"
+          ],
+          "vals": [
+            "1",
+            "1",
+            "0"
+          ],
+          "pct": 67,
+          "how": "hosted servers",
+          "why": "clearnet HTTPS and centralized/hosted AppViews make reads fast, but more users add server cost rather than peer capacity",
+          "prov": false,
+          "ahead": false
+        },
+        "D2": {
+          "dots": [
+            "0",
+            "0",
+            "0"
+          ],
+          "vals": [
+            "0",
+            "0",
+            "0"
+          ],
+          "pct": 0,
+          "how": "public by default",
+          "why": "clearnet HTTPS over hosted PDSes; public firehose by default and Spaces explicitly offers access control, not E2EE",
+          "prov": false,
+          "ahead": false
+        },
+        "D3": {
+          "dots": [
+            "1",
+            "0.5",
+            "1"
+          ],
+          "vals": [
+            "1",
+            "½",
+            "1"
+          ],
+          "pct": 83,
+          "how": "PDS hosts",
+          "why": "always-on PDS servers serve offline users and light clients, though rare repos vanish if a host shuts down unmirrored",
+          "prov": false,
+          "ahead": false
+        },
+        "D4": {
+          "dots": [
+            "—",
+            "0",
+            "0"
+          ],
+          "vals": [
+            "—",
+            "0",
+            "0"
+          ],
+          "pct": 0,
+          "how": "outside funding",
+          "why": "nothing in the protocol pays for PDS hosting, Relays, AppViews, or moderation labelers",
+          "prov": false,
+          "ahead": false
+        },
+        "D5": {
+          "dots": [
+            "0",
+            "1",
+            "0.5"
+          ],
+          "vals": [
+            "0",
+            "1",
+            "½"
+          ],
+          "pct": 50,
+          "how": "labelers",
+          "why": "no protocol-level Sybil accounting, but composable third-party labelers separate speech from reach; exit is portable though did:plc is central",
+          "prov": false,
+          "ahead": false
+        },
+        "D6": {
+          "dots": [
+            "0",
+            "0",
+            "1"
+          ],
+          "vals": [
+            "0",
+            "0",
+            "1"
+          ],
+          "pct": 33,
+          "how": "did:plc",
+          "why": "signed Merkle Search Tree repositories verify cryptographically, but accounts rely on hosted PDSes and the central PLC directory (or DNS)",
+          "prov": false,
+          "ahead": false
+        },
+        "D7": {
+          "dots": [
+            "1",
+            "1",
+            "1"
+          ],
+          "vals": [
+            "1",
+            "1",
+            "1"
+          ],
+          "pct": 100,
+          "how": "lexicons",
+          "why": "typed Lexicon schemas, global firehose relays, and custom AppViews powering many independent social/web apps",
+          "prov": false,
+          "ahead": true
+        }
+      },
+      "issues": [
+        "<strong>Still servers and landlords, just unbundled.</strong> Ordinary users do not run a PDS, Relay, or App View; they rely on hosted providers (overwhelmingly Bluesky Social PBC today). Portability lets you <em>leave</em> a bad PDS — if you control a rotation key and have another host to move to — but by default your PDS holds your repository signing key, proxies your requests, and sees your traffic and metadata.",
+        "<strong>No anonymity, and public-by-default data.</strong> Core atproto is explicitly a public broadcast system over plain HTTPS/WebSockets, with no onion routing or traffic-analysis protection. Even its permissioned-data extension (<a href=\"https://github.com/bluesky-social/proposals/blob/main/0016-permissioned-data/README.md#introduction\">Atproto Spaces</a>) specifies &quot;access control, not confidentiality&quot;: it is not end-to-end encrypted, and both PDSes and authorized app services read the plaintext so server-side indexing and moderation keep working.",
+        "<strong>A central identity root (<code>did:plc</code>).</strong> Most accounts rely on <a href=\"https://web.plc.directory/spec/v0.1/did-plc\">\u0000TOK1\u0000</a>, where a single central directory validates and orders key-rotation and migration operations into a transparent log. Third-party read replicas and the move toward an independent governance organization soften operator capture, but a single logical directory remains a structural chokepoint and legal target; the alternative, <a href=\"https://atproto.com/specs/did#did-web-in-at-protocol\">\u0000TOK2\u0000</a>, inherits DNS/ICANN control and cannot migrate if you lose the domain.",
+        "<strong>No economic layer in the protocol.</strong> Nothing in atproto pays for PDS storage, Relay bandwidth, App View indexing, or moderation labeling. Protocol work (such as Sync v1.1&#x27;s inductive validation) has made Relays cheap to run, yet full-network App Views and large free PDS fleets still rely on outside funding — leaving the long-run incentive to subsidize infrastructure exposed to familiar platform drift.",
+        "<strong>Moderation and Sybil defense live outside the protocol.</strong> Creating accounts and handles has no protocol-level Sybil accounting, so spam, botnets, and coordinated manipulation are fought downstream by server rate limits, operator bans, and external labeling pipelines (<a href=\"https://atproto.com/guides/moderation#algorithmic-moderation\">Osprey/Ozone</a>) rather than by the network&#x27;s own rules."
+      ],
+      "issuesPlain": [
+        "Still servers and landlords, just unbundled. Ordinary users do not run a PDS, Relay, or App View; they rely on hosted providers (overwhelmingly Bluesky Social PBC today). Portability lets you leave a bad PDS — if you control a rotation key and have another host to move to — but by default your PDS holds your repository signing key, proxies your requests, and sees your traffic and metadata.",
+        "No anonymity, and public-by-default data. Core atproto is explicitly a public broadcast system over plain HTTPS/WebSockets, with no onion routing or traffic-analysis protection. Even its permissioned-data extension (Atproto Spaces) specifies \"access control, not confidentiality\": it is not end-to-end encrypted, and both PDSes and authorized app services read the plaintext so server-side indexing and moderation keep working.",
+        "A central identity root (did:plc). Most accounts rely on did:plc, where a single central directory validates and orders key-rotation and migration operations into a transparent log. Third-party read replicas and the move toward an independent governance organization soften operator capture, but a single logical directory remains a structural chokepoint and legal target; the alternative, did:web, inherits DNS/ICANN control and cannot migrate if you lose the domain.",
+        "No economic layer in the protocol. Nothing in atproto pays for PDS storage, Relay bandwidth, App View indexing, or moderation labeling. Protocol work (such as Sync v1.1's inductive validation) has made Relays cheap to run, yet full-network App Views and large free PDS fleets still rely on outside funding — leaving the long-run incentive to subsidize infrastructure exposed to familiar platform drift.",
+        "Moderation and Sybil defense live outside the protocol. Creating accounts and handles has no protocol-level Sybil accounting, so spam, botnets, and coordinated manipulation are fought downstream by server rate limits, operator bans, and external labeling pipelines (Osprey/Ozone) rather than by the network's own rules."
+      ],
+      "approach": [
+        "<strong>Replace the landlord role instead of only making landlords swappable.</strong> Dither pushes storage, routing, and indexing into a peer-to-peer market paid directly by participants (<a href=\"/docs/stack/03-market.html\">3 · The Market</a>) with verifiable work (<a href=\"/docs/stack/01-agent.html\">1 · The Agent</a>), rather than depending on out-of-band funded PDS and App View operators.",
+        "<strong>Anonymity at the routing layer.</strong> <a href=\"/docs/dither/02-routing.html\">Dither Anonymous Routing</a> aims to hide who talks to whom and expose anonymity as a per-application dial, instead of routing clearnet HTTP through a PDS that observes every call.",
+        "<strong>No central identity directory or DNS root.</strong> Dither aims for cryptographic and characteristic-based identification (<a href=\"/docs/dither/identity.html\">Identity</a>) paired with correlation-aware Sybil weighting (<code>n_eff</code> in <a href=\"/docs/stack/05-immune.html\">5 · The Immune System</a>) rather than a central PLC directory or ICANN domains.",
+        "<strong>Economics and governance inside the protocol.</strong> Where atproto delegates moderation to subscribed labelers and leaves funding and governance out of band, Dither tries to build payment, Sybil-resistant collective judgment, and forkable treasuries directly into the <a href=\"/docs/stack/overview.html\">stack</a>."
+      ],
+      "learn": [
+        "<strong>Separating raw data ownership from indexing and views.</strong> Keeping signed user data separate from replaceable indexers, feeds, and labelers delivers global search and fast social UX without locking users into one client or ranking algorithm — a clean pattern for how Dither&#x27;s paid compute/indexing layer can sit over raw data trails.",
+        "<strong>Low-friction schema interoperability.</strong> Lexicon&#x27;s lightweight, namespace-scoped schemas got independent apps reading and writing shared records quickly; it sets a practical usability bar for <a href=\"https://disp-lang.net\">Disp</a>.",
+        "<strong>Usability-first onboarding with an escape hatch.</strong> Hiding keys and plumbing behind defaults that feel like a normal web app while preserving exportable data and portable identity is why atproto reached mainstream scale where pure P2P systems have struggled."
+      ],
+      "honesty": "AT Protocol runs at real consumer scale today — tens of millions of accounts on Bluesky plus independent PDSes, relays, labelers, and third-party apps — proving that unbundled servers can feel indistinguishable from a centralized social app. Dither is making a harder bet that is still mostly on paper: that unbundled servers still drift back toward surveillance, gatekeeping, and subsidy-driven centralization unless routing anonymity, Sybil accounting, and an internal resource market are built into the protocol itself.",
+      "hasNotes": true
+    }
+  ],
+  "approachTable": {
+    "columns": [
+      "Transport",
+      "Identity",
+      "State / Consistency",
+      "Economics",
+      "Verifiable code"
+    ],
+    "rows": [
+      {
+        "name": "Dither (design)",
+        "cells": [
+          "Latency-coordinate onion/garlic (HORNET-style)",
+          "Cryptographic + `n_eff` independence weight",
+          "Immutable hash DAG + Reverse Hash Lookup",
+          "Internal resource market + demurrage pool shares",
+          "Disp (hash-addressed verifiable language)"
+        ]
+      },
+      {
+        "name": "BitTorrent",
+        "cells": [
+          "Direct TCP/uTP + Kademlia DHT",
+          "None (IP:port)",
+          "Immutable piece-hashed blobs",
+          "Per-swarm tit-for-tat choking",
+          "None"
+        ]
+      },
+      {
+        "name": "Tor",
+        "cells": [
+          "3-hop volunteer onion circuits over TCP",
+          "Directory authorities + onion service keys",
+          "Stateless transport",
+          "Volunteer relays",
+          "None"
+        ]
+      },
+      {
+        "name": "I2P",
+        "cells": [
+          "Garlic-routed peer tunnels over UDP/TCP",
+          "Cryptographic destinations + floodfill netDb",
+          "Stateless transport",
+          "Every peer routes by default",
+          "None"
+        ]
+      },
+      {
+        "name": "Freenet",
+        "cells": [
+          "UDP (X25519 + AEAD) on 1D small-world ring",
+          "IP /24 prefix hash + local WASM delegates",
+          "App-defined join-semilattice WASM contracts + leased subscription trees",
+          "Altruism / surplus capacity",
+          "Sandboxed WASM contracts (`valid` predicate)"
+        ]
+      },
+      {
+        "name": "Quiet",
+        "cells": [
+          "Tor onion services (members-only mesh)",
+          "Owner-signed X.509 certificates",
+          "Full-replica OrbitDB CRDT log",
+          "None (members host own replica)",
+          "None"
+        ]
+      },
+      {
+        "name": "AT Protocol",
+        "cells": [
+          "Clearnet HTTPS + WebSocket firehose",
+          "`did:plc` (central transparent log) or `did:web` (DNS)",
+          "Signed per-user MST/CAR repos + AppView indexers + Lexicons",
+          "Out-of-band (hosting/VC/donations)",
+          "Declarative Lexicon schemas"
+        ]
+      }
+    ]
+  }
+}

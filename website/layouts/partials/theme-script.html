@@ -1,0 +1,29 @@
+<script>
+  (function () {
+    var btns = document.querySelectorAll('[data-set-theme]');
+    function current() {
+      var t = document.documentElement.dataset.theme;
+      return (t === 'light' || t === 'dark') ? t : 'system';
+    }
+    function sync() {
+      var cur = current();
+      btns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.dataset.setTheme === cur ? 'true' : 'false');
+      });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var next = b.dataset.setTheme;
+        if (next === 'system') {
+          delete document.documentElement.dataset.theme;
+          try { localStorage.removeItem('dither-theme'); } catch (e) {}
+        } else {
+          document.documentElement.dataset.theme = next;
+          try { localStorage.setItem('dither-theme', next); } catch (e) {}
+        }
+        sync();
+      });
+    });
+    sync();
+  })();
+</script>

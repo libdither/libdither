@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+{{- $data := .Site.Data.compare -}}
+{{- $slug := .Params.projectSlug -}}
+{{- $proj := index (where $data.projects "slug" $slug) 0 -}}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ $proj.name }} vs Dither · Dither</title>
+  <meta name="description" content="Head-to-head comparison of {{ $proj.name }} and Dither across seven decentralized protocol axes.">
+{{ partial "theme-head.html" . }}  <link rel="stylesheet" href="/css/compare.css">
+</head>
+<body>
+<div class="page versus-page">
+{{ partial "nav.html" . }}
+  <div class="crumb"><a href="/compare/">&larr; All protocols (matrix &amp; radar)</a></div>
+
+  <nav class="tabs" aria-label="Compare another protocol">
+    {{- range $data.projects }}
+    <a href="{{ .url }}"{{ if eq .slug $slug }} class="on" aria-current="page"{{ end }}>{{ .name }}<small class="num">{{ .avg }}%</small></a>
+    {{- end }}
+  </nav>
+
+  <div class="vs-head">
+    <h1><span class="them">{{ $proj.name }}</span><em>vs</em><b>Dither</b>{{ if $data.meta.draft }}<span class="draft">draft scores</span>{{ end }}</h1>
+    <span class="muted">{{ $proj.kind }} · {{ $proj.status }}</span>
+    <a class="small" href="https://github.com/libdither/libdither/blob/main/{{ $proj.sourceFile }}">edit source</a>
+  </div>
+
+  <p class="lede">Each line shows how much of Dither&rsquo;s need <strong>{{ $proj.name }}</strong> covers (red),
+    what Dither runs today (blue dot, commit <code>{{ $data.meta.todayCommit }}</code>), and what Dither&rsquo;s design
+    argues it can reach (dashed ring). Below: where it breaks, Dither&rsquo;s answer, and the full write-up.</p>
+
+  <div class="bells">
+    {{- range $data.axes }}
+      {{- $ax := . -}}
+      {{- $ps := index $proj.scores $ax.id -}}
+      {{- $td := index $data.dither.today $ax.id -}}
+      {{- $th := index $data.dither.theory $ax.id -}}
+      {{- $v := $ps.pct -}}
+      {{- $thPct := $th.pct -}}
+      {{- $tdPct := $td.pct -}}
+      {{- $lo := $v -}}
+      {{- $hi := $thPct -}}
+      {{- if lt $thPct $v }}{{ $lo = $thPct }}{{ $hi = $v }}{{ end -}}
+      {{- $w := sub $hi $lo -}}
+      <div class="bell">
+        <div class="ax">{{ $ax.name }}<small>{{ $ax.blurb }}</small></div>
+        <div class="bt">
+          <div class="base"></div>
+          <div class="gap" style="left:{{ $lo }}%;width:{{ $w }}%"></div>
+          <i class="theory" style="left:{{ $thPct }}%" title="Dither in theory: {{ $thPct }}%"></i>
+          <i class="today" style="left:{{ $tdPct }}%" title="Dither today: {{ $tdPct }}%"></i>
+          <i class="them" style="left:{{ $v }}%" title="{{ $proj.name }}: {{ $v }}%"></i>
+        </div>
+        <div class="how">
+          <b>{{ $ps.how }}</b> <span class="v num">{{ $v }}%</span>
+          {{- if $ps.ahead }} <span class="ahead-note">· ahead of Dither&rsquo;s design</span>{{ end -}}
+          <br>Dither: {{ $th.how }} ({{ $thPct }}%) · today {{ $tdPct }}%
+        </div>
+      </div>
+    {{- end }}
+  </div>
+
+  <div class="legend">
+    <span><i style="background:var(--c1)"></i>{{ $proj.name }}</span>
+    <span><i style="background:var(--c0)"></i>Dither today</span>
+    <span><i style="border:1.5px dashed var(--c0)"></i>Dither in theory</span>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h2 class="them">Where {{ $proj.name }} breaks</h2>
+      <ol>
+        {{- range $proj.issues }}
+        <li>{{ . | safeHTML }}</li>
+        {{- end }}
+      </ol>
+    </div>
+    <div>
+      <h2 class="us">What Dither does instead</h2>
+      <ol>
+        {{- range $proj.approach }}
+        <li>{{ . | safeHTML }}</li>
+        {{- end }}
+      </ol>
+    </div>
+  </div>
+
+  {{- if gt (len $proj.learn) 0 }}
+  <div class="borrow">
+    <h2>What Dither should borrow from {{ $proj.name }}</h2>
+    <ul>
+      {{- range $proj.learn }}
+      <li>{{ . | safeHTML }}</li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+
+  <p class="honest"><strong class="label">Status honesty</strong>{{ $proj.honesty | safeHTML }}</p>
+
+  <section class="writeup">
+    {{ .Content }}
+  </section>
+
+{{ partial "footer.html" . }}</div>
+{{ partial "theme-script.html" . }}</body>
+</html>

@@ -1,0 +1,35 @@
+  <nav class="top">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="12" x2="55" y2="19"/>
+        <line x1="18" y1="12" x2="7" y2="33"/>
+        <line x1="18" y1="12" x2="36" y2="27"/>
+        <line x1="55" y1="19" x2="36" y2="27"/>
+        <line x1="55" y1="19" x2="52" y2="52"/>
+        <line x1="7" y1="33" x2="36" y2="27"/>
+        <line x1="7" y1="33" x2="25" y2="52"/>
+        <line x1="36" y1="27" x2="25" y2="52"/>
+        <line x1="36" y1="27" x2="52" y2="52"/>
+        <line x1="25" y1="52" x2="52" y2="52"/>
+        <circle cx="18" cy="12" r="5" fill="var(--bg)"/>
+        <circle cx="55" cy="19" r="5" fill="var(--bg)"/>
+        <circle cx="7" cy="33" r="5" fill="var(--bg)"/>
+        <circle cx="36" cy="27" r="5" fill="var(--bg)"/>
+        <circle cx="25" cy="52" r="5" fill="var(--bg)"/>
+        <circle cx="52" cy="52" r="5" fill="var(--bg)"/>
+      </svg>
+      <span>Dither</span>
+    </a>
+    <div class="nav-right">
+      <div class="links">
+        <a href="/docs/dither.html">Docs</a>
+        <a href="/compare/"{{ if eq .Section "compare" }} class="on" aria-current="page"{{ end }}>Comparisons</a>
+        <a href="https://github.com/libdither/libdither">GitHub</a>
+      </div>
+      <div class="theme-toggle" role="group" aria-label="Color theme">
+        <button type="button" data-set-theme="light">Light</button>/
+        <button type="button" data-set-theme="dark">Dark</button>/
+        <button type="button" data-set-theme="system">System</button>
+      </div>
+    </div>
+  </nav>
