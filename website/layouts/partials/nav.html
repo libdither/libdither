@@ -43,14 +43,15 @@
     </div>
     <div class="nav-right">
       <div class="links">
-        <a href="/docs/dither.html"{{ if eq .Section "docs" }} class="on" aria-current="page"{{ end }}>Docs</a>
-        <a href="/compare/"{{ if eq .Section "compare" }} class="on" aria-current="page"{{ end }}>Comparisons</a>
-        <a href="https://github.com/libdither/libdither">GitHub</a>
+        <a href="/docs/dither.html" data-nav-item="docs"{{ if eq .Section "docs" }} class="on" aria-current="page"{{ end }}>Docs{{ if eq .Section "docs" }}<span class="nav-indicator" aria-hidden="true"></span>{{ end }}</a>
+        <a href="/compare/" data-nav-item="compare"{{ if eq .Section "compare" }} class="on" aria-current="page"{{ end }}>Comparisons{{ if eq .Section "compare" }}<span class="nav-indicator" aria-hidden="true"></span>{{ end }}</a>
+        <a href="https://github.com/libdither/libdither" data-nav-item="github">GitHub</a>
       </div>
       <div class="theme-toggle" role="group" aria-label="Color theme">
         <button type="button" data-set-theme="light">Light</button>/
         <button type="button" data-set-theme="dark">Dark</button>/
         <button type="button" data-set-theme="system">System</button>
+        <span class="theme-indicator" aria-hidden="true"></span>
       </div>
     </div>
   </nav>

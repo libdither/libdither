@@ -7,9 +7,27 @@
   {{- if ne .Section "compare" }}
   <link rel="prefetch" href="/compare/">
   {{- end }}
+  {{- if eq .Section "docs" }}
+    {{- with .Params.next }}
+  <link rel="prefetch" href="{{ .url }}">
+    {{- end }}
+    {{- with .Params.prev }}
+  <link rel="prefetch" href="{{ .url }}">
+    {{- end }}
+  {{- end }}
   <script type="speculationrules">
     {
       "prerender": [
+        {
+          "where": {
+            "or": [
+              { "selector_matches": "nav.top .links a[href^='/']" },
+              { "selector_matches": "nav.top a.brand" },
+              { "selector_matches": "a[data-nav-next]" }
+            ]
+          },
+          "eagerness": "eager"
+        },
         {
           "where": {
             "and": [
@@ -19,6 +37,17 @@
             ]
           },
           "eagerness": "moderate"
+        }
+      ],
+      "prefetch": [
+        {
+          "where": {
+            "or": [
+              { "selector_matches": "a[data-nav-prev]" },
+              { "selector_matches": ".toc-left a[href^='/docs/']" }
+            ]
+          },
+          "eagerness": "eager"
         }
       ]
     }
@@ -46,7 +75,7 @@
             var fbClass = curKind === 'docs' ? 'vt-fb-docs' : 'vt-fb-page';
             window.addEventListener('DOMContentLoaded', function () {
               html.classList.add(fbClass);
-              setTimeout(function () { html.classList.remove(fbClass); }, 500);
+              setTimeout(function () { html.classList.remove(fbClass); }, 520);
             });
           }
         }

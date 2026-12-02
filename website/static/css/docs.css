@@ -225,7 +225,6 @@ nav.top .links {
 nav.top .links a {
   color: var(--muted);
   text-decoration: none;
-  border-bottom: 1px solid transparent;
 }
 
 nav.top .links a:hover {
@@ -234,7 +233,6 @@ nav.top .links a:hover {
 
 nav.top .links a.on {
   color: var(--fg);
-  border-bottom: 1px solid var(--fg);
 }
 
 .theme-toggle {

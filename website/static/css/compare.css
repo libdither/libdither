@@ -140,7 +140,6 @@ nav.top .links a:hover {
 
 nav.top .links a.on {
   color: var(--fg);
-  border-bottom: 1px solid var(--fg);
 }
 
 .theme-toggle {
