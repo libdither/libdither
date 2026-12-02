@@ -456,6 +456,11 @@ table.matrix tr.dither.today td {
   margin-right: 4px;
 }
 
+aside.radar-box {
+  position: sticky;
+  top: 24px;
+}
+
 aside.radar-box svg {
   width: 100%;
   height: auto;
@@ -629,15 +634,16 @@ table.approach thead th {
 .tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 22px;
+  gap: 2px 14px;
   border-bottom: 1px solid var(--rule);
-  margin: 4px 0 26px;
+  margin: 4px 0 22px;
+  padding-bottom: 4px;
 }
 
 .tabs a {
   display: inline-block;
-  padding: 6px 0;
-  font-size: 17px;
+  padding: 4px 0;
+  font-size: 14.5px;
   color: var(--muted);
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;

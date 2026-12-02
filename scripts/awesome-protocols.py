@@ -280,7 +280,10 @@ def rewrite_links(text: str, mode: str, slug_to_anchor: dict[str, str]) -> str:
             if mode == "website":
                 return f"[{label}](/docs/{rel[:-3]}.html{frag})"
         if url.startswith("./") and url.endswith(".md"):
-            slug = url[2:-3]
+            fname = url[2:]
+            if fname in {"_AXES.md", "_SCORES.md", "AWESOME-PROTOCOLS.md"}:
+                return f"[{label}](https://github.com/libdither/libdither/blob/main/research/awesome-protocols/{fname}{frag})"
+            slug = fname[:-3]
             if slug in slug_to_anchor:
                 if mode == "docs":
                     return f"[{label}](#{slug_to_anchor[slug]})"

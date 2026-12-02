@@ -1,0 +1,43 @@
+---
+title: "Ethereum Swarm vs Dither"
+projectSlug: "swarm"
+projectName: "Ethereum Swarm"
+kind: "paid chunk storage network"
+status: "mainnet since 2021, ~4,200 nodes"
+weight: 14
+---
+
+## What it is
+
+[Swarm](https://www.ethswarm.org/) is a peer-to-peer network that stores and serves data in 4 KB chunks and pays nodes for both jobs. It began as Ethereum's "bzz" storage layer and is now run by the Swarm Foundation, with its design written up in [*The Book of Swarm*](https://www.ethswarm.org/the-book-of-swarm-2.pdf) (Viktor Trón, 2024) and its only production client, [Bee](https://github.com/ethersphere/bee), written in Go. Mainnet [launched with Bee 1.0 on 21 June 2021](https://medium.com/ethereum-swarm/swarm-1-0-is-live-on-mainnet-4ecb79a6840e); the latest release is [v2.8.3](https://github.com/ethersphere/bee/releases/tag/v2.8.3) (October 2026).
+
+The pieces, from the bottom up:
+
+- **DISC** (Distributed Immutable Store for Chunks). The network is a [Kademlia overlay in which the chunks themselves live](https://docs.ethswarm.org/docs/concepts/DISC/), not pointers to them. Each node's overlay address is [derived from its Ethereum key, the network id and a nonce](https://github.com/ethersphere/bee/blob/e4ce923f29fc/pkg/crypto/crypto.go#L32). A chunk is stored by the *neighbourhood* of nodes whose addresses share its leading bits, and those nodes copy it among themselves (pull-sync). Requests are [forwarded hop by hop toward the chunk's address and the answer comes back along the same path](https://www.ethswarm.org/the-book-of-swarm-2.pdf#page=87) ("backwarding"), so a node one hop away can't tell whether you asked or just relayed.
+- **Two chunk types.** A [content-addressed chunk](https://docs.ethswarm.org/docs/concepts/DISC/) is addressed by a Keccak binary-Merkle-tree hash of its payload. A *single-owner chunk* is addressed by `hash(identifier ‖ owner address)` and carries the owner's signature. [Feeds](https://docs.ethswarm.org/docs/develop/tools-and-features/feeds#what-are-feeds) chain single-owner chunks at predictable addresses (owner + topic + index) to make mutable pointers, and [PSS](https://docs.ethswarm.org/docs/concepts/pss) hides encrypted messages in chunks mined to land in the recipient's neighbourhood.
+- **SWAP** (Swarm Accounting Protocol), for bandwidth. Every pair of connected peers keeps a [running balance of service given and taken](https://www.ethswarm.org/the-book-of-swarm-2.pdf#page=111). When the balance tilts past a *payment threshold*, the debtor sends a signed cheque drawn on its [chequebook contract](https://docs.ethswarm.org/docs/concepts/incentives/bandwidth-incentives#chequebook-contract); past a *disconnect threshold*, the creditor drops it. Bee also forgives a fixed amount of debt each second (below), which is what gives non-paying light clients a free tier.
+- **Postage stamps and the redistribution game**, for storage. Uploaders [buy stamp batches in xBZZ on Gnosis Chain](https://docs.ethswarm.org/docs/concepts/incentives/postage-stamps) and sign one stamp per chunk; a batch's balance drains every block as rent. Every [152 Gnosis blocks](https://github.com/ethersphere/bee/blob/e4ce923f29fc/pkg/storageincentives/agent.go#L40) one neighbourhood is picked at random. Its staked nodes commit to a hash of a sample of their stored chunks, reveal it, and one honest node, picked with odds weighted by stake, [wins the accumulated pot](https://docs.ethswarm.org/docs/concepts/incentives/redistribution-game#how-does-the-redistribution-game-work); nodes whose reveal disagrees with the winning one are frozen. It is a Schelling game: you win by agreeing with your honest neighbours on what everyone should be storing.
+
+### Numbers from Bee v2.8.x
+
+- **Accounting.** [Refresh rate 4,500,000 units/s; light nodes ÷10; accepted payment thresholds 2× to 24× the refresh rate](https://github.com/ethersphere/bee/blob/e4ce923f29fc/pkg/node/node.go#L241-L250); default threshold 13,500,000 and tolerance 25%, so [disconnect at 125% of the threshold](https://github.com/ethersphere/bee/blob/e4ce923f29fc/pkg/accounting/accounting.go#L225). The time-based forgiveness is implemented as a [pretend settlement protocol](https://github.com/ethersphere/bee/blob/e4ce923f29fc/pkg/settlement/pseudosettle/doc.go) next to real cheques.
+- **Storage.** [Reserve of 2²² chunks (~16 GiB) per node](https://github.com/ethersphere/bee/blob/e4ce923f29fc/pkg/storer/storer.go#L260), doubleable; [minimum stake 10 xBZZ × 2^doublings](https://github.com/ethersphere/bee/blob/e4ce923f29fc/pkg/storageincentives/staking/contract.go#L29); rounds of 152 blocks split into four phases. Most nodes that answered Swarmscan's status probe reported a storage radius of 10, i.e. about 1,024 neighbourhoods (`†`, own count from the dump).
+- **Freezing.** A node whose reveal disagrees is frozen for [152 × 2^radius blocks, about 9 days at radius 10](https://docs.ethswarm.org/docs/concepts/incentives/redistribution-game#what-penalties-apply-for-dishonest-nodes).
+- **Token.** BZZ was issued on Ethereum by a bonding curve that was [shut down after a May 2024 vote, fixing supply at 63,149,437](https://docs.ethswarm.org/docs/references/tokens#bzz); xBZZ is its bridged copy on Gnosis.
+- **Node modes.** Full nodes store and earn; light nodes upload and download and pay through SWAP but store nothing; ultra-light nodes need no chain and live on the free tier. Bee [starts ultra-light by default](https://docs.ethswarm.org/docs/bee/working-with-bee/node-types/) and bootstraps from [`/dnsaddr/mainnet.ethswarm.org`](https://github.com/ethersphere/bee/blob/e4ce923f29fc/cmd/bee/cmd/cmd.go#L339). PSS and [GSOC](https://docs.ethswarm.org/docs/develop/tools-and-features/gsoc) ("Graffiti Several Owner Chunk", many writers sending to one service node) need a full node on the receiving side.
+- **Governance.** Protocol changes go through [Swarm Improvement Proposals](https://github.com/ethersphere/SWIPs), and the Swarm Foundation's team ships the client and contracts. The protocol has no content moderation layer.
+
+### How closely SWAP matches Dither's Coupling chapter
+
+Coupling's four message types are capability adverts, attestations, credit and fate. SWAP is a working implementation of *credit* (the in-kind service balance with a payment threshold) and part of *fate* (the disconnect threshold as the stake you lose by defecting). The Book's [tit-for-tat framing](https://www.ethswarm.org/the-book-of-swarm-2.pdf#page=111) ("service wanted and provided", "settle with automated payments", "start without a penny") is close to Coupling's "make it explicit, priced, and reversible." The two split at settlement: Swarm needs cheques cashable on a chain everyone trusts, while Dither wants IOUs to net along trading paths and become money inside zones ([Money](/docs/stack/04-money.html)). Where Swarm's pairwise layer is strongest, the free per-second allowance and waivers, it needs no chain at all.
+
+## Full clause scorecard
+
+| Axis | Score | Clauses | Why |
+|---|:--:|---|---|
+| D1 Speed & scale | ◐ 48% (forwarding Kademlia) | 0 · ½(forwarding hops) · 1 | XOR hops ignore real geography but requests are forwarded rather than walked iteratively, and every staked node adds a neighbourhood of storage |
+| D2 Adaptive privacy | ◐ 35% (relay deniability) | ½(full-node deniability) · ½(opaque encrypted refs) · 0 | forwarding gives full nodes plausible deniability but light nodes none; every hop sees chunk addresses unless content is encrypted; no anonymity dial |
+| D3 Apps & light clients | ✅ 80% (feeds + stamps) | ½(single-owner feeds) · 1 · 1 | mutable data is single-writer feeds and PSS messages with no shared-state layer; paid neighbourhood storage serves offline owners and light nodes store nothing |
+| D4 Verification | ◐ 68% (BMT + SOC sigs) | 1 · ½(latest unprovable) · ½(storage sampling) | chunks verify by Merkle hash and feed updates by signature but readers cannot prove they hold the latest update; storage is audited by reserve samples and compute is not covered |
+| D5 Coordination pressure | ◐ 55% (SWAP + postage) | 1 · ½(pairwise SWAP only) · 0 · ½(HTTP gateways) | pairwise bandwidth credit plus paid postage and a storage lottery drive supply, but stamps, stake and cheques all settle on Gnosis Chain in one global network; HTTP gateways and ENS give a web ramp |
+| D6 Anti-capture | ◐ 40% (stake + Gnosis) | ½(Gnosis + admin roles) · ½(stake per node) · 0 · ½(chain-bound stamps) | no central host but depends on Gnosis Chain and admin-keyed contracts; per-address stake lets a few operators run thousands of nodes; no moderation layer; data and keys port but stamps do not |

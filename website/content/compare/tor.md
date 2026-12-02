@@ -4,7 +4,7 @@ projectSlug: "tor"
 projectName: "Tor"
 kind: "onion routing"
 status: "deployed, millions of users"
-weight: 2
+weight: 1
 ---
 
 ## What it is
