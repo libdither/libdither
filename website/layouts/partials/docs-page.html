@@ -19,19 +19,21 @@
   {{- end }}
 </head>
 <body class="docs-page">
+  <input type="checkbox" id="docs-drawer-toggle" class="drawer-toggle" aria-hidden="true">
+
   <header class="docs-header">
     <div class="docs-header-inner">
 {{ partial "nav.html" . }}
     </div>
   </header>
 
-  <div class="docs-backdrop" id="docs-backdrop" hidden></div>
+  <label for="docs-drawer-toggle" class="docs-backdrop" id="docs-backdrop" aria-label="Close chapters menu"></label>
 
   <div class="docs-shell">
     <aside class="toc-left" id="docs-sidebar" aria-label="Documentation chapters">
       <div class="drawer-head">
         <span class="drawer-title">Chapters</span>
-        <button type="button" class="drawer-close" id="drawer-close" aria-label="Close chapters menu">&times;</button>
+        <label for="docs-drawer-toggle" class="drawer-close" id="drawer-close" role="button" tabindex="0" aria-label="Close chapters menu">&times;</label>
       </div>
       <nav class="toc-nav">
         <ul class="sec-tree">

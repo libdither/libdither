@@ -221,7 +221,8 @@
         "how": "latency coords",
         "why": "latency-coordinate routing + directional trail search + every peer contributes capacity",
         "prov": false,
-        "ahead": false
+        "ahead": false,
+        "tip": "Dither in theory · D1 Speed & scale: 100% (latency coords) — latency/bandwidth-aware routing & placement (35%): met; low-round-trip lookup (35%): met; capacity scales with users (30%): met. latency-coordinate routing + directional trail search + every peer contributes capacity"
       },
       "D2": {
         "dots": [
@@ -238,7 +239,8 @@
         "how": "DAR + dial",
         "why": "onion/garlic routing with per-app and trust-boundary dial; latency coordinates leak coarse geography",
         "prov": false,
-        "ahead": false
+        "ahead": false,
+        "tip": "Dither in theory · D2 Adaptive privacy: 82% (DAR + dial) — hides who talks to whom (35%): met; hides what you fetch or look up (35%): half (coord leak); tunable dial per app or trust boundary (30%): met. onion/garlic routing with per-app and trust-boundary dial; latency coordinates leak coarse geography"
       },
       "D3": {
         "dots": [
@@ -255,7 +257,8 @@
         "how": "RHL + market",
         "why": "general app platform with signed mutable hash links and offline stranger storage; live update fan-out not yet specified",
         "prov": false,
-        "ahead": false
+        "ahead": false,
+        "tip": "Dither in theory · D3 Apps & light clients: 80% (RHL + market) — general mutable apps with live updates (40%): half (fan-out open); async offline reachability (30%): met; light devices hold only their share (30%): met. general app platform with signed mutable hash links and offline stranger storage; live update fan-out not yet specified"
       },
       "D4": {
         "dots": [
@@ -272,7 +275,8 @@
         "how": "DAG + Disp",
         "why": "immutable hash DAG, signed mutable links + gossip receipts, and Disp predicate/sampled/bisection verification ladder",
         "prov": false,
-        "ahead": false
+        "ahead": false,
+        "tip": "Dither in theory · D4 Verification: 100% (DAG + Disp) — static content checks itself (35%): met; mutable state & history verify locally (35%): met; untrusted code & delegated work are verifiable (30%): met. immutable hash DAG, signed mutable links + gossip receipts, and Disp predicate/sampled/bisection verification ladder"
       },
       "D5": {
         "dots": [
@@ -291,7 +295,8 @@
         "how": "local market + merge",
         "why": "local-first zones, trade-driven cross-holdings, and adversarial bridging; clearing layer and pool-valuation bootstrap remain open",
         "prov": false,
-        "ahead": false
+        "ahead": false,
+        "tip": "Dither in theory · D5 Coordination pressure: 82% (local market + merge) — in-protocol mutual resource pressure (35%): half (clearing open); local-first mutualism (25%): met; gradual, reversible merging (25%): met; bridging / transition ramp (15%): met. local-first zones, trade-driven cross-holdings, and adversarial bridging; clearing layer and pool-valuation bootstrap remain open"
       },
       "D6": {
         "dots": [
@@ -310,7 +315,8 @@
         "how": "n_eff + cheap exit",
         "why": "no chokepoints, collective governance, and survivable forks; correlation-decomposition estimator (n_eff) remains an open problem",
         "prov": false,
-        "ahead": false
+        "ahead": false,
+        "tip": "Dither in theory · D6 Anti-capture: 85% (n_eff + cheap exit) — no structural chokepoint (30%): met; Sybil & concentration resistance (30%): half (estimator open); collective moderation & governance (20%): met; cheap exit & survivable forks (20%): met. no chokepoints, collective governance, and survivable forks; correlation-decomposition estimator (n_eff) remains an open problem"
       }
     },
     "today": {
@@ -329,7 +335,8 @@
         "how": "simulated",
         "why": "coordinate routing runs in simulation only; no live lookup or network",
         "prov": false,
-        "ahead": false
+        "ahead": false,
+        "tip": "Dither today · D1 Speed & scale: 18% (simulated) — latency/bandwidth-aware routing & placement (35%): half (sim only); low-round-trip lookup (35%): not met; capacity scales with users (30%): not met. coordinate routing runs in simulation only; no live lookup or network"
       },
       "D2": {
         "dots": [
@@ -346,7 +353,8 @@
         "how": "Noise + sim",
         "why": "Noise-encrypted TCP links and simulated routing; no live onion routing",
         "prov": false,
-        "ahead": false
+        "ahead": false,
+        "tip": "Dither today · D2 Adaptive privacy: 18% (Noise + sim) — hides who talks to whom (35%): half (Noise + sim); hides what you fetch or look up (35%): not met; tunable dial per app or trust boundary (30%): not met. Noise-encrypted TCP links and simulated routing; no live onion routing"
       },
       "D3": {
         "dots": [
@@ -363,7 +371,8 @@
         "how": "designed",
         "why": "design docs only",
         "prov": false,
-        "ahead": false
+        "ahead": false,
+        "tip": "Dither today · D3 Apps & light clients: 0% (designed) — general mutable apps with live updates (40%): not met; async offline reachability (30%): not met; light devices hold only their share (30%): not met. design docs only"
       },
       "D4": {
         "dots": [
@@ -380,7 +389,8 @@
         "how": "designed",
         "why": "design docs only in libdither (Disp language prototype is separate)",
         "prov": false,
-        "ahead": false
+        "ahead": false,
+        "tip": "Dither today · D4 Verification: 0% (designed) — static content checks itself (35%): not met; mutable state & history verify locally (35%): not met; untrusted code & delegated work are verifiable (30%): not met. design docs only in libdither (Disp language prototype is separate)"
       },
       "D5": {
         "dots": [
@@ -399,7 +409,8 @@
         "how": "designed",
         "why": "design docs only in libdither (dither-chat bridge client is separate)",
         "prov": false,
-        "ahead": false
+        "ahead": false,
+        "tip": "Dither today · D5 Coordination pressure: 0% (designed) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): not met; gradual, reversible merging (25%): not met; bridging / transition ramp (15%): not met. design docs only in libdither (dither-chat bridge client is separate)"
       },
       "D6": {
         "dots": [
@@ -418,9 +429,123 @@
         "how": "designed",
         "why": "design docs only",
         "prov": false,
-        "ahead": false
+        "ahead": false,
+        "tip": "Dither today · D6 Anti-capture: 0% (designed) — no structural chokepoint (30%): not met; Sybil & concentration resistance (30%): not met; collective moderation & governance (20%): not met; cheap exit & survivable forks (20%): not met. design docs only"
       }
     }
+  },
+  "defaultPicks": [
+    "freenet",
+    "tor"
+  ],
+  "radar": {
+    "rings": [
+      {
+        "points": "0.0,-24.5 21.2,-12.2 21.2,12.2 0.0,24.5 -21.2,12.3 -21.2,-12.3",
+        "strokeWidth": 0.7
+      },
+      {
+        "points": "0.0,-49.0 42.4,-24.5 42.4,24.5 0.0,49.0 -42.4,24.5 -42.4,-24.5",
+        "strokeWidth": 0.7
+      },
+      {
+        "points": "0.0,-73.5 63.7,-36.8 63.7,36.7 0.0,73.5 -63.7,36.8 -63.7,-36.8",
+        "strokeWidth": 0.7
+      },
+      {
+        "points": "0.0,-98.0 84.9,-49.0 84.9,49.0 0.0,98.0 -84.9,49.0 -84.9,-49.0",
+        "strokeWidth": 1.2
+      }
+    ],
+    "spokes": [
+      {
+        "x2": 0.0,
+        "y2": -98.0,
+        "lx": 0.0,
+        "ly": -121.5,
+        "lines": [
+          "Speed & scale"
+        ]
+      },
+      {
+        "x2": 84.9,
+        "y2": -49.0,
+        "lx": 105.2,
+        "ly": -65.8,
+        "lines": [
+          "Adaptive",
+          "privacy"
+        ]
+      },
+      {
+        "x2": 84.9,
+        "y2": 49.0,
+        "lx": 105.2,
+        "ly": 55.8,
+        "lines": [
+          "Apps &",
+          "light clients"
+        ]
+      },
+      {
+        "x2": 0.0,
+        "y2": 98.0,
+        "lx": 0.0,
+        "ly": 121.5,
+        "lines": [
+          "Verification"
+        ]
+      },
+      {
+        "x2": -84.9,
+        "y2": 49.0,
+        "lx": -105.2,
+        "ly": 55.8,
+        "lines": [
+          "Coordination",
+          "pressure"
+        ]
+      },
+      {
+        "x2": -84.9,
+        "y2": -49.0,
+        "lx": -105.2,
+        "ly": -60.8,
+        "lines": [
+          "Anti-capture"
+        ]
+      }
+    ],
+    "series": [
+      {
+        "name": "Dither in theory",
+        "color": "var(--c0)",
+        "dash": "4 3",
+        "fill": false,
+        "points": "0.0,-98.0 69.6,-40.2 67.9,39.2 0.0,98.0 -69.6,40.2 -72.1,-41.7"
+      },
+      {
+        "name": "Dither today",
+        "color": "var(--c0)",
+        "dash": "",
+        "fill": true,
+        "points": "0.0,-17.6 15.3,-8.8 0.0,0.0 0.0,0.0 -0.0,0.0 -0.0,-0.0"
+      },
+      {
+        "name": "Freenet",
+        "color": "var(--c1)",
+        "dash": "",
+        "fill": false,
+        "points": "0.0,-49.0 0.0,-0.0 84.9,49.0 0.0,49.0 -10.2,5.9 -33.9,-19.6"
+      },
+      {
+        "name": "Tor",
+        "color": "var(--c2)",
+        "dash": "",
+        "fill": false,
+        "points": "0.0,-17.6 44.1,-25.5 24.6,14.2 0.0,0.0 -12.7,7.4 -12.7,-7.4"
+      }
+    ]
   },
   "projects": [
     {
@@ -449,7 +574,8 @@
           "how": "random relays",
           "why": "topology-oblivious 3-hop circuits over a few thousand volunteer relays; clients cache relay descriptors locally",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Tor · D1 Speed & scale: 18% (random relays) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): half (dir cache); capacity scales with users (30%): not met. topology-oblivious 3-hop circuits over a few thousand volunteer relays; clients cache relay descriptors locally"
         },
         "D2": {
           "dots": [
@@ -466,7 +592,8 @@
           "how": "3 hops, fixed",
           "why": "strong 3-hop onion circuits hide endpoints; onion services hide lookups while clearnet exits see destinations; fixed circuit length",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Tor · D2 Adaptive privacy: 52% (3 hops, fixed) — hides who talks to whom (35%): met; hides what you fetch or look up (35%): half (exits see clearnet); tunable dial per app or trust boundary (30%): not met. strong 3-hop onion circuits hide endpoints; onion services hide lookups while clearnet exits see destinations; fixed circuit length"
         },
         "D3": {
           "dots": [
@@ -483,7 +610,8 @@
           "how": "transport only",
           "why": "general TCP transport for any app with no built-in state, pub-sub, or storage layer",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Tor · D3 Apps & light clients: 29% (transport only) — general mutable apps with live updates (40%): half (TCP transport); async offline reachability (30%): not met; light devices hold only their share (30%): n/a. general TCP transport for any app with no built-in state, pub-sub, or storage layer"
         },
         "D4": {
           "dots": [
@@ -500,7 +628,8 @@
           "how": "transport only",
           "why": "encrypted transport only; does not verify application data, state, or compute",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Tor · D4 Verification: 0% (transport only) — static content checks itself (35%): not met; mutable state & history verify locally (35%): not met; untrusted code & delegated work are verifiable (30%): not met. encrypted transport only; does not verify application data, state, or compute"
         },
         "D5": {
           "dots": [
@@ -519,7 +648,8 @@
           "how": "volunteers, wraps TCP",
           "why": "purely unpaid volunteer relays and one global directory consensus; transparently wraps existing TCP/clearnet apps",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Tor · D5 Coordination pressure: 15% (volunteers, wraps TCP) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): not met; gradual, reversible merging (25%): not met; bridging / transition ramp (15%): met. purely unpaid volunteer relays and one global directory consensus; transparently wraps existing TCP/clearnet apps"
         },
         "D6": {
           "dots": [
@@ -538,7 +668,8 @@
           "how": "dir. authorities",
           "why": "small central set of directory authorities own relay consensus and manually vet bad exits; no community governance or forkable exit",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Tor · D6 Anti-capture: 15% (dir. authorities) — no structural chokepoint (30%): not met; Sybil & concentration resistance (30%): half (dir auth vetting); collective moderation & governance (20%): not met; cheap exit & survivable forks (20%): not met. small central set of directory authorities own relay consensus and manually vet bad exits; no community governance or forkable exit"
         }
       },
       "issues": [
@@ -590,7 +721,8 @@
           "how": "random tunnels",
           "why": "tunnel hops mostly ignore latency; every router contributes transit by default, though light devices struggle",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "I2P · D1 Speed & scale: 32% (random tunnels) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): half (floodfill); capacity scales with users (30%): half (transit default). tunnel hops mostly ignore latency; every router contributes transit by default, though light devices struggle"
         },
         "D2": {
           "dots": [
@@ -607,7 +739,8 @@
           "how": "garlic routing",
           "why": "internal garlic-routed tunnels hide endpoints and lookups; apps can tune tunnel hop counts (without latency/trust targeting)",
           "prov": false,
-          "ahead": true
+          "ahead": true,
+          "tip": "I2P · D2 Adaptive privacy: 85% (garlic routing) — hides who talks to whom (35%): met; hides what you fetch or look up (35%): met; tunable dial per app or trust boundary (30%): half (hop knob). internal garlic-routed tunnels hide endpoints and lookups; apps can tune tunnel hop counts (without latency/trust targeting)"
         },
         "D3": {
           "dots": [
@@ -624,7 +757,8 @@
           "how": "transport silo",
           "why": "transport overlay mostly used by I2P-internal apps, with no storage layer",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "I2P · D3 Apps & light clients: 29% (transport silo) — general mutable apps with live updates (40%): half (internal silo); async offline reachability (30%): not met; light devices hold only their share (30%): n/a. transport overlay mostly used by I2P-internal apps, with no storage layer"
         },
         "D4": {
           "dots": [
@@ -641,7 +775,8 @@
           "how": "transport only",
           "why": "encrypted transport only; does not verify application data, state, or compute",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "I2P · D4 Verification: 0% (transport only) — static content checks itself (35%): not met; mutable state & history verify locally (35%): not met; untrusted code & delegated work are verifiable (30%): not met. encrypted transport only; does not verify application data, state, or compute"
         },
         "D5": {
           "dots": [
@@ -660,7 +795,8 @@
           "how": "routes by default",
           "why": "every router carries transit by default (unfriendly to light devices); single global floodfill netDb; marginal clearnet outproxies",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "I2P · D5 Coordination pressure: 25% (routes by default) — in-protocol mutual resource pressure (35%): half (transit default); local-first mutualism (25%): not met; gradual, reversible merging (25%): not met; bridging / transition ramp (15%): half (outproxies). every router carries transit by default (unfriendly to light devices); single global floodfill netDb; marginal clearnet outproxies"
         },
         "D6": {
           "dots": [
@@ -679,7 +815,8 @@
           "how": "reseed + profiling",
           "why": "P2P floodfill netDb after reseed bootstrap; local peer profiling mitigates bad routers under Sybil pressure; no moderation/governance",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "I2P · D6 Anti-capture: 40% (reseed + profiling) — no structural chokepoint (30%): half (reseed servers); Sybil & concentration resistance (30%): half (peer profiling); collective moderation & governance (20%): not met; cheap exit & survivable forks (20%): half (open routers). P2P floodfill netDb after reseed bootstrap; local peer profiling mitigates bad routers under Sybil pressure; no moderation/governance"
         }
       },
       "issues": [
@@ -729,7 +866,8 @@
           "how": "random layers",
           "why": "per-packet hops are drawn at random per layer with no latency awareness; clients cache nym-api topology, and a fixed 240-node paid set does not grow with users",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Nym · D1 Speed & scale: 32% (random layers) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): half (cached topology); capacity scales with users (30%): half (fixed paid set). per-packet hops are drawn at random per layer with no latency awareness; clients cache nym-api topology, and a fixed 240-node paid set does not grow with users"
         },
         "D2": {
           "dots": [
@@ -746,7 +884,8 @@
           "how": "Loopix mixing",
           "why": "Sphinx packets with exponential per-hop delays and loop cover traffic resist a global passive observer; exit gateways see clearnet destinations; clients tune delay and cover rates or drop to 2-hop dVPN, with no trust-boundary targeting",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Nym · D2 Adaptive privacy: 68% (Loopix mixing) — hides who talks to whom (35%): met; hides what you fetch or look up (35%): half (exits see clearnet); tunable dial per app or trust boundary (30%): half (per-app knobs). Sphinx packets with exponential per-hop delays and loop cover traffic resist a global passive observer; exit gateways see clearnet destinations; clients tune delay and cover rates or drop to 2-hop dVPN, with no trust-boundary targeting"
         },
         "D3": {
           "dots": [
@@ -763,7 +902,8 @@
           "how": "transport + mailbox",
           "why": "general message, SOCKS, and IP transport with no state or pub-sub layer; entry gateways hold messages for offline clients",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Nym · D3 Apps & light clients: 50% (transport + mailbox) — general mutable apps with live updates (40%): half (packet transport); async offline reachability (30%): half (gateway mailbox); light devices hold only their share (30%): n/a. general message, SOCKS, and IP transport with no state or pub-sub layer; entry gateways hold messages for offline clients"
         },
         "D4": {
           "dots": [
@@ -780,7 +920,8 @@
           "how": "monitored relaying",
           "why": "no data or state verification; relaying is checked by clients' own loop packets and a quorum-run network monitor that sets rewards, not by proofs",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Nym · D4 Verification: 15% (monitored relaying) — static content checks itself (35%): not met; mutable state & history verify locally (35%): not met; untrusted code & delegated work are verifiable (30%): half (loop probes). no data or state verification; relaying is checked by clients' own loop packets and a quorum-run network monitor that sets rewards, not by proofs"
         },
         "D5": {
           "dots": [
@@ -799,7 +940,8 @@
           "how": "token-paid nodes",
           "why": "NYM rewards pay operators but come mostly from a pre-minted reserve while users only consume; one global Nyx chain and topology; SOCKS and IP tunnels wrap existing apps",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Nym · D5 Coordination pressure: 32% (token-paid nodes) — in-protocol mutual resource pressure (35%): half (reserve emissions); local-first mutualism (25%): not met; gradual, reversible merging (25%): not met; bridging / transition ramp (15%): met. NYM rewards pay operators but come mostly from a pre-minted reserve while users only consume; one global Nyx chain and topology; SOCKS and IP tunnels wrap existing apps"
         },
         "D6": {
           "dots": [
@@ -818,7 +960,8 @@
           "how": "whitelisted chain",
           "why": "16 whitelisted validators and a quorum-run monitor control topology and credentials; per-node stake saturation flattens concentration but not multi-node owners; parameters sit with a 5-of-12 admin multisig",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Nym · D6 Anti-capture: 25% (whitelisted chain) — no structural chokepoint (30%): not met; Sybil & concentration resistance (30%): half (stake saturation); collective moderation & governance (20%): half (5-of-12 multisig); cheap exit & survivable forks (20%): not met. 16 whitelisted validators and a quorum-run monitor control topology and credentials; per-node stake saturation flattens concentration but not multi-node owners; parameters sit with a 5-of-12 admin multisig"
         }
       },
       "issues": [
@@ -887,7 +1030,8 @@
           "how": "random staked hops",
           "why": "hops drawn at random from staked relays with only /24 diversity; lookups go straight to known DHT-closest relays from the full staked list; capacity grows with stake rather than users",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Lokinet · D1 Speed & scale: 18% (random staked hops) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): half (staked list); capacity scales with users (30%): not met. hops drawn at random from staked relays with only /24 diversity; lookups go straight to known DHT-closest relays from the full staked list; capacity grows with stake rather than users"
         },
         "D2": {
           "dots": [
@@ -904,7 +1048,8 @@
           "how": "staked onion paths",
           "why": "multi-hop onion paths with key-blinded service lookups and no default exits; hop counts tunable per instance from 1 to 8 but not by latency or trust",
           "prov": false,
-          "ahead": true
+          "ahead": true,
+          "tip": "Lokinet · D2 Adaptive privacy: 85% (staked onion paths) — hides who talks to whom (35%): met; hides what you fetch or look up (35%): met; tunable dial per app or trust boundary (30%): half (hop knob). multi-hop onion paths with key-blinded service lookups and no default exits; hop counts tunable per instance from 1 to 8 but not by latency or trust"
         },
         "D3": {
           "dots": [
@@ -921,7 +1066,8 @@
           "how": "IP transport",
           "why": "carries any IP traffic for unmodified apps via TUN but has no state, pub-sub, or storage layer (Session's message swarms are a separate service)",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Lokinet · D3 Apps & light clients: 29% (IP transport) — general mutable apps with live updates (40%): half (IP transport); async offline reachability (30%): not met; light devices hold only their share (30%): n/a. carries any IP traffic for unmodified apps via TUN but has no state, pub-sub, or storage layer (Session's message swarms are a separate service)"
         },
         "D4": {
           "dots": [
@@ -938,7 +1084,8 @@
           "how": "transport only",
           "why": "encrypted transport with key-derived addresses; does not verify application data, state, or compute",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Lokinet · D4 Verification: 0% (transport only) — static content checks itself (35%): not met; mutable state & history verify locally (35%): not met; untrusted code & delegated work are verifiable (30%): not met. encrypted transport with key-derived addresses; does not verify application data, state, or compute"
         },
         "D5": {
           "dots": [
@@ -957,7 +1104,8 @@
           "how": "paid staked relays",
           "why": "a token reward pool pays staked relays while clients contribute nothing; one chain-registered global relay list; wraps unmodified IP apps via a TUN device",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Lokinet · D5 Coordination pressure: 32% (paid staked relays) — in-protocol mutual resource pressure (35%): half (stake rewards); local-first mutualism (25%): not met; gradual, reversible merging (25%): not met; bridging / transition ramp (15%): met. a token reward pool pays staked relays while clients contribute nothing; one chain-registered global relay list; wraps unmodified IP apps via a TUN device"
         },
         "D6": {
           "dots": [
@@ -976,7 +1124,8 @@
           "how": "stake bond + owner key",
           "why": "no directory authorities but the foundation owns the pausable rewards contract and bootstrap list; stake makes Sybils costly yet relay share grows with wealth; no governance and relays tied to one token registry",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Lokinet · D6 Anti-capture: 30% (stake bond + owner key) — no structural chokepoint (30%): half (contract owner); Sybil & concentration resistance (30%): half (stake bond); collective moderation & governance (20%): not met; cheap exit & survivable forks (20%): not met. no directory authorities but the foundation owns the pausable rewards contract and bootstrap list; stake makes Sybils costly yet relay share grows with wealth; no governance and relays tied to one token registry"
         }
       },
       "issues": [
@@ -1042,7 +1191,8 @@
           "how": "XOR DHT",
           "why": "route hops are sorted by measured latency or uptime but data placement is random XOR distance; iterative fanout lookups run through safety routes; volunteer VPS nodes carry the heavy load",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Veilid · D1 Speed & scale: 32% (XOR DHT) — latency/bandwidth-aware routing & placement (35%): half (fast-hop sort); low-round-trip lookup (35%): not met; capacity scales with users (30%): half (VPS backbone). route hops are sorted by measured latency or uptime but data placement is random XOR distance; iterative fanout lookups run through safety routes; volunteer VPS nodes carry the heavy load"
         },
         "D2": {
           "dots": [
@@ -1059,7 +1209,8 @@
           "how": "safety + private routes",
           "why": "sender safety routes and receiver private routes hide endpoints and DHT queries are routed and encrypted by default; per-context dial sets hops, latency preference, or no privacy, though the default sender side is a single hop",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Veilid · D2 Adaptive privacy: 82% (safety + private routes) — hides who talks to whom (35%): half (1-hop default); hides what you fetch or look up (35%): met; tunable dial per app or trust boundary (30%): met. sender safety routes and receiver private routes hide endpoints and DHT queries are routed and encrypted by default; per-context dial sets hops, latency preference, or no privacy, though the default sender side is a single hop"
         },
         "D3": {
           "dots": [
@@ -1076,7 +1227,8 @@
           "how": "DHT records + watches",
           "why": "embeddable framework with multi-writer signed DHT records, push watches, and transactions; records are an LRU cache owners must rehydrate; nodes store a capped share for others",
           "prov": false,
-          "ahead": true
+          "ahead": true,
+          "tip": "Veilid · D3 Apps & light clients: 85% (DHT records + watches) — general mutable apps with live updates (40%): met; async offline reachability (30%): half (LRU cache); light devices hold only their share (30%): met. embeddable framework with multi-writer signed DHT records, push watches, and transactions; records are an LRU cache owners must rehydrate; nodes store a capped share for others"
         },
         "D4": {
           "dots": [
@@ -1093,7 +1245,8 @@
           "how": "signed subkeys",
           "why": "record keys hash owner and schema and every subkey write is signed and schema-checked; no content-addressed block store yet, only per-subkey sequence numbers, and no verifiable compute",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Veilid · D4 Verification: 35% (signed subkeys) — static content checks itself (35%): half (no block store); mutable state & history verify locally (35%): half (per-subkey seq); untrusted code & delegated work are verifiable (30%): not met. record keys hash owner and schema and every subkey write is signed and schema-checked; no content-addressed block store yet, only per-subkey sequence numbers, and no verifiable compute"
         },
         "D5": {
           "dots": [
@@ -1112,7 +1265,8 @@
           "how": "goodwill + keyed nets",
           "why": "nodes help without incentives or penalty; password-keyed private networks run with their own bootstraps and no global consensus but cannot merge with the main network; no bridges to existing platforms",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Veilid · D5 Coordination pressure: 25% (goodwill + keyed nets) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): met; gradual, reversible merging (25%): not met; bridging / transition ramp (15%): not met. nodes help without incentives or penalty; password-keyed private networks run with their own bootstraps and no global consensus but cannot merge with the main network; no bridges to existing platforms"
         },
         "D6": {
           "dots": [
@@ -1131,7 +1285,8 @@
           "how": "free keys, self-held data",
           "why": "default join uses one Foundation-signed DNS bootstrap but can be overridden; node IDs are free keypairs, limited only by per-IP caps and IP-block hop diversity; no governance layer; self-held keys and local data make exit cheap",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Veilid · D6 Anti-capture: 50% (free keys, self-held data) — no structural chokepoint (30%): half (Foundation bootstrap); Sybil & concentration resistance (30%): half (IP-block caps); collective moderation & governance (20%): not met; cheap exit & survivable forks (20%): met. default join uses one Foundation-signed DNS bootstrap but can be overridden; node IDs are free keypairs, limited only by per-IP caps and IP-block hop diversity; no governance layer; self-held keys and local data make exit cheap"
         }
       },
       "issues": [
@@ -1200,7 +1355,8 @@
           "how": "tree coords",
           "why": "greedy spanning-tree routing with bloom-filter key lookups needs no DHT walk; measured RTT only re-ranks next hops, and leaves behind volunteer public peers route nothing",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Yggdrasil · D1 Speed & scale: 68% (tree coords) — latency/bandwidth-aware routing & placement (35%): half (RTT tiebreak); low-round-trip lookup (35%): met; capacity scales with users (30%): half (public-peer hubs). greedy spanning-tree routing with bloom-filter key lookups needs no DHT walk; measured RTT only re-ranks next hops, and leaves behind volunteer public peers route nothing"
         },
         "D2": {
           "dots": [
@@ -1217,7 +1373,8 @@
           "how": "not a goal",
           "why": "anonymity is an explicit non-goal; every packet and lookup carries source and destination keys in the clear, and peers see IPs",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Yggdrasil · D2 Adaptive privacy: 0% (not a goal) — hides who talks to whom (35%): not met; hides what you fetch or look up (35%): not met; tunable dial per app or trust boundary (30%): not met. anonymity is an explicit non-goal; every packet and lookup carries source and destination keys in the clear, and peers see IPs"
         },
         "D3": {
           "dots": [
@@ -1234,7 +1391,8 @@
           "how": "transport only",
           "why": "transparent IPv6 transport for any app with no state, pub-sub, or storage layer",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Yggdrasil · D3 Apps & light clients: 29% (transport only) — general mutable apps with live updates (40%): half (IPv6 transport); async offline reachability (30%): not met; light devices hold only their share (30%): n/a. transparent IPv6 transport for any app with no state, pub-sub, or storage layer"
         },
         "D4": {
           "dots": [
@@ -1251,7 +1409,8 @@
           "how": "transport only",
           "why": "end-to-end encrypted transport with self-certifying addresses; does not verify application data, state, or compute",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Yggdrasil · D4 Verification: 0% (transport only) — static content checks itself (35%): not met; mutable state & history verify locally (35%): not met; untrusted code & delegated work are verifiable (30%): not met. end-to-end encrypted transport with self-certifying addresses; does not verify application data, state, or compute"
         },
         "D5": {
           "dots": [
@@ -1270,7 +1429,8 @@
           "how": "LAN mesh + TUN",
           "why": "no reciprocity or accounting; LAN meshes work with no internet or registry; one link merges whole networks; TUN wraps every existing IPv6 app",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Yggdrasil · D5 Coordination pressure: 52% (LAN mesh + TUN) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): met; gradual, reversible merging (25%): half (binary link merge); bridging / transition ramp (15%): met. no reciprocity or accounting; LAN meshes work with no internet or registry; one link merges whole networks; TUN wraps every existing IPv6 app"
         },
         "D6": {
           "dots": [
@@ -1289,7 +1449,8 @@
           "how": "self-made keys",
           "why": "no authority beyond a GitHub public-peer list; lowest-key root is grindable and greedy coords let any node blackhole downstream; self-generated keys make exit free",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Yggdrasil · D6 Anti-capture: 35% (self-made keys) — no structural chokepoint (30%): half (public-peer list); Sybil & concentration resistance (30%): not met; collective moderation & governance (20%): not met; cheap exit & survivable forks (20%): met. no authority beyond a GitHub public-peer list; lowest-key root is grindable and greedy coords let any node blackhole downstream; self-generated keys make exit free"
         }
       },
       "issues": [
@@ -1356,7 +1517,8 @@
           "how": "route server",
           "why": "route server runs Dijkstra over measured lag/throughput/drop link costs and answers paths in one query, but one process must hold the entire network's link state",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Cjdns · D1 Speed & scale: 85% (route server) — latency/bandwidth-aware routing & placement (35%): met; low-round-trip lookup (35%): met; capacity scales with users (30%): half (snode holds whole map). route server runs Dijkstra over measured lag/throughput/drop link costs and answers paths in one query, but one process must hold the entire network's link state"
         },
         "D2": {
           "dots": [
@@ -1373,7 +1535,8 @@
           "how": "not anonymous",
           "why": "explicitly not anonymous; addresses are permanent key fingerprints, labels encode the physical path, and the route server sees every source-target path query",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Cjdns · D2 Adaptive privacy: 0% (not anonymous) — hides who talks to whom (35%): not met; hides what you fetch or look up (35%): not met; tunable dial per app or trust boundary (30%): not met. explicitly not anonymous; addresses are permanent key fingerprints, labels encode the physical path, and the route server sees every source-target path query"
         },
         "D3": {
           "dots": [
@@ -1390,7 +1553,8 @@
           "how": "IPv6 transport",
           "why": "any unmodified IPv6 app runs over it, but there is no state, pub-sub, or storage layer",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Cjdns · D3 Apps & light clients: 29% (IPv6 transport) — general mutable apps with live updates (40%): half (IPv6 transport); async offline reachability (30%): not met; light devices hold only their share (30%): n/a. any unmodified IPv6 app runs over it, but there is no state, pub-sub, or storage layer"
         },
         "D4": {
           "dots": [
@@ -1407,7 +1571,8 @@
           "how": "transport only",
           "why": "self-certifying addresses authenticate packets but nothing verifies application data, state, or compute",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Cjdns · D4 Verification: 0% (transport only) — static content checks itself (35%): not met; mutable state & history verify locally (35%): not met; untrusted code & delegated work are verifiable (30%): not met. self-certifying addresses authenticate packets but nothing verifies application data, state, or compute"
         },
         "D5": {
           "dots": [
@@ -1426,7 +1591,8 @@
           "how": "peering, wraps IPv6",
           "why": "volunteer forwarding with PKT stake yields outside the protocol; meshes merge with one peering and no renumbering but need a shared route server; wraps any IPv6 app and is a Bitcoin Core network",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Cjdns · D5 Coordination pressure: 40% (peering, wraps IPv6) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): half (own route server); gradual, reversible merging (25%): half (peering merge); bridging / transition ramp (15%): met. volunteer forwarding with PKT stake yields outside the protocol; meshes merge with one peering and no renumbering but need a shared route server; wraps any IPv6 app and is a Bitcoin Core network"
         },
         "D6": {
           "dots": [
@@ -1445,7 +1611,8 @@
           "how": "seeded route server",
           "why": "default routing trusts a supernode named by the first DNS seed (overridable); identities cost about 256 key tries; key-derived addresses and self-hostable route servers keep exit cheap",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Cjdns · D6 Anti-capture: 35% (seeded route server) — no structural chokepoint (30%): half (trusted route server); Sybil & concentration resistance (30%): not met; collective moderation & governance (20%): not met; cheap exit & survivable forks (20%): met. default routing trusts a supernode named by the first DNS seed (overridable); identities cost about 256 key tries; key-derived addresses and self-hostable route servers keep exit cheap"
         }
       },
       "issues": [
@@ -1513,7 +1680,8 @@
           "how": "random-walk DHT",
           "why": "R5N prepends a log n random walk and refuses locality-aware routing tables; CADET later shortens paths, and every full peer stores and relays",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "GNUnet · D1 Speed & scale: 48% (random-walk DHT) — latency/bandwidth-aware routing & placement (35%): half (CADET shortcuts); low-round-trip lookup (35%): not met; capacity scales with users (30%): met. R5N prepends a log n random walk and refuses locality-aware routing tables; CADET later shortens paths, and every full peer stores and relays"
         },
         "D2": {
           "dots": [
@@ -1530,7 +1698,8 @@
           "how": "GAP cover traffic",
           "why": "GAP hides file-sharing endpoints in cover traffic at a per-operation anonymity level and GNS uses blinded keys, but CADET relays see both endpoints",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "GNUnet · D2 Adaptive privacy: 50% (GAP cover traffic) — hides who talks to whom (35%): half (file-sharing only); hides what you fetch or look up (35%): half (blinded keys); tunable dial per app or trust boundary (30%): half (FS anonymity level). GAP hides file-sharing endpoints in cover traffic at a per-operation anonymity level and GNS uses blinded keys, but CADET relays see both endpoints"
         },
         "D3": {
           "dots": [
@@ -1547,7 +1716,8 @@
           "how": "service APIs",
           "why": "CADET channels, signed GNS records and hash-linked Messenger rooms are building blocks rather than an app framework; DHT blocks expire unless republished",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "GNUnet · D3 Apps & light clients: 65% (service APIs) — general mutable apps with live updates (40%): half (C service APIs); async offline reachability (30%): half (republish + expiry); light devices hold only their share (30%): met. CADET channels, signed GNS records and hash-linked Messenger rooms are building blocks rather than an app framework; DHT blocks expire unless republished"
         },
         "D4": {
           "dots": [
@@ -1564,7 +1734,8 @@
           "how": "CHK + signed blocks",
           "why": "encrypted CHK file trees verify by hash, GNS blocks are signed under blinded zone keys and Messenger messages are signed and hash-chained; no verifiable compute",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "GNUnet · D4 Verification: 70% (CHK + signed blocks) — static content checks itself (35%): met; mutable state & history verify locally (35%): met; untrusted code & delegated work are verifiable (30%): not met. encrypted CHK file trees verify by hash, GNS blocks are signed under blinded zone keys and Messenger messages are signed and hash-chained; no verifiable compute"
         },
         "D5": {
           "dots": [
@@ -1583,7 +1754,8 @@
           "how": "excess-based respect",
           "why": "file-sharing peers bid pairwise respect charged only when busy while DHT and CADET relaying stay unpaid; friends-only nets run alone; DNS and VPN bridges",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "GNUnet · D5 Coordination pressure: 70% (excess-based respect) — in-protocol mutual resource pressure (35%): half (file-sharing respect); local-first mutualism (25%): met; gradual, reversible merging (25%): half (restricted-route joins); bridging / transition ramp (15%): met. file-sharing peers bid pairwise respect charged only when busy while DHT and CADET relaying stay unpaid; friends-only nets run alone; DNS and VPN bridges"
         },
         "D6": {
           "dots": [
@@ -1602,7 +1774,8 @@
           "how": "self-certifying zones",
           "why": "no DNS root or directory, but bootstraps from shipped HELLOs and a project hostlist; R5N keeps oldest links and NSE needs proof of work; no collective moderation",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "GNUnet · D6 Anti-capture: 50% (self-certifying zones) — no structural chokepoint (30%): half (hostlist bootstrap); Sybil & concentration resistance (30%): half (old-link preference); collective moderation & governance (20%): not met; cheap exit & survivable forks (20%): met. no DNS root or directory, but bootstraps from shipped HELLOs and a project hostlist; R5N keeps oldest links and NSE needs proof of work; no collective moderation"
         }
       },
       "issues": [
@@ -1669,7 +1842,8 @@
           "how": "hop-count mesh",
           "why": "announce-built next-hop tables make lookups a local hit or one recursive path request, but routes pick fewest hops rather than latency and every destination floods to every transport node",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Reticulum · D1 Speed & scale: 68% (hop-count mesh) — latency/bandwidth-aware routing & placement (35%): half (fewest hops); low-round-trip lookup (35%): met; capacity scales with users (30%): half (announce flooding). announce-built next-hop tables make lookups a local hit or one recursive path request, but routes pick fewest hops rather than latency and every destination floods to every transport node"
         },
         "D2": {
           "dots": [
@@ -1686,7 +1860,8 @@
           "how": "no source addresses",
           "why": "packets carry no source address so distant relays and destinations can't name the initiator, but the first hop sees both ends and path requests broadcast the wanted destination hash; I2P carriage is a per-interface option",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Reticulum · D2 Adaptive privacy: 50% (no source addresses) — hides who talks to whom (35%): half (no source addr); hides what you fetch or look up (35%): half (dest hash leaks); tunable dial per app or trust boundary (30%): half (I2P interface). packets carry no source address so distant relays and destinations can't name the initiator, but the first hop sees both ends and path requests broadcast the wanted destination hash; I2P carriage is a per-interface option"
         },
         "D3": {
           "dots": [
@@ -1703,7 +1878,8 @@
           "how": "LXMF propagation",
           "why": "link and request APIs carry chat, pages, git, and voice without shared mutable state or fan-out; propagation nodes hold messages up to 30 days for offline users while leaf devices hold little",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Reticulum · D3 Apps & light clients: 65% (LXMF propagation) — general mutable apps with live updates (40%): half (messaging + pages); async offline reachability (30%): half (LXMF only); light devices hold only their share (30%): met. link and request APIs carry chat, pages, git, and voice without shared mutable state or fan-out; propagation nodes hold messages up to 30 days for offline users while leaf devices hold little"
         },
         "D4": {
           "dots": [
@@ -1720,7 +1896,8 @@
           "how": "signed packets",
           "why": "data verifies against key-hash addresses over authenticated links rather than content hashes; LXMF messages are Ed25519-signed but ordering trusts sender timestamps; no verifiable compute",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Reticulum · D4 Verification: 35% (signed packets) — static content checks itself (35%): half (self-certifying addr); mutable state & history verify locally (35%): half (signed, no history); untrusted code & delegated work are verifiable (30%): not met. data verifies against key-hash addresses over authenticated links rather than content hashes; LXMF messages are Ed25519-signed but ordering trusts sender timestamps; no verifiable compute"
         },
         "D5": {
           "dots": [
@@ -1739,7 +1916,8 @@
           "how": "volunteer mesh",
           "why": "transport and propagation nodes are volunteer-run with proof-of-work stamps only as an anti-spam cost; local meshes run alone and merge by adding one interface; rides TCP, UDP, I2P, and radio but wraps no existing apps",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Reticulum · D5 Coordination pressure: 57% (volunteer mesh) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): met; gradual, reversible merging (25%): met; bridging / transition ramp (15%): half (rides IP & I2P). transport and propagation nodes are volunteer-run with proof-of-work stamps only as an anti-spam cost; local meshes run alone and merge by adding one interface; rides TCP, UDP, I2P, and radio but wraps no existing apps"
         },
         "D6": {
           "dots": [
@@ -1758,7 +1936,8 @@
           "how": "no global authority",
           "why": "no directory or registry can globally block a destination; proof-of-work stamps and ingress limits raise spam cost but identities stay free; per-node blackhole list subscriptions; key-hash identities move between networks freely",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Reticulum · D6 Anti-capture: 75% (no global authority) — no structural chokepoint (30%): met; Sybil & concentration resistance (30%): half (PoW stamps); collective moderation & governance (20%): half (blackhole lists); cheap exit & survivable forks (20%): met. no directory or registry can globally block a destination; proof-of-work stamps and ingress limits raise spam cost but identities stay free; per-node blackhole list subscriptions; key-hash identities move between networks freely"
         }
       },
       "issues": [
@@ -1821,7 +2000,8 @@
           "how": "swarm bandwidth",
           "why": "iterative DHT lookups take seconds across distant peers, but swarm download capacity scales with peers",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "BitTorrent · D1 Speed & scale: 30% (swarm bandwidth) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): not met; capacity scales with users (30%): met. iterative DHT lookups take seconds across distant peers, but swarm download capacity scales with peers"
         },
         "D2": {
           "dots": [
@@ -1838,7 +2018,8 @@
           "how": "IPs public",
           "why": "peer IPs are visible to swarms and trackers; DHT queries broadcast what hash you want",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "BitTorrent · D2 Adaptive privacy: 0% (IPs public) — hides who talks to whom (35%): not met; hides what you fetch or look up (35%): not met; tunable dial per app or trust boundary (30%): not met. peer IPs are visible to swarms and trackers; DHT queries broadcast what hash you want"
         },
         "D3": {
           "dots": [
@@ -1855,7 +2036,8 @@
           "how": "static blobs",
           "why": "static immutable files only; stays up only while seeders stay online; peers store only swarms they choose",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "BitTorrent · D3 Apps & light clients: 45% (static blobs) — general mutable apps with live updates (40%): not met; async offline reachability (30%): half (while seeded); light devices hold only their share (30%): met. static immutable files only; stays up only while seeders stay online; peers store only swarms they choose"
         },
         "D4": {
           "dots": [
@@ -1872,7 +2054,8 @@
           "how": "piece hashes",
           "why": "piece hashes verify every downloaded chunk against the infohash; no mutable state or verifiable compute",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "BitTorrent · D4 Verification: 35% (piece hashes) — static content checks itself (35%): met; mutable state & history verify locally (35%): not met; untrusted code & delegated work are verifiable (30%): not met. piece hashes verify every downloaded chunk against the infohash; no mutable state or verifiable compute"
         },
         "D5": {
           "dots": [
@@ -1891,7 +2074,8 @@
           "how": "per-swarm barter",
           "why": "tit-for-tat works inside one active swarm and swarms run locally without global consensus; no cross-swarm accounting or bridging",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "BitTorrent · D5 Coordination pressure: 42% (per-swarm barter) — in-protocol mutual resource pressure (35%): half (per-swarm barter); local-first mutualism (25%): met; gradual, reversible merging (25%): not met; bridging / transition ramp (15%): not met. tit-for-tat works inside one active swarm and swarms run locally without global consensus; no cross-swarm accounting or bridging"
         },
         "D6": {
           "dots": [
@@ -1910,7 +2094,8 @@
           "how": "open infohashes",
           "why": "Mainline DHT needs no central tracker once bootstrapped; no Sybil or governance layer; open infohashes give zero lock-in",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "BitTorrent · D6 Anti-capture: 35% (open infohashes) — no structural chokepoint (30%): half (DHT bootstrap); Sybil & concentration resistance (30%): not met; collective moderation & governance (20%): not met; cheap exit & survivable forks (20%): met. Mainline DHT needs no central tracker once bootstrapped; no Sybil or governance layer; open infohashes give zero lock-in"
         }
       },
       "issues": [
@@ -1960,7 +2145,8 @@
           "how": "Kademlia + IPNI",
           "why": "XOR-distance Kademlia ignores topology and its α=10 walks are sub-second only from well-connected cloud vantage points, while ~80% of DHT servers and most content providers sit in clouds",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "IPFS · D1 Speed & scale: 32% (Kademlia + IPNI) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): half (sub-second walk); capacity scales with users (30%): half (cloud-heavy supply). XOR-distance Kademlia ignores topology and its α=10 walks are sub-second only from well-connected cloud vantage points, while ~80% of DHT servers and most content providers sit in clouds"
         },
         "D2": {
           "dots": [
@@ -1977,7 +2163,8 @@
           "how": "IPs public",
           "why": "direct libp2p connections expose IPs, Bitswap wants and DHT keys reveal what you fetch, and double-hashed reader privacy never shipped",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "IPFS · D2 Adaptive privacy: 0% (IPs public) — hides who talks to whom (35%): not met; hides what you fetch or look up (35%): not met; tunable dial per app or trust boundary (30%): not met. direct libp2p connections expose IPs, Bitswap wants and DHT keys reveal what you fetch, and double-hashed reader privacy never shipped"
         },
         "D3": {
           "dots": [
@@ -1994,7 +2181,8 @@
           "how": "files + pointers",
           "why": "content-addressed files with slow signed IPNS pointers and opt-in pubsub rather than a live app layer; data survives only while someone pins it, and light clients fetch only what they need",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "IPFS · D3 Apps & light clients: 65% (files + pointers) — general mutable apps with live updates (40%): half (IPNS + pubsub); async offline reachability (30%): half (while pinned); light devices hold only their share (30%): met. content-addressed files with slow signed IPNS pointers and opt-in pubsub rather than a live app layer; data survives only while someone pins it, and light clients fetch only what they need"
         },
         "D4": {
           "dots": [
@@ -2011,7 +2199,8 @@
           "how": "CIDs + signed IPNS",
           "why": "CIDs verify every block and IPNS signatures verify author and sequence but not freshness; trustless gateways make delegated retrieval checkable while delegated routing answers are not",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "IPFS · D4 Verification: 68% (CIDs + signed IPNS) — static content checks itself (35%): met; mutable state & history verify locally (35%): half (IPNS freshness); untrusted code & delegated work are verifiable (30%): half (trustless gateway). CIDs verify every block and IPNS signatures verify author and sequence but not freshness; trustless gateways make delegated retrieval checkable while delegated routing answers are not"
         },
         "D5": {
           "dots": [
@@ -2030,7 +2219,8 @@
           "how": "altruism + gateways",
           "why": "Bitswap has no enforced incentive and Filecoin is a separate chain; private swarms and LAN DHTs work locally, same-ID DHTs merge whole, and HTTP gateways bridge the web",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "IPFS · D5 Coordination pressure: 52% (altruism + gateways) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): met; gradual, reversible merging (25%): half (global CIDs); bridging / transition ramp (15%): met. Bitswap has no enforced incentive and Filecoin is a separate chain; private swarms and LAN DHTs work locally, same-ID DHTs merge whole, and HTTP gateways bridge the web"
         },
         "D6": {
           "dots": [
@@ -2049,7 +2239,8 @@
           "how": "open CIDs + DHT",
           "why": "DHT needs no authority once joined but defaults lean on one autoconf URL and hosted routers; IP caps blunt cheap Sybils while servers concentrate in clouds; per-node denylists only; CIDs and keys make exit free",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "IPFS · D6 Anti-capture: 60% (open CIDs + DHT) — no structural chokepoint (30%): half (bootstrap + autoconf); Sybil & concentration resistance (30%): half (IP diversity filter); collective moderation & governance (20%): half (opt-in denylists); cheap exit & survivable forks (20%): met. DHT needs no authority once joined but defaults lean on one autoconf URL and hosted routers; IP caps blunt cheap Sybils while servers concentrate in clouds; per-node denylists only; CIDs and keys make exit free"
         }
       },
       "issues": [
@@ -2114,7 +2305,8 @@
           "how": "IPNI + paid SPs",
           "why": "providers are picked off-chain with no topology-aware routing; IPNI gives one-hop content lookup, and capacity followed the minted subsidy rather than user count",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Filecoin · D1 Speed & scale: 32% (IPNI + paid SPs) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): half (IPNI index); capacity scales with users (30%): half (subsidized SPs). providers are picked off-chain with no topology-aware routing; IPNI gives one-hop content lookup, and capacity followed the minted subsidy rather than user count"
         },
         "D2": {
           "dots": [
@@ -2131,7 +2323,8 @@
           "how": "public deals",
           "why": "deals, clients and providers are public on-chain, and retrieval is plain HTTP to the provider after an indexer lookup in the clear",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Filecoin · D2 Adaptive privacy: 0% (public deals) — hides who talks to whom (35%): not met; hides what you fetch or look up (35%): not met; tunable dial per app or trust boundary (30%): not met. deals, clients and providers are public on-chain, and retrieval is plain HTTP to the provider after an indexer lookup in the clear"
         },
         "D3": {
           "dots": [
@@ -2148,7 +2341,8 @@
           "how": "FVM + paid storage",
           "why": "EVM-compatible contracts give general on-chain state but no live fan-out; paid storage outlives the client while network-wide retrieval success sat near 13%; clients hold only their own data",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Filecoin · D3 Apps & light clients: 65% (FVM + paid storage) — general mutable apps with live updates (40%): half (FEVM contracts); async offline reachability (30%): half (RSR ~13%); light devices hold only their share (30%): met. EVM-compatible contracts give general on-chain state but no live fan-out; paid storage outlives the client while network-wide retrieval success sat near 13%; clients hold only their own data"
         },
         "D4": {
           "dots": [
@@ -2165,7 +2359,8 @@
           "how": "PoRep/PoSt/PDP",
           "why": "content-addressed pieces and a full-node-verifiable chain with F3 finality certificates; storage is proved by SNARK or Merkle challenges, but retrieval and indexing are not proved",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Filecoin · D4 Verification: 85% (PoRep/PoSt/PDP) — static content checks itself (35%): met; mutable state & history verify locally (35%): met; untrusted code & delegated work are verifiable (30%): half (storage, not serving). content-addressed pieces and a full-node-verifiable chain with F3 finality certificates; storage is proved by SNARK or Merkle challenges, but retrieval and indexing are not proved"
         },
         "D5": {
           "dots": [
@@ -2184,7 +2379,8 @@
           "how": "block reward",
           "why": "storage supply is paid by minted block reward rather than client demand and needs data-centre hardware; one global chain with no local merging; EVM and IPFS CID compatibility ease adoption",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Filecoin · D5 Coordination pressure: 25% (block reward) — in-protocol mutual resource pressure (35%): half (minted subsidy); local-first mutualism (25%): not met; gradual, reversible merging (25%): not met; bridging / transition ramp (15%): half (EVM + IPFS CIDs). storage supply is paid by minted block reward rather than client demand and needs data-centre hardware; one global chain with no local merging; EVM and IPFS CID compatibility ease adoption"
         },
         "D6": {
           "dots": [
@@ -2203,7 +2399,8 @@
           "how": "storage power + FIPs",
           "why": "permissionless chain, but reward gates were run by Fil+ allocators and now by two multisigs; storage-weighted power resists fake identities, yet Fil+ was gamed by self-dealing; content-addressed data can move but only if the current provider serves it",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Filecoin · D6 Anti-capture: 50% (storage power + FIPs) — no structural chokepoint (30%): half (gov multisigs); Sybil & concentration resistance (30%): half (storage-weighted); collective moderation & governance (20%): half (FIP process); cheap exit & survivable forks (20%): half (CIDs, SP-gated). permissionless chain, but reward gates were run by Fil+ allocators and now by two multisigs; storage-weighted power resists fake identities, yet Fil+ was gamed by self-dealing; content-addressed data can move but only if the current provider serves it"
         }
       },
       "issues": [
@@ -2268,7 +2465,8 @@
           "how": "gateway caches",
           "why": "storage placement ignores topology but HTTP gateways cache and serve by ID in one round trip; added capacity comes from paid miners and gateway operators rather than users",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Arweave · D1 Speed & scale: 68% (gateway caches) — latency/bandwidth-aware routing & placement (35%): half (gateway routing); low-round-trip lookup (35%): met; capacity scales with users (30%): half (miners not users). storage placement ignores topology but HTTP gateways cache and serve by ID in one round trip; added capacity comes from paid miners and gateway operators rather than users"
         },
         "D2": {
           "dots": [
@@ -2285,7 +2483,8 @@
           "how": "public ledger",
           "why": "every upload is a public wallet-signed transaction and gateways see each read over plain HTTPS with no privacy setting",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Arweave · D2 Adaptive privacy: 0% (public ledger) — hides who talks to whom (35%): not met; hides what you fetch or look up (35%): not met; tunable dial per app or trust boundary (30%): not met. every upload is a public wallet-signed transaction and gateways see each read over plain HTTPS with no privacy setting"
         },
         "D3": {
           "dots": [
@@ -2302,7 +2501,8 @@
           "how": "permaweb + AO",
           "why": "data stays reachable forever without its owner and light clients read through gateways; AO message-passing processes give general apps but no live update fan-out",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Arweave · D3 Apps & light clients: 80% (permaweb + AO) — general mutable apps with live updates (40%): half (AO, no push fan-out); async offline reachability (30%): met; light devices hold only their share (30%): met. data stays reachable forever without its owner and light clients read through gateways; AO message-passing processes give general apps but no live update fan-out"
         },
         "D4": {
           "dots": [
@@ -2319,7 +2519,8 @@
           "how": "Merkle data roots",
           "why": "chunks and data items verify against signed data roots; mutable state is recomputable from Arweave-logged AO messages but apps mostly trust gateway indexes; AO slashing is specified while TEE attestation is optional",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Arweave · D4 Verification: 68% (Merkle data roots) — static content checks itself (35%): met; mutable state & history verify locally (35%): half (re-execute log); untrusted code & delegated work are verifiable (30%): half (re-exec + opt. TEE). chunks and data items verify against signed data roots; mutable state is recomputable from Arweave-logged AO messages but apps mostly trust gateway indexes; AO slashing is specified while TEE attestation is optional"
         },
         "D5": {
           "dots": [
@@ -2338,7 +2539,8 @@
           "how": "endowment mining",
           "why": "the protocol pays miners to prove complete replicas but not to serve reads; one global chain and token with no local zones; bundlers take other chains' keys and payments and gateways serve the plain web",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Arweave · D5 Coordination pressure: 25% (endowment mining) — in-protocol mutual resource pressure (35%): half (storage, not reads); local-first mutualism (25%): not met; gradual, reversible merging (25%): not met; bridging / transition ramp (15%): half (HTTP + multi-chain keys). the protocol pays miners to prove complete replicas but not to serve reads; one global chain and token with no local zones; bundlers take other chains' keys and payments and gateways serve the plain web"
         },
         "D6": {
           "dots": [
@@ -2357,7 +2559,8 @@
           "how": "open weave + policies",
           "why": "anyone can mine or run a gateway, but reads and writes funnel through a few gateways and bundlers; packing ties mining power to unique stored replicas; each node and gateway runs its own blocklist; the data is public and forkable",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Arweave · D6 Anti-capture: 60% (open weave + policies) — no structural chokepoint (30%): half (gateway/bundler funnels); Sybil & concentration resistance (30%): half (storage-weighted mining); collective moderation & governance (20%): half (node content policies); cheap exit & survivable forks (20%): met. anyone can mine or run a gateway, but reads and writes funnel through a few gateways and bundlers; packing ties mining power to unique stored replicas; each node and gateway runs its own blocklist; the data is public and forkable"
         }
       },
       "issues": [
@@ -2421,7 +2624,8 @@
           "how": "forwarding Kademlia",
           "why": "XOR hops ignore real geography but requests are forwarded rather than walked iteratively, and every staked node adds a neighbourhood of storage",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Ethereum Swarm · D1 Speed & scale: 48% (forwarding Kademlia) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): half (forwarding hops); capacity scales with users (30%): met. XOR hops ignore real geography but requests are forwarded rather than walked iteratively, and every staked node adds a neighbourhood of storage"
         },
         "D2": {
           "dots": [
@@ -2438,7 +2642,8 @@
           "how": "relay deniability",
           "why": "forwarding gives full nodes plausible deniability but light nodes none; every hop sees chunk addresses unless content is encrypted; no anonymity dial",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Ethereum Swarm · D2 Adaptive privacy: 35% (relay deniability) — hides who talks to whom (35%): half (full-node deniability); hides what you fetch or look up (35%): half (opaque encrypted refs); tunable dial per app or trust boundary (30%): not met. forwarding gives full nodes plausible deniability but light nodes none; every hop sees chunk addresses unless content is encrypted; no anonymity dial"
         },
         "D3": {
           "dots": [
@@ -2455,7 +2660,8 @@
           "how": "feeds + stamps",
           "why": "mutable data is single-writer feeds and PSS messages with no shared-state layer; paid neighbourhood storage serves offline owners and light nodes store nothing",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Ethereum Swarm · D3 Apps & light clients: 80% (feeds + stamps) — general mutable apps with live updates (40%): half (single-owner feeds); async offline reachability (30%): met; light devices hold only their share (30%): met. mutable data is single-writer feeds and PSS messages with no shared-state layer; paid neighbourhood storage serves offline owners and light nodes store nothing"
         },
         "D4": {
           "dots": [
@@ -2472,7 +2678,8 @@
           "how": "BMT + SOC sigs",
           "why": "chunks verify by Merkle hash and feed updates by signature but readers cannot prove they hold the latest update; storage is audited by reserve samples and compute is not covered",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Ethereum Swarm · D4 Verification: 68% (BMT + SOC sigs) — static content checks itself (35%): met; mutable state & history verify locally (35%): half (latest unprovable); untrusted code & delegated work are verifiable (30%): half (storage sampling). chunks verify by Merkle hash and feed updates by signature but readers cannot prove they hold the latest update; storage is audited by reserve samples and compute is not covered"
         },
         "D5": {
           "dots": [
@@ -2491,7 +2698,8 @@
           "how": "SWAP + postage",
           "why": "pairwise bandwidth credit plus paid postage and a storage lottery drive supply, but stamps, stake and cheques all settle on Gnosis Chain in one global network; HTTP gateways and ENS give a web ramp",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Ethereum Swarm · D5 Coordination pressure: 55% (SWAP + postage) — in-protocol mutual resource pressure (35%): met; local-first mutualism (25%): half (pairwise SWAP only); gradual, reversible merging (25%): not met; bridging / transition ramp (15%): half (HTTP gateways). pairwise bandwidth credit plus paid postage and a storage lottery drive supply, but stamps, stake and cheques all settle on Gnosis Chain in one global network; HTTP gateways and ENS give a web ramp"
         },
         "D6": {
           "dots": [
@@ -2510,7 +2718,8 @@
           "how": "stake + Gnosis",
           "why": "no central host but depends on Gnosis Chain and admin-keyed contracts; per-address stake lets a few operators run thousands of nodes; no moderation layer; data and keys port but stamps do not",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Ethereum Swarm · D6 Anti-capture: 40% (stake + Gnosis) — no structural chokepoint (30%): half (Gnosis + admin roles); Sybil & concentration resistance (30%): half (stake per node); collective moderation & governance (20%): not met; cheap exit & survivable forks (20%): half (chain-bound stamps). no central host but depends on Gnosis Chain and admin-keyed contracts; per-address stake lets a few operators run thousands of nodes; no moderation layer; data and keys port but stamps do not"
         }
       },
       "issues": [
@@ -2576,7 +2785,8 @@
           "how": "XOR Kademlia",
           "why": "XOR close groups ignore geography and production reads spend 82% of their time in ~6 s iterative lookups, but every home node adds paid storage",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Autonomi · D1 Speed & scale: 30% (XOR Kademlia) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): not met; capacity scales with users (30%): met. XOR close groups ignore geography and production reads spend 82% of their time in ~6 s iterative lookups, but every home node adds paid storage"
         },
         "D2": {
           "dots": [
@@ -2593,7 +2803,8 @@
           "how": "direct QUIC",
           "why": "clients dial close-group nodes directly with no onion routing and uploads are public Arbitrum payments; self-encrypted chunks hide content though convergent addresses allow confirmation attacks",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Autonomi · D2 Adaptive privacy: 18% (direct QUIC) — hides who talks to whom (35%): not met; hides what you fetch or look up (35%): half (opaque chunk addrs); tunable dial per app or trust boundary (30%): not met. clients dial close-group nodes directly with no onion routing and uploads are public Arbitrum payments; self-encrypted chunks hide content though convergent addresses allow confirmation attacks"
         },
         "D3": {
           "dots": [
@@ -2610,7 +2821,8 @@
           "how": "archive + pointers",
           "why": "pay-once encrypted chunks stay reachable with owners offline and clients hold nothing, but the only mutable type is a single-writer pointer with no shared state or push updates",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Autonomi · D3 Apps & light clients: 80% (archive + pointers) — general mutable apps with live updates (40%): half (single-writer pointers); async offline reachability (30%): met; light devices hold only their share (30%): met. pay-once encrypted chunks stay reachable with owners offline and clients hold nothing, but the only mutable type is a single-writer pointer with no shared state or push updates"
         },
         "D4": {
           "dots": [
@@ -2627,7 +2839,8 @@
           "how": "hashed chunks",
           "why": "BLAKE3-addressed chunks verify themselves; ML-DSA-signed pointer counters verify only the latest state and forks are left to the client; neighbours audit signed storage commitments but there is no verifiable compute",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Autonomi · D4 Verification: 68% (hashed chunks) — static content checks itself (35%): met; mutable state & history verify locally (35%): half (latest-only pointers); untrusted code & delegated work are verifiable (30%): half (storage audits). BLAKE3-addressed chunks verify themselves; ML-DSA-signed pointer counters verify only the latest state and forks are left to the client; neighbours audit signed storage commitments but there is no verifiable compute"
         },
         "D5": {
           "dots": [
@@ -2646,7 +2859,8 @@
           "how": "pay-once ANT",
           "why": "one upload payment to a median quoter funds storage forever while reads and bandwidth go unpaid; needs a global DHT plus Arbitrum; 1.0 to 2.0 was a flag-day switch; ERC-20 rails and a REST/MCP daemon ease adoption",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Autonomi · D5 Coordination pressure: 25% (pay-once ANT) — in-protocol mutual resource pressure (35%): half (upload-only pay); local-first mutualism (25%): not met; gradual, reversible merging (25%): not met; bridging / transition ramp (15%): half (ERC-20 + REST). one upload payment to a median quoter funds storage forever while reads and bandwidth go unpaid; needs a global DHT plus Arbitrum; 1.0 to 2.0 was a flag-day switch; ERC-20 rails and a REST/MCP daemon ease adoption"
         },
         "D6": {
           "dots": [
@@ -2665,7 +2879,8 @@
           "how": "signed auto-upgrade",
           "why": "P2P after 7 hard-coded bootstraps, but every node must auto-install binaries signed by one project key; per-IP and per-/24 caps plus response-rate trust; no governance; open code and deterministic chunks allow re-upload",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Autonomi · D6 Anti-capture: 40% (signed auto-upgrade) — no structural chokepoint (30%): half (auto-upgrade key); Sybil & concentration resistance (30%): half (IP subnet caps); collective moderation & governance (20%): not met; cheap exit & survivable forks (20%): half (re-upload exit). P2P after 7 hard-coded bootstraps, but every node must auto-install binaries signed by one project key; per-IP and per-/24 caps plus response-rate trust; no governance; open code and deterministic chunks allow re-upload"
         }
       },
       "issues": [
@@ -2731,7 +2946,8 @@
           "how": "full-mesh grid",
           "why": "hash-permuted share placement ignores latency, but clients query every known server in one round; adding servers adds capacity until the client-to-every-server mesh stops scaling",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Tahoe-LAFS · D1 Speed & scale: 50% (full-mesh grid) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): met; capacity scales with users (30%): half (full-mesh grid). hash-permuted share placement ignores latency, but clients query every known server in one round; adding servers adds capacity until the client-to-every-server mesh stops scaling"
         },
         "D2": {
           "dots": [
@@ -2748,7 +2964,8 @@
           "how": "opt-in Tor/I2P",
           "why": "no anonymity by default; Tor/I2P transports hide IPs, but servers see opaque storage indexes that still link sessions and sharing; connection handlers set per node and per static server",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Tahoe-LAFS · D2 Adaptive privacy: 50% (opt-in Tor/I2P) — hides who talks to whom (35%): half (opt-in Tor/I2P); hides what you fetch or look up (35%): half (opaque storage index); tunable dial per app or trust boundary (30%): half (per-server handlers). no anonymity by default; Tor/I2P transports hide IPs, but servers see opaque storage indexes that still link sessions and sharing; connection handlers set per node and per static server"
         },
         "D3": {
           "dots": [
@@ -2765,7 +2982,8 @@
           "how": "caps + grid",
           "why": "mutable files and directories but no subscriptions and a no-concurrent-writers rule; always-on servers keep data while owners sleep; clients hold only caps",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Tahoe-LAFS · D3 Apps & light clients: 80% (caps + grid) — general mutable apps with live updates (40%): half (no live push); async offline reachability (30%): met; light devices hold only their share (30%): met. mutable files and directories but no subscriptions and a no-concurrent-writers rule; always-on servers keep data while owners sleep; clients hold only caps"
         },
         "D4": {
           "dots": [
@@ -2782,7 +3000,8 @@
           "how": "Merkle + verify-caps",
           "why": "Merkle-hashed CHK caps self-verify; RSA-signed mutable slots stop forgery but k colluding servers can roll back; verify-caps let strangers audit and repair ciphertext",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Tahoe-LAFS · D4 Verification: 68% (Merkle + verify-caps) — static content checks itself (35%): met; mutable state & history verify locally (35%): half (k-server rollback); untrusted code & delegated work are verifiable (30%): half (verify-cap repair). Merkle-hashed CHK caps self-verify; RSA-signed mutable slots stop forgery but k colluding servers can roll back; verify-caps let strangers audit and repair ciphertext"
         },
         "D5": {
           "dots": [
@@ -2801,7 +3020,8 @@
           "how": "friendnet + vouchers",
           "why": "core runs on goodwill or an operator bill with paid storage only via a single-issuer voucher plugin (PrivateStorage retiring); private grids need no global registry; clients can merge several introducers; SFTP/HTTP gateways serve existing tools",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Tahoe-LAFS · D5 Coordination pressure: 62% (friendnet + vouchers) — in-protocol mutual resource pressure (35%): half (single-issuer ZKAP); local-first mutualism (25%): met; gradual, reversible merging (25%): half (multi-introducer); bridging / transition ramp (15%): half (SFTP/HTTP frontends). core runs on goodwill or an operator bill with paid storage only via a single-issuer voucher plugin (PrivateStorage retiring); private grids need no global registry; clients can merge several introducers; SFTP/HTTP gateways serve existing tools"
         },
         "D6": {
           "dots": [
@@ -2820,7 +3040,8 @@
           "how": "grid-free caps",
           "why": "each grid leans on its introducer (multi or static lists soften it); Sybil defence is an optional central Grid Manager whitelist; no governance; caps name no grid so data moves freely",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Tahoe-LAFS · D6 Anti-capture: 50% (grid-free caps) — no structural chokepoint (30%): half (per-grid introducer); Sybil & concentration resistance (30%): half (grid-manager whitelist); collective moderation & governance (20%): not met; cheap exit & survivable forks (20%): met. each grid leans on its introducer (multi or static lists soften it); Sybil defence is an optional central Grid Manager whitelist; no governance; caps name no grid so data moves freely"
         }
       },
       "issues": [
@@ -2891,7 +3112,8 @@
           "how": "random circuits",
           "why": "exits picked at random with no latency model; keyword search is one round to 20 random peers, but anonymous throughput is capped by a small volunteer exit pool that doesn't grow with users",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Tribler · D1 Speed & scale: 32% (random circuits) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): half (1-round search); capacity scales with users (30%): half (exit bottleneck). exits picked at random with no latency model; keyword search is one round to 20 random peers, but anonymous throughput is capped by a small volunteer exit pool that doesn't grow with users"
         },
         "D2": {
           "dots": [
@@ -2908,7 +3130,8 @@
           "how": "0–3 hop slider",
           "why": "onion circuits default to one hop, so the exit sees your IP and torrent; downloads are tunneled but keyword search goes out unencrypted; per-download 0–3 hop slider with no trust-boundary targeting",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Tribler · D2 Adaptive privacy: 50% (0–3 hop slider) — hides who talks to whom (35%): half (1-hop default); hides what you fetch or look up (35%): half (search in clear); tunable dial per app or trust boundary (30%): half (per-download hops). onion circuits default to one hop, so the exit sees your IP and torrent; downloads are tunneled but keyword search goes out unencrypted; per-download 0–3 hop slider with no trust-boundary targeting"
         },
         "D3": {
           "dots": [
@@ -2925,7 +3148,8 @@
           "how": "static torrents",
           "why": "files only since channels were removed in 2023; content stays up only while seeders are online; peers hold only what they download",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Tribler · D3 Apps & light clients: 45% (static torrents) — general mutable apps with live updates (40%): not met; async offline reachability (30%): half (while seeded); light devices hold only their share (30%): met. files only since channels were removed in 2023; content stays up only while seeders are online; peers hold only what they download"
         },
         "D4": {
           "dots": [
@@ -2942,7 +3166,8 @@
           "how": "piece hashes",
           "why": "BitTorrent piece hashes verify content; metadata signatures are optional, health gossip is trusted, and the credit ledger was removed",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Tribler · D4 Verification: 35% (piece hashes) — static content checks itself (35%): met; mutable state & history verify locally (35%): not met; untrusted code & delegated work are verifiable (30%): not met. BitTorrent piece hashes verify content; metadata signatures are optional, health gossip is trusted, and the credit ledger was removed"
         },
         "D5": {
           "dots": [
@@ -2961,7 +3186,8 @@
           "how": "swarm barter + BT compat",
           "why": "tit-for-tat inside swarms and relaying on by default but no credit system after the 2024 removal; anonymity depends on the global exit pool; fully BitTorrent-compatible",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Tribler · D5 Coordination pressure: 45% (swarm barter + BT compat) — in-protocol mutual resource pressure (35%): half (per-swarm barter); local-first mutualism (25%): half (needs global exits); gradual, reversible merging (25%): not met; bridging / transition ramp (15%): met. tit-for-tat inside swarms and relaying on by default but no credit system after the 2024 removal; anonymity depends on the global exit pool; fully BitTorrent-compatible"
         },
         "D6": {
           "dots": [
@@ -2980,7 +3206,8 @@
           "how": "open swarms",
           "why": "hard-coded TU Delft bootstrap servers and a blacklistable exit pool; no Sybil defence or moderation ships; open torrents give zero lock-in",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Tribler · D6 Anti-capture: 35% (open swarms) — no structural chokepoint (30%): half (lab bootstrap + exits); Sybil & concentration resistance (30%): not met; collective moderation & governance (20%): not met; cheap exit & survivable forks (20%): met. hard-coded TU Delft bootstrap servers and a blacklistable exit pool; no Sybil defence or moderation ships; open torrents give zero lock-in"
         }
       },
       "issues": [
@@ -3049,7 +3276,8 @@
           "how": "learned routing",
           "why": "hash-ring locations are geographically random, partially recovered by per-neighbor isotonic models; tail hops hit the 10-hop cap at ~440 peers",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Freenet · D1 Speed & scale: 50% (learned routing) — latency/bandwidth-aware routing & placement (35%): half (isotonic model); low-round-trip lookup (35%): half (10-hop tail cap); capacity scales with users (30%): half (440-peer alpha). hash-ring locations are geographically random, partially recovered by per-neighbor isotonic models; tail hops hit the 10-hop cap at ~440 peers"
         },
         "D2": {
           "dots": [
@@ -3066,7 +3294,8 @@
           "how": "removed",
           "why": "anonymity was deliberately removed from core; ring locations leak IP /24 prefixes",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Freenet · D2 Adaptive privacy: 0% (removed) — hides who talks to whom (35%): not met; hides what you fetch or look up (35%): not met; tunable dial per app or trust boundary (30%): not met. anonymity was deliberately removed from core; ring locations leak IP /24 prefixes"
         },
         "D3": {
           "dots": [
@@ -3083,7 +3312,8 @@
           "how": "WASM contracts",
           "why": "WebAssembly CRDT contracts with leased subscription trees for live general-purpose apps; replicated for offline users and light clients",
           "prov": false,
-          "ahead": true
+          "ahead": true,
+          "tip": "Freenet · D3 Apps & light clients: 100% (WASM contracts) — general mutable apps with live updates (40%): met; async offline reachability (30%): met; light devices hold only their share (30%): met. WebAssembly CRDT contracts with leased subscription trees for live general-purpose apps; replicated for offline users and light clients"
         },
         "D4": {
           "dots": [
@@ -3100,7 +3330,8 @@
           "how": "WASM sandbox",
           "why": "contract keys commit to code+params rather than state (stale-but-valid state possible; merge laws unverified); contracts run in WASM sandbox",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Freenet · D4 Verification: 50% (WASM sandbox) — static content checks itself (35%): half (code not state); mutable state & history verify locally (35%): half (valid predicate); untrusted code & delegated work are verifiable (30%): half (WASM sandbox). contract keys commit to code+params rather than state (stale-but-valid state possible; merge laws unverified); contracts run in WASM sandbox"
         },
         "D5": {
           "dots": [
@@ -3119,7 +3350,8 @@
           "how": "goodwill ring",
           "why": "relies on donated surplus capacity; avoids global consensus, but joins one global ring with no local-cluster merging or bridging",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Freenet · D5 Coordination pressure: 12% (goodwill ring) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): half (no global chain); gradual, reversible merging (25%): not met; bridging / transition ramp (15%): not met. relies on donated surplus capacity; avoids global consensus, but joins one global ring with no local-cluster merging or bridging"
         },
         "D6": {
           "dots": [
@@ -3138,7 +3370,8 @@
           "how": "IP prefix + open code",
           "why": "P2P after gateway join; IP /24 prefix hashing raises grinding cost while reputation contracts are deferred; open contracts clone without reputation",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Freenet · D6 Anti-capture: 40% (IP prefix + open code) — no structural chokepoint (30%): half (join gateways); Sybil & concentration resistance (30%): half (IP /24 hash); collective moderation & governance (20%): not met; cheap exit & survivable forks (20%): half (open contracts). P2P after gateway join; IP /24 prefix hashing raises grinding cost while reputation contracts are deferred; open contracts clone without reputation"
         }
       },
       "issues": [
@@ -3200,7 +3433,8 @@
           "how": "full replicas",
           "why": "reads pick peers by inverse latency and full-arc nodes answer locally, but placement is by hash and every contributing node stores and validates the whole app",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Holochain · D1 Speed & scale: 68% (full replicas) — latency/bandwidth-aware routing & placement (35%): half (latency-weighted gets); low-round-trip lookup (35%): met; capacity scales with users (30%): half (full-arc replicas). reads pick peers by inverse latency and full-arc nodes answer locally, but placement is by hash and every contributing node stores and validates the whole app"
         },
         "D2": {
           "dots": [
@@ -3217,7 +3451,8 @@
           "how": "public peers",
           "why": "encrypted iroh QUIC links only; peers, relays, and the shared bootstrap server see IPs and app membership, with no onion routing or dial",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Holochain · D2 Adaptive privacy: 0% (public peers) — hides who talks to whom (35%): not met; hides what you fetch or look up (35%): not met; tunable dial per app or trust boundary (30%): not met. encrypted iroh QUIC links only; peers, relays, and the shared bootstrap server see IPs and app membership, with no onion routing or dial"
         },
         "D3": {
           "dots": [
@@ -3234,7 +3469,8 @@
           "how": "WASM hApps",
           "why": "general WASM apps with remote signals; data outlives its author only while a full-arc peer is online, and devices hold the whole app or nothing",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Holochain · D3 Apps & light clients: 70% (WASM hApps) — general mutable apps with live updates (40%): met; async offline reachability (30%): half (needs peer overlap); light devices hold only their share (30%): half (full or zero arc). general WASM apps with remote signals; data outlives its author only while a full-arc peer is online, and devices hold the whole app or nothing"
         },
         "D4": {
           "dots": [
@@ -3251,7 +3487,8 @@
           "how": "signed chains + rerun",
           "why": "hash-chained signed source chains and deterministic WASM rules let any peer re-validate, but remote calls and zero-arc reads trust the responder",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Holochain · D4 Verification: 85% (signed chains + rerun) — static content checks itself (35%): met; mutable state & history verify locally (35%): met; untrusted code & delegated work are verifiable (30%): half (validation only). hash-chained signed source chains and deterministic WASM rules let any peer re-validate, but remote calls and zero-arc reads trust the responder"
         },
         "D5": {
           "dots": [
@@ -3270,7 +3507,8 @@
           "how": "per-app membranes",
           "why": "nodes store and validate by default with free opt-out and HoloFuel outside the protocol; each DNA is a sealed network that never merges",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Holochain · D5 Coordination pressure: 50% (per-app membranes) — in-protocol mutual resource pressure (35%): half (full-arc default); local-first mutualism (25%): met; gradual, reversible merging (25%): not met; bridging / transition ramp (15%): half (Holo web bridge). nodes store and validate by default with free opt-out and HoloFuel outside the protocol; each DNA is a sealed network that never merges"
         },
         "D6": {
           "dots": [
@@ -3289,7 +3527,8 @@
           "how": "warrants + membranes",
           "why": "one shared bootstrap server per app and default test infrastructure; warrants punish only coded rule-breaking, and DNA upgrades usually drop data",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Holochain · D6 Anti-capture: 50% (warrants + membranes) — no structural chokepoint (30%): half (per-app bootstrap); Sybil & concentration resistance (30%): half (membranes + warrants); collective moderation & governance (20%): half (warrant immunity); cheap exit & survivable forks (20%): half (lossy migration). one shared bootstrap server per app and default test infrastructure; warrants punish only coded rule-breaking, and DNA upgrades usually drop data"
         }
       },
       "issues": [
@@ -3368,7 +3607,8 @@
           "how": "follow-graph gossip",
           "why": "no topology-aware routing; reads hit a local replica of followed feeds, and followers re-serve data, but every device's store grows with its hop neighborhood",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Secure Scuttlebutt · D1 Speed & scale: 32% (follow-graph gossip) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): half (local replica); capacity scales with users (30%): half (hop-bounded growth). no topology-aware routing; reads hit a local replica of followed feeds, and followers re-serve data, but every device's store grows with its hop neighborhood"
         },
         "D2": {
           "dots": [
@@ -3385,7 +3625,8 @@
           "how": "pseudonymous",
           "why": "Secret Handshake hides keys from eavesdroppers and boxed DMs hide recipients, but direct IPs, public follows, and replication requests expose the social graph with no dial",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Secure Scuttlebutt · D2 Adaptive privacy: 18% (pseudonymous) — hides who talks to whom (35%): half (boxed DM recipients); hides what you fetch or look up (35%): not met; tunable dial per app or trust boundary (30%): not met. Secret Handshake hides keys from eavesdroppers and boxed DMs hide recipients, but direct IPs, public follows, and replication requests expose the social graph with no dial"
         },
         "D3": {
           "dots": [
@@ -3402,7 +3643,8 @@
           "how": "per-author logs",
           "why": "any app can define message types on live-replicated logs held by followers while owners sleep, but visibility is scoped to follow hops and phones keep their whole neighborhood forever",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Secure Scuttlebutt · D3 Apps & light clients: 65% (per-author logs) — general mutable apps with live updates (40%): half (follow-scoped); async offline reachability (30%): met; light devices hold only their share (30%): half (hop-bounded). any app can define message types on live-replicated logs held by followers while owners sleep, but visibility is scoped to follow hops and phones keep their whole neighborhood forever"
         },
         "D4": {
           "dots": [
@@ -3419,7 +3661,8 @@
           "how": "signed hash chains",
           "why": "sha256 blobs and signed, hash-chained per-author feeds verify locally; index feeds are claims, and nothing sandboxes or proves delegated work",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Secure Scuttlebutt · D4 Verification: 70% (signed hash chains) — static content checks itself (35%): met; mutable state & history verify locally (35%): met; untrusted code & delegated work are verifiable (30%): not met. sha256 blobs and signed, hash-chained per-author feeds verify locally; index feeds are claims, and nothing sandboxes or proves delegated work"
         },
         "D5": {
           "dots": [
@@ -3438,7 +3681,8 @@
           "how": "LAN-first, no economy",
           "why": "works on a LAN or a private network key with no global state, and clusters join gradually through follows, but hosting is volunteer pubs and there are no platform bridges",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Secure Scuttlebutt · D5 Coordination pressure: 38% (LAN-first, no economy) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): met; gradual, reversible merging (25%): half (follow-edge merge); bridging / transition ramp (15%): not met. works on a LAN or a private network key with no global state, and clusters join gradually through follows, but hosting is volunteer pubs and there are no platform bridges"
         },
         "D6": {
           "dots": [
@@ -3457,7 +3701,8 @@
           "how": "subjective follows",
           "why": "no required pub or room and keys and logs stay on the device; follow-gated replication filters Sybils but not eclipse attacks; blocks are per-user with no collective governance",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Secure Scuttlebutt · D6 Anti-capture: 75% (subjective follows) — no structural chokepoint (30%): met; Sybil & concentration resistance (30%): half (follow-gated); collective moderation & governance (20%): half (subjective blocks); cheap exit & survivable forks (20%): met. no required pub or room and keys and logs stay on the device; follow-gated replication filters Sybils but not eclipse attacks; blocks are per-user with no collective governance"
         }
       },
       "issues": [
@@ -3525,7 +3770,8 @@
           "how": "pairwise sync",
           "why": "no routing or peer discovery in scope, but sync reaches differences in log rounds and any peer holding an area can serve it",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Willow · D1 Speed & scale: 32% (pairwise sync) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): half (no discovery); capacity scales with users (30%): half (any replica serves). no routing or peer discovery in scope, but sync reaches differences in log rounds and any peer holding an area can serve it"
         },
         "D2": {
           "dots": [
@@ -3542,7 +3788,8 @@
           "how": "salted-hash PIO",
           "why": "direct links expose IPs; interest hiding shipped only in stale willow-js while the current private sync is paused and WTP sends requests in the clear",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Willow · D2 Adaptive privacy: 18% (salted-hash PIO) — hides who talks to whom (35%): not met; hides what you fetch or look up (35%): half (old-WGPS PAI); tunable dial per app or trust boundary (30%): not met. direct links expose IPs; interest hiding shipped only in stale willow-js while the current private sync is paused and WTP sends requests in the clear"
         },
         "D3": {
           "dots": [
@@ -3559,7 +3806,8 @@
           "how": "3D partial sync",
           "why": "general path-addressed store with live pairwise streaming but no fan-out layer; offline reach needs your own always-on peer or a drop file; light devices sync only their Areas",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Willow · D3 Apps & light clients: 65% (3D partial sync) — general mutable apps with live updates (40%): half (pairwise streaming); async offline reachability (30%): half (self-run replicas); light devices hold only their share (30%): met. general path-addressed store with live pairwise streaming but no fan-out layer; offline reach needs your own always-on peer or a drop file; light devices sync only their Areas"
         },
         "D4": {
           "dots": [
@@ -3576,7 +3824,8 @@
           "how": "Meadowcap signatures",
           "why": "payloads verify against WILLIAM3 digests and every entry is capability-signed, but newest-wins trusts author-claimed timestamps with no completeness proofs; no verifiable compute",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Willow · D4 Verification: 52% (Meadowcap signatures) — static content checks itself (35%): met; mutable state & history verify locally (35%): half (claimed timestamps); untrusted code & delegated work are verifiable (30%): not met. payloads verify against WILLIAM3 digests and every entry is capability-signed, but newest-wins trusts author-claimed timestamps with no completeness proofs; no verifiable compute"
         },
         "D5": {
           "dots": [
@@ -3595,7 +3844,8 @@
           "how": "independent namespaces",
           "why": "no resource incentives; namespaces run with no registry or authority; replicas of one namespace merge by lattice join but separate namespaces cannot couple; no bridges",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Willow · D5 Coordination pressure: 38% (independent namespaces) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): met; gradual, reversible merging (25%): half (same-namespace join); bridging / transition ramp (15%): not met. no resource incentives; namespaces run with no registry or authority; replicas of one namespace merge by lattice join but separate namespaces cannot couple; no bridges"
         },
         "D6": {
           "dots": [
@@ -3614,7 +3864,8 @@
           "how": "keys + capabilities",
           "why": "no required server or directory; fake authors cannot overwrite others' subspaces; owned namespaces have a fixed owner and no collective moderation; forking means re-signing into a new namespace",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Willow · D6 Anti-capture: 55% (keys + capabilities) — no structural chokepoint (30%): met; Sybil & concentration resistance (30%): half (subspace isolation); collective moderation & governance (20%): not met; cheap exit & survivable forks (20%): half (namespace-bound signatures). no required server or directory; fake authors cannot overwrite others' subspaces; owned namespaces have a fixed owner and no collective moderation; forking means re-signing into a new namespace"
         }
       },
       "issues": [
@@ -3680,7 +3931,8 @@
           "how": "Kademlia + UDX",
           "why": "XOR-placed Kademlia walks ignore topology, though one hole-punched UDX link then carries every shared core and each holder adds serving capacity",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Hypercore · D1 Speed & scale: 48% (Kademlia + UDX) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): half (muxed core links); capacity scales with users (30%): met. XOR-placed Kademlia walks ignore topology, though one hole-punched UDX link then carries every shared core and each holder adds serving capacity"
         },
         "D2": {
           "dots": [
@@ -3697,7 +3949,8 @@
           "how": "IPs to peers",
           "why": "Noise hides payloads but peers and DHT nodes see your IP, lookups announce a hash of the core key rather than the key itself, and the docs offer only a VPN as a dial",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Hypercore · D2 Adaptive privacy: 18% (IPs to peers) — hides who talks to whom (35%): not met; hides what you fetch or look up (35%): half (discovery-key hash); tunable dial per app or trust boundary (30%): not met. Noise hides payloads but peers and DHT nodes see your IP, lookups announce a hash of the core key rather than the key itself, and the docs offer only a VPN as a dial"
         },
         "D3": {
           "dots": [
@@ -3714,7 +3967,8 @@
           "how": "Autobase + blind peers",
           "why": "Autobase multi-writer views power live chat and apps, encrypted blind-peer mirrors keep rooms reachable offline, and sparse replication lets phones fetch only what they read",
           "prov": false,
-          "ahead": true
+          "ahead": true,
+          "tip": "Hypercore · D3 Apps & light clients: 100% (Autobase + blind peers) — general mutable apps with live updates (40%): met; async offline reachability (30%): met; light devices hold only their share (30%): met. Autobase multi-writer views power live chat and apps, encrypted blind-peer mirrors keep rooms reachable offline, and sparse replication lets phones fetch only what they read"
         },
         "D4": {
           "dots": [
@@ -3731,7 +3985,8 @@
           "how": "signed Merkle logs",
           "why": "every block proves against a signed BLAKE2b Merkle root with fork ids and equivocation proofs, while Autobase views and Pear app code are trusted by signature rather than sandboxed or proved",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Hypercore · D4 Verification: 85% (signed Merkle logs) — static content checks itself (35%): met; mutable state & history verify locally (35%): met; untrusted code & delegated work are verifiable (30%): half (signed releases). every block proves against a signed BLAKE2b Merkle root with fork ids and equivocation proofs, while Autobase views and Pear app code are trusted by signature rather than sandboxed or proved"
         },
         "D5": {
           "dots": [
@@ -3750,7 +4005,8 @@
           "how": "goodwill mirrors",
           "why": "no reciprocity or payment for seeding, relays, or blind peers; small groups run privately with no global consensus, but nothing merges separate swarms or bridges other platforms",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Hypercore · D5 Coordination pressure: 25% (goodwill mirrors) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): met; gradual, reversible merging (25%): not met; bridging / transition ramp (15%): not met. no reciprocity or payment for seeding, relays, or blind peers; small groups run privately with no global consensus, but nothing merges separate swarms or bridges other platforms"
         },
         "D6": {
           "dots": [
@@ -3769,7 +4025,8 @@
           "how": "portable cores",
           "why": "three default bootstrap nodes and IP:port-bound DHT IDs; writers are explicit keys and an indexer majority orders the view; key-held cores and manifest prologues make forks and exit cheap",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Hypercore · D6 Anti-capture: 60% (portable cores) — no structural chokepoint (30%): half (DHT bootstrap); Sybil & concentration resistance (30%): half (explicit writer sets); collective moderation & governance (20%): half (indexer quorum); cheap exit & survivable forks (20%): met. three default bootstrap nodes and IP:port-bound DHT IDs; writers are explicit keys and an indexer majority orders the view; key-held cores and manifest prologues make forks and exit cheap"
         }
       },
       "issues": [
@@ -3836,7 +4093,8 @@
           "how": "direct QUIC",
           "why": "picks the lowest-latency direct path or nearest relay per connection and resolves peers in one DNS query, but has no content lookup and relayed traffic runs on hosted relays",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Iroh · D1 Speed & scale: 50% (direct QUIC) — latency/bandwidth-aware routing & placement (35%): half (path selection); low-round-trip lookup (35%): half (peer-only DNS); capacity scales with users (30%): half (hosted relays). picks the lowest-latency direct path or nearest relay per connection and resolves peers in one DNS query, but has no content lookup and relayed traffic runs on hosted relays"
         },
         "D2": {
           "dots": [
@@ -3853,7 +4111,8 @@
           "how": "direct, IPs exposed",
           "why": "direct paths expose IPs and relays see who pairs with whom; requests go encrypted to one chosen peer, and Tor/Nym transports are experimental opt-ins",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Iroh · D2 Adaptive privacy: 32% (direct, IPs exposed) — hides who talks to whom (35%): not met; hides what you fetch or look up (35%): half (point-to-point fetch); tunable dial per app or trust boundary (30%): half (experimental Tor/Nym). direct paths expose IPs and relays see who pairs with whom; requests go encrypted to one chosen peer, and Tor/Nym transports are experimental opt-ins"
         },
         "D3": {
           "dots": [
@@ -3870,7 +4129,8 @@
           "how": "docs + gossip",
           "why": "signed multi-writer docs with gossip live updates support general apps, and range fetches plus per-key download filters keep devices light, but data is reachable only while some replica is online",
           "prov": false,
-          "ahead": true
+          "ahead": true,
+          "tip": "Iroh · D3 Apps & light clients: 85% (docs + gossip) — general mutable apps with live updates (40%): met; async offline reachability (30%): half (while a replica's online); light devices hold only their share (30%): met. signed multi-writer docs with gossip live updates support general apps, and range fetches plus per-key download filters keep devices light, but data is reachable only while some replica is online"
         },
         "D4": {
           "dots": [
@@ -3887,7 +4147,8 @@
           "how": "BLAKE3 Bao",
           "why": "BLAKE3 verified streaming checks every chunk and byte range; docs entries are signed but ordered by writer-claimed timestamps with no kept history; no sandbox or verifiable compute",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Iroh · D4 Verification: 52% (BLAKE3 Bao) — static content checks itself (35%): met; mutable state & history verify locally (35%): half (writer timestamps); untrusted code & delegated work are verifiable (30%): not met. BLAKE3 verified streaming checks every chunk and byte range; docs entries are signed but ordered by writer-claimed timestamps with no kept history; no sandbox or verifiable compute"
         },
         "D5": {
           "dots": [
@@ -3906,7 +4167,8 @@
           "how": "toolkit, no incentives",
           "why": "no reciprocity or payment for relaying or storage; small groups run over mDNS with no global consensus, any v1 endpoint can dial any other, and dumbpipe wraps TCP",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Iroh · D5 Coordination pressure: 45% (toolkit, no incentives) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): met; gradual, reversible merging (25%): half (shared key space); bridging / transition ramp (15%): half (TCP tunnels). no reciprocity or payment for relaying or storage; small groups run over mDNS with no global consensus, any v1 endpoint can dial any other, and dumbpipe wraps TCP"
         },
         "D6": {
           "dots": [
@@ -3925,7 +4187,8 @@
           "how": "self-hostable defaults",
           "why": "defaults lean on n0's relays and DNS server though both are open source and replaceable; no Sybil or governance layer; key identity, content-addressed data and MIT/Apache code make exit cheap",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Iroh · D6 Anti-capture: 35% (self-hostable defaults) — no structural chokepoint (30%): half (n0 default infra); Sybil & concentration resistance (30%): not met; collective moderation & governance (20%): not met; cheap exit & survivable forks (20%): met. defaults lean on n0's relays and DNS server though both are open source and replaceable; no Sybil or governance layer; key identity, content-addressed data and MIT/Apache code make exit cheap"
         }
       },
       "issues": [
@@ -3990,7 +4253,8 @@
           "how": "galaxy intro + UDP",
           "why": "galaxies introduce peers in one hop and ships then talk directly over UDP, but routing ignores latency and hosted ships add a company server bill",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Urbit · D1 Speed & scale: 68% (galaxy intro + UDP) — latency/bandwidth-aware routing & placement (35%): half (direct after intro); low-round-trip lookup (35%): met; capacity scales with users (30%): half (self-hosted only). galaxies introduce peers in one hop and ships then talk directly over UDP, but routing ignores latency and hosted ships add a company server bill"
         },
         "D2": {
           "dots": [
@@ -4007,7 +4271,8 @@
           "how": "encrypted, not anonymous",
           "why": "Ames encrypts payloads end to end, but sender and receiver addresses travel in the clear, relays record origin IPs, and there is no dial",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Urbit · D2 Adaptive privacy: 18% (encrypted, not anonymous) — hides who talks to whom (35%): not met; hides what you fetch or look up (35%): half (E2E, host sees you); tunable dial per app or trust boundary (30%): not met. Ames encrypts payloads end to end, but sender and receiver addresses travel in the clear, relays record origin IPs, and there is no dial"
         },
         "D3": {
           "dots": [
@@ -4024,7 +4289,8 @@
           "how": "personal server",
           "why": "Gall agents with subscriptions run general live apps on each ship and phones are thin clients, but data is only reachable while the owner's ship or its host stays up",
           "prov": false,
-          "ahead": true
+          "ahead": true,
+          "tip": "Urbit · D3 Apps & light clients: 85% (personal server) — general mutable apps with live updates (40%): met; async offline reachability (30%): half (always-on host); light devices hold only their share (30%): met. Gall agents with subscriptions run general live apps on each ship and phones are thin clients, but data is only reachable while the owner's ship or its host stays up"
         },
         "D4": {
           "dots": [
@@ -4041,7 +4307,8 @@
           "how": "authenticated Ames",
           "why": "data is authenticated by the sender's Azimuth keys rather than checked against a hash, the identity rollup state is computed locally but app history trusts the host ship, and code runs as deterministic Nock with trusted C jets and no proof of delegated work",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Urbit · D4 Verification: 50% (authenticated Ames) — static content checks itself (35%): half (sender-signed); mutable state & history verify locally (35%): half (authenticated host); untrusted code & delegated work are verifiable (30%): half (pure Nock VM). data is authenticated by the sender's Azimuth keys rather than checked against a hash, the identity rollup state is computed locally but app history trusts the host ship, and code runs as deterministic Nock with trusted C jets and no proof of delegated work"
         },
         "D5": {
           "dots": [
@@ -4060,7 +4327,8 @@
           "how": "address-space sales",
           "why": "relaying and sponsorship ride on owning valuable address space and Tlon-subsidized hosting, every ship needs the global Ethereum-anchored registry, and the HTTP server and client give only a web bridge",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Urbit · D5 Coordination pressure: 8% (address-space sales) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): not met; gradual, reversible merging (25%): not met; bridging / transition ramp (15%): half (Eyre/Iris HTTP). relaying and sponsorship ride on owning valuable address space and Tlon-subsidized hosting, every ship needs the global Ethereum-anchored registry, and the HTTP server and client give only a web bridge"
         },
         "D6": {
           "dots": [
@@ -4079,7 +4347,8 @@
           "how": "scarce hierarchy",
           "why": "256 galaxies plus urbit.org DNS and bootstrap defaults are the root, paid identities slow Sybils but concentrate senate votes in insiders and buyers, and escaping to a new sponsor stays inside the same hierarchy",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Urbit · D6 Anti-capture: 35% (scarce hierarchy) — no structural chokepoint (30%): not met; Sybil & concentration resistance (30%): half (paid IDs, concentrated); collective moderation & governance (20%): half (galaxy senate); cheap exit & survivable forks (20%): half (escape + portable pier). 256 galaxies plus urbit.org DNS and bootstrap defaults are the root, paid identities slow Sybils but concentrate senate votes in insiders and buyers, and escaping to a new sponsor stays inside the same hierarchy"
         }
       },
       "issues": [
@@ -4145,7 +4414,8 @@
           "how": "gossiped seed table",
           "why": "latency-blind unstructured gossip where every node stores the whole repo-to-seed table (inventories truncate at 2,973 repos) and cloners seed, but uptime rests on a few always-on seeds",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Radicle · D1 Speed & scale: 32% (gossiped seed table) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): half (capped full table); capacity scales with users (30%): half (cloners seed). latency-blind unstructured gossip where every node stores the whole repo-to-seed table (inventories truncate at 2,973 repos) and cloners seed, but uptime rests on a few always-on seeds"
         },
         "D2": {
           "dots": [
@@ -4162,7 +4432,8 @@
           "how": "opt-in Tor",
           "why": "the Noise transport has never actually encrypted and signed inventories broadcast what each node seeds, while optional Tor/I2P modes hide IPs node-wide",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Radicle · D2 Adaptive privacy: 32% (opt-in Tor) — hides who talks to whom (35%): half (opt-in Tor); hides what you fetch or look up (35%): not met; tunable dial per app or trust boundary (30%): half (node-wide Tor modes). the Noise transport has never actually encrypted and signed inventories broadcast what each node seeds, while optional Tor/I2P modes hide IPs node-wide"
         },
         "D3": {
           "dots": [
@@ -4179,7 +4450,8 @@
           "how": "extensible COBs",
           "why": "signed CRDT issues, patches and custom COB types live inside Git repos, permissive and paid seeds serve sleeping owners, and every node still keeps the global routing table",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Radicle · D3 Apps & light clients: 65% (extensible COBs) — general mutable apps with live updates (40%): half (repo-scoped COBs); async offline reachability (30%): met; light devices hold only their share (30%): half (global routing table). signed CRDT issues, patches and custom COB types live inside Git repos, permissive and paid seeds serve sleeping owners, and every node still keeps the global routing table"
         },
         "D4": {
           "dots": [
@@ -4196,7 +4468,8 @@
           "how": "self-certifying repos",
           "why": "Git hashes, signed refs, threshold-signed identity history and signed COB changes all verify locally, but CI and delegated work are unverified",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Radicle · D4 Verification: 70% (self-certifying repos) — static content checks itself (35%): met; mutable state & history verify locally (35%): met; untrusted code & delegated work are verifiable (30%): not met. Git hashes, signed refs, threshold-signed identity history and signed COB changes all verify locally, but CI and delegated work are unverified"
         },
         "D5": {
           "dots": [
@@ -4215,7 +4488,8 @@
           "how": "Git-native, unpaid",
           "why": "no hosting incentives exist (RAD seed rewards are unshipped), groups run selective seeds with no global consensus, forks merge back by patch, and plain Git keeps GitHub mirrors and CI working",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Radicle · D5 Coordination pressure: 52% (Git-native, unpaid) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): met; gradual, reversible merging (25%): half (soft-fork namespaces); bridging / transition ramp (15%): met. no hosting incentives exist (RAD seed rewards are unshipped), groups run selective seeds with no global consensus, forks merge back by patch, and plain Git keeps GitHub mirrors and CI working"
         },
         "D6": {
           "dots": [
@@ -4234,7 +4508,8 @@
           "how": "delegate quorums",
           "why": "team-run bootstrap and permissive seeds are soft chokepoints, explicit m-of-n delegate sets resist fake keys per repo but not network-wide, and Git namespaces make forks and exit free",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Radicle · D6 Anti-capture: 60% (delegate quorums) — no structural chokepoint (30%): half (bootstrap seeds); Sybil & concentration resistance (30%): half (delegate key lists); collective moderation & governance (20%): half (per-repo quorum); cheap exit & survivable forks (20%): met. team-run bootstrap and permissive seeds are soft chokepoints, explicit m-of-n delegate sets resist fake keys per repo but not network-wide, and Git namespaces make forks and exit free"
         }
       },
       "issues": [
@@ -4301,7 +4576,8 @@
           "how": "via Tor",
           "why": "routes exclusively over Tor onion services; peer list comes from the synced community log with no DHT",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Quiet · D1 Speed & scale: 18% (via Tor) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): half (member log); capacity scales with users (30%): not met. routes exclusively over Tor onion services; peer list comes from the synced community log with no DHT"
         },
         "D2": {
           "dots": [
@@ -4318,7 +4594,8 @@
           "how": "Tor onions",
           "why": "members connect only over Tor onion services with no dial; global passive observer still sees member activity",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Quiet · D2 Adaptive privacy: 70% (Tor onions) — hides who talks to whom (35%): met; hides what you fetch or look up (35%): met; tunable dial per app or trust boundary (30%): not met. members connect only over Tor onion services with no dial; global passive observer still sees member activity"
         },
         "D3": {
           "dots": [
@@ -4335,7 +4612,8 @@
           "how": "chat only",
           "why": "OrbitDB CRDT log for team chat only; requires continuous chain of online members and full community replica on every device",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Quiet · D3 Apps & light clients: 20% (chat only) — general mutable apps with live updates (40%): half (chat silo); async offline reachability (30%): not met; light devices hold only their share (30%): not met. OrbitDB CRDT log for team chat only; requires continuous chain of online members and full community replica on every device"
         },
         "D4": {
           "dots": [
@@ -4352,7 +4630,8 @@
           "how": "OrbitDB log",
           "why": "content-addressed IPFS/OrbitDB entries; message order trusts senders' timestamps and threat model notes spoofing risk",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Quiet · D4 Verification: 52% (OrbitDB log) — static content checks itself (35%): met; mutable state & history verify locally (35%): half (trusts timestamps); untrusted code & delegated work are verifiable (30%): not met. content-addressed IPFS/OrbitDB entries; message order trusts senders' timestamps and threat model notes spoofing risk"
         },
         "D5": {
           "dots": [
@@ -4371,7 +4650,8 @@
           "how": "sealed local group",
           "why": "no resource incentives; works locally and adversarially to outsiders, but communities are sealed 30–100 person silos that cannot merge outward",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Quiet · D5 Coordination pressure: 25% (sealed local group) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): met; gradual, reversible merging (25%): not met; bridging / transition ramp (15%): not met. no resource incentives; works locally and adversarially to outsiders, but communities are sealed 30–100 person silos that cannot merge outward"
         },
         "D6": {
           "dots": [
@@ -4390,7 +4670,8 @@
           "how": "owner is mod-king",
           "why": "almost no servers (GitHub updates + Apple push), but community owner acts as central CA and single mod-king; no exit with community certs",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Quiet · D6 Anti-capture: 15% (owner is mod-king) — no structural chokepoint (30%): half (owner CA); Sybil & concentration resistance (30%): not met; collective moderation & governance (20%): not met; cheap exit & survivable forks (20%): not met. almost no servers (GitHub updates + Apple push), but community owner acts as central CA and single mod-king; no exit with community certs"
         }
       },
       "issues": [
@@ -4443,7 +4724,8 @@
           "how": "Tor + nearby",
           "why": "long-range sync rides topology-oblivious Tor onion circuits while same-Wi-Fi or Bluetooth contacts connect directly; peers come from the contact list with no DHT walk",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Briar · D1 Speed & scale: 35% (Tor + nearby) — latency/bandwidth-aware routing & placement (35%): half (nearby links); low-round-trip lookup (35%): half (contact list); capacity scales with users (30%): not met. long-range sync rides topology-oblivious Tor onion circuits while same-Wi-Fi or Bluetooth contacts connect directly; peers come from the contact list with no DHT walk"
         },
         "D2": {
           "dots": [
@@ -4460,7 +4742,8 @@
           "how": "per-contact onions",
           "why": "per-contact Tor onion addresses hide the social graph from outsiders and sync is offered only to contacts; users can switch Tor, Wi-Fi and Bluetooth on or off, but nearby links are linkable and contacts learn device addresses",
           "prov": false,
-          "ahead": true
+          "ahead": true,
+          "tip": "Briar · D2 Adaptive privacy: 85% (per-contact onions) — hides who talks to whom (35%): met; hides what you fetch or look up (35%): met; tunable dial per app or trust boundary (30%): half (transport toggles). per-contact Tor onion addresses hide the social graph from outsiders and sync is offered only to contacts; users can switch Tor, Wi-Fi and Bluetooth on or off, but nearby links are linkable and contacts learn device addresses"
         },
         "D3": {
           "dots": [
@@ -4477,7 +4760,8 @@
           "how": "built-in clients",
           "why": "one generic group-sync layer carries chat, private groups, forums and blogs but no third-party apps; offline delivery needs your own always-on spare phone as a Mailbox and every subscriber stores the whole forum",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Briar · D3 Apps & light clients: 35% (built-in clients) — general mutable apps with live updates (40%): half (built-in clients); async offline reachability (30%): half (own mailbox); light devices hold only their share (30%): not met. one generic group-sync layer carries chat, private groups, forums and blogs but no third-party apps; offline delivery needs your own always-on spare phone as a Mailbox and every subscriber stores the whole forum"
         },
         "D4": {
           "dots": [
@@ -4494,7 +4778,8 @@
           "how": "signed hash DAG",
           "why": "messages are addressed by BLAKE2b hash with hash-linked dependencies and author signatures so readers verify causal history; no third-party code or verifiable delegated work",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Briar · D4 Verification: 70% (signed hash DAG) — static content checks itself (35%): met; mutable state & history verify locally (35%): met; untrusted code & delegated work are verifiable (30%): not met. messages are addressed by BLAKE2b hash with hash-linked dependencies and author signatures so readers verify causal history; no third-party code or verifiable delegated work"
         },
         "D5": {
           "dots": [
@@ -4513,7 +4798,8 @@
           "how": "friend-to-friend sync",
           "why": "no resource incentives; works between nearby phones with no internet or registry, forums spread contact-to-contact across clusters, and RSS feeds import as blogs, but Briar only talks to Briar",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Briar · D5 Coordination pressure: 45% (friend-to-friend sync) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): met; gradual, reversible merging (25%): half (forum spread); bridging / transition ramp (15%): half (RSS import). no resource incentives; works between nearby phones with no internet or registry, forums spread contact-to-contact across clusters, and RSS feeds import as blogs, but Briar only talks to Briar"
         },
         "D6": {
           "dots": [
@@ -4532,7 +4818,8 @@
           "how": "no servers, no mods",
           "why": "no servers but long-range reach depends on Tor directory authorities; strangers reach you only through accepted contacts; no forum moderation, private groups die with their creator, and no backup or multi-device",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Briar · D6 Anti-capture: 40% (no servers, no mods) — no structural chokepoint (30%): half (Tor for distance); Sybil & concentration resistance (30%): half (contacts only); collective moderation & governance (20%): not met; cheap exit & survivable forks (20%): half (forums outlive creator). no servers but long-range reach depends on Tor directory authorities; strangers reach you only through accepted contacts; no forum moderation, private groups die with their creator, and no backup or multi-device"
         }
       },
       "issues": [
@@ -4601,7 +4888,8 @@
           "how": "fixed 2 hops",
           "why": "links carry the router address so delivery is a fixed 2 hops with no lookup, but routes ignore topology and more users add operator server bills",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "SimpleX · D1 Speed & scale: 35% (fixed 2 hops) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): met; capacity scales with users (30%): not met. links carry the router address so delivery is a fixed 2 hops with no lookup, but routes ignore topology and more users add operator server bills"
         },
         "D2": {
           "dots": [
@@ -4618,7 +4906,8 @@
           "how": "no user IDs",
           "why": "per-contact one-way queues with no user identifiers plus default 2-hop private routing; receiving and file routers see the fetcher's IP unless Tor, and privacy knobs are app-wide toggles",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "SimpleX · D2 Adaptive privacy: 68% (no user IDs) — hides who talks to whom (35%): met; hides what you fetch or look up (35%): half (receive side direct); tunable dial per app or trust boundary (30%): half (global toggles). per-contact one-way queues with no user identifiers plus default 2-hop private routing; receiving and file routers see the fetcher's IP unless Tor, and privacy knobs are app-wide toggles"
         },
         "D3": {
           "dots": [
@@ -4635,7 +4924,8 @@
           "how": "chat + channels",
           "why": "chat, P2P groups and relay-fanned channels rather than general apps; routers buffer messages up to 21 days and files 2 days, and devices keep all history themselves",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "SimpleX · D3 Apps & light clients: 50% (chat + channels) — general mutable apps with live updates (40%): half (messaging layer); async offline reachability (30%): half (expiring buffers); light devices hold only their share (30%): half (full own history). chat, P2P groups and relay-fanned channels rather than general apps; routers buffer messages up to 21 days and files 2 days, and devices keep all history themselves"
         },
         "D4": {
           "dots": [
@@ -4652,7 +4942,8 @@
           "how": "pairwise hash chains",
           "why": "XFTP chunks verify against hashes in the file description; pairwise queues hash-chain messages but group and channel content is unsigned by default",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "SimpleX · D4 Verification: 52% (pairwise hash chains) — static content checks itself (35%): met; mutable state & history verify locally (35%): half (pairwise only); untrusted code & delegated work are verifiable (30%): not met. XFTP chunks verify against hashes in the file description; pairwise queues hash-chain messages but group and channel content is unsigned by default"
         },
         "D5": {
           "dots": [
@@ -4671,7 +4962,8 @@
           "how": "VC + donations",
           "why": "routers are funded by VC, donations and equity crowdfunding with Community Credits still a draft; no global registry, and any self-hosted router joins the network at once",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "SimpleX · D5 Coordination pressure: 45% (VC + donations) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): met; gradual, reversible merging (25%): half (open router mesh); bridging / transition ramp (15%): half (bot bridges). routers are funded by VC, donations and equity crowdfunding with Community Credits still a draft; no global registry, and any self-hosted router joins the network at once"
         },
         "D6": {
           "dots": [
@@ -4690,7 +4982,8 @@
           "how": "swap routers freely",
           "why": "no directory or router list and users switch routers at will; no Sybil accounting, preset operators carry most traffic, and group owners moderate alone",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "SimpleX · D6 Anti-capture: 60% (swap routers freely) — no structural chokepoint (30%): met; Sybil & concentration resistance (30%): not met; collective moderation & governance (20%): half (multi-owner groups); cheap exit & survivable forks (20%): met. no directory or router list and users switch routers at will; no Sybil accounting, preset operators carry most traffic, and group owners moderate alone"
         }
       },
       "issues": [
@@ -4754,7 +5047,8 @@
           "how": "random 3 hops",
           "why": "clients compute the recipient's swarm locally and reach it in one onion request, but hops and swarms are picked at random and clients add no capacity",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Session · D1 Speed & scale: 35% (random 3 hops) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): met; capacity scales with users (30%): not met. clients compute the recipient's swarm locally and reach it in one onion request, but hops and swarms are picked at random and clients add no capacity"
         },
         "D2": {
           "dots": [
@@ -4771,7 +5065,8 @@
           "how": "onion requests",
           "why": "3-hop onion requests hide IPs and senders by default, but swarm nodes see which pseudonymous inbox is written and polled, and only calls and fast-mode push trade privacy for speed",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Session · D2 Adaptive privacy: 68% (onion requests) — hides who talks to whom (35%): met; hides what you fetch or look up (35%): half (inbox ID visible); tunable dial per app or trust boundary (30%): half (call/push opt-ins). 3-hop onion requests hide IPs and senders by default, but swarm nodes see which pseudonymous inbox is written and polled, and only calls and fast-mode push trade privacy for speed"
         },
         "D3": {
           "dots": [
@@ -4788,7 +5083,8 @@
           "how": "14-day swarms",
           "why": "staked swarm mailboxes give phones offline delivery without overlapping uptime, but it is one chat app and anything past 14 days lives only on devices or SOGS servers",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Session · D3 Apps & light clients: 65% (14-day swarms) — general mutable apps with live updates (40%): half (chat silo); async offline reachability (30%): half (14-day TTL); light devices hold only their share (30%): met. staked swarm mailboxes give phones offline delivery without overlapping uptime, but it is one chat app and anything past 14 days lives only on devices or SOGS servers"
         },
         "D4": {
           "dots": [
@@ -4805,7 +5101,8 @@
           "how": "signed envelopes",
           "why": "attachments carry digests or AEAD keys and messages are signed, but signatures are checked in-band with no sequence binding and nodes are only tested for reachability, not storage",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Session · D4 Verification: 52% (signed envelopes) — static content checks itself (35%): met; mutable state & history verify locally (35%): half (no seq binding); untrusted code & delegated work are verifiable (30%): not met. attachments carry digests or AEAD keys and messages are signed, but signatures are checked in-band with no sequence binding and nodes are only tested for reachability, not storage"
         },
         "D5": {
           "dots": [
@@ -4824,7 +5121,8 @@
           "how": "stake rewards",
           "why": "staked nodes are paid from a SESH reward pool while clients pay nothing, all on one global appchain with no local clusters or bridges",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Session · D5 Coordination pressure: 18% (stake rewards) — in-protocol mutual resource pressure (35%): half (node-only rewards); local-first mutualism (25%): not met; gradual, reversible merging (25%): not met; bridging / transition ramp (15%): not met. staked nodes are paid from a SESH reward pool while clients pay nothing, all on one global appchain with no local clusters or bridges"
         },
         "D6": {
           "dots": [
@@ -4843,7 +5141,8 @@
           "how": "STF + stake",
           "why": "staking replaces directory authorities, but the foundation runs file, push and TURN servers and owns the rewards contract, community servers have a single owner, and the keypair is the only portable state",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Session · D6 Anti-capture: 40% (STF + stake) — no structural chokepoint (30%): half (STF servers); Sybil & concentration resistance (30%): half (stake bond); collective moderation & governance (20%): not met; cheap exit & survivable forks (20%): half (keypair only). staking replaces directory authorities, but the foundation runs file, push and TURN servers and owns the rewards contract, community servers have a single owner, and the keypair is the only portable state"
         }
       },
       "issues": [
@@ -4911,7 +5210,8 @@
           "how": "via Tor",
           "why": "routes only over Tor onion services; contacts and servers come as onion addresses inside invites, with no DHT",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Cwtch · D1 Speed & scale: 18% (via Tor) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): half (invite addresses); capacity scales with users (30%): not met. routes only over Tor onion services; contacts and servers come as onion addresses inside invites, with no DHT"
         },
         "D2": {
           "dots": [
@@ -4928,7 +5228,8 @@
           "how": "onions + blind server",
           "why": "onion-to-onion links, throwaway identities per server session, and download-everything group reads; per-group choice of trusting a host for speed",
           "prov": false,
-          "ahead": true
+          "ahead": true,
+          "tip": "Cwtch · D2 Adaptive privacy: 85% (onions + blind server) — hides who talks to whom (35%): met; hides what you fetch or look up (35%): met; tunable dial per app or trust boundary (30%): half (hybrid host). onion-to-onion links, throwaway identities per server session, and download-everything group reads; per-group choice of trusting a host for speed"
         },
         "D3": {
           "dots": [
@@ -4945,7 +5246,8 @@
           "how": "server mailbox",
           "why": "untrusted servers hold encrypted group messages for sleeping members, but 1-to-1 chat and contact setup need both online and phones fetch every group's traffic",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Cwtch · D3 Apps & light clients: 35% (server mailbox) — general mutable apps with live updates (40%): half (chat silo); async offline reachability (30%): half (groups only); light devices hold only their share (30%): not met. untrusted servers hold encrypted group messages for sleeping members, but 1-to-1 chat and contact setup need both online and phones fetch every group's traffic"
         },
         "D4": {
           "dots": [
@@ -4962,7 +5264,8 @@
           "how": "signed chain",
           "why": "file chunks verify against hashes; group messages are signed and chained so gaps show, but order trusts sender timestamps and server storage is unproven",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Cwtch · D4 Verification: 52% (signed chain) — static content checks itself (35%): met; mutable state & history verify locally (35%): half (gaps detectable); untrusted code & delegated work are verifiable (30%): not met. file chunks verify against hashes; group messages are signed and chained so gaps show, but order trusts sender timestamps and server storage is unproven"
         },
         "D5": {
           "dots": [
@@ -4981,7 +5284,8 @@
           "how": "volunteer servers",
           "why": "no Cwtch network or registry so groups run alone, but servers are unpaid volunteers and groups cannot merge or bridge",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Cwtch · D5 Coordination pressure: 25% (volunteer servers) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): met; gradual, reversible merging (25%): not met; bridging / transition ramp (15%): not met. no Cwtch network or registry so groups run alone, but servers are unpaid volunteers and groups cannot merge or bridge"
         },
         "D6": {
           "dots": [
@@ -5000,7 +5304,8 @@
           "how": "discardable servers",
           "why": "swappable untrusted servers over Tor; 16-bit proof-of-work tokens stop no Sybils; hybrid groups add IRC-style roles under permanent admins",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Cwtch · D6 Anti-capture: 35% (discardable servers) — no structural chokepoint (30%): half (Tor dir auths); Sybil & concentration resistance (30%): not met; collective moderation & governance (20%): half (IRC roles); cheap exit & survivable forks (20%): half (self-owned keys). swappable untrusted servers over Tor; 16-bit proof-of-work tokens stop no Sybils; hybrid groups add IRC-style roles under permanent admins"
         }
       },
       "issues": [
@@ -5067,7 +5372,8 @@
           "how": "turtle flood",
           "why": "tunnels follow friend edges and are picked at random; lookup is a one-pass flood capped at 6 friend hops that drops requests under load",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "RetroShare · D1 Speed & scale: 32% (turtle flood) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): half (depth-6 flood); capacity scales with users (30%): half (flood throttled). tunnels follow friend edges and are picked at random; lookup is a one-pass flood capped at 6 friend hops that drops requests under load"
         },
         "D2": {
           "dots": [
@@ -5084,7 +5390,8 @@
           "how": "F2F + turtle",
           "why": "turtle tunnels hide distant endpoints and use H(H(file)) keys, but friends see IPs, ISPs see the friend graph, and relaying friends read search keywords; dial is friends-direct vs strangers-tunneled plus optional Tor/I2P",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "RetroShare · D2 Adaptive privacy: 50% (F2F + turtle) — hides who talks to whom (35%): half (friend IPs exposed); hides what you fetch or look up (35%): half (keywords readable); tunable dial per app or trust boundary (30%): half (friend-edge switch). turtle tunnels hide distant endpoints and use H(H(file)) keys, but friends see IPs, ISPs see the friend graph, and relaying friends read search keywords; dial is friends-direct vs strangers-tunneled plus optional Tor/I2P"
         },
         "D3": {
           "dots": [
@@ -5101,7 +5408,8 @@
           "how": "GXS groups",
           "why": "signed GXS forums/channels/boards sync live between friends but new apps need C++; posts survive via subscribing friends; each subscriber holds whole groups with no light client",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "RetroShare · D3 Apps & light clients: 50% (GXS groups) — general mutable apps with live updates (40%): half (compiled-in GXS); async offline reachability (30%): half (subscriber replicas); light devices hold only their share (30%): half (per-group retention). signed GXS forums/channels/boards sync live between friends but new apps need C++; posts survive via subscribing friends; each subscriber holds whole groups with no light client"
         },
         "D4": {
           "dots": [
@@ -5118,7 +5426,8 @@
           "how": "SHA-1 + signed GXS",
           "why": "files and 1 MB chunks verify against SHA-1 hashes; GXS posts are signed but ordered by self-reported timestamps and can be withheld; plugins are unsandboxed native code",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "RetroShare · D4 Verification: 52% (SHA-1 + signed GXS) — static content checks itself (35%): met; mutable state & history verify locally (35%): half (signed, unordered); untrusted code & delegated work are verifiable (30%): not met. files and 1 MB chunks verify against SHA-1 hashes; GXS posts are signed but ordered by self-reported timestamps and can be withheld; plugins are unsandboxed native code"
         },
         "D5": {
           "dots": [
@@ -5137,7 +5446,8 @@
           "how": "friend goodwill",
           "why": "no relay or storage incentives (Turtle's price tags never built); friend groups run alone with no registry; islands join only by manual befriending; RSS import is the only bridge",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "RetroShare · D5 Coordination pressure: 45% (friend goodwill) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): met; gradual, reversible merging (25%): half (manual friend edges); bridging / transition ramp (15%): half (RSS feed import). no relay or storage incentives (Turtle's price tags never built); friend groups run alone with no registry; islands join only by manual befriending; RSS import is the only bridge"
         },
         "D6": {
           "dots": [
@@ -5156,7 +5466,8 @@
           "how": "F2F + local keys",
           "why": "no required server since DHT, friend server and Tor are optional; links need real friendships but GXS identities are free; bans come from friends' averaged opinions; keys and replicas are all local",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "RetroShare · D6 Anti-capture: 75% (F2F + local keys) — no structural chokepoint (30%): met; Sybil & concentration resistance (30%): half (friend-gated links); collective moderation & governance (20%): half (friend-averaged bans); cheap exit & survivable forks (20%): met. no required server since DHT, friend server and Tor are optional; links need real friendships but GXS identities are free; bans come from friends' averaged opinions; keys and replicas are all local"
         }
       },
       "issues": [
@@ -5224,7 +5535,8 @@
           "how": "hosted servers",
           "why": "clearnet HTTPS and hosted AppView indexers make reads fast, but more users add server bill rather than peer capacity",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "AT Protocol · D1 Speed & scale: 70% (hosted servers) — latency/bandwidth-aware routing & placement (35%): met; low-round-trip lookup (35%): met; capacity scales with users (30%): not met. clearnet HTTPS and hosted AppView indexers make reads fast, but more users add server bill rather than peer capacity"
         },
         "D2": {
           "dots": [
@@ -5241,7 +5553,8 @@
           "how": "public by default",
           "why": "clearnet HTTPS over hosted PDSes; public firehose by default and Spaces explicitly offers access control, not E2EE",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "AT Protocol · D2 Adaptive privacy: 0% (public by default) — hides who talks to whom (35%): not met; hides what you fetch or look up (35%): not met; tunable dial per app or trust boundary (30%): not met. clearnet HTTPS over hosted PDSes; public firehose by default and Spaces explicitly offers access control, not E2EE"
         },
         "D3": {
           "dots": [
@@ -5258,7 +5571,8 @@
           "how": "Lexicons + PDS",
           "why": "typed Lexicon schemas, global firehose, and custom AppViews for many apps; always-on PDS hosts serve offline users and thin clients",
           "prov": false,
-          "ahead": true
+          "ahead": true,
+          "tip": "AT Protocol · D3 Apps & light clients: 100% (Lexicons + PDS) — general mutable apps with live updates (40%): met; async offline reachability (30%): met; light devices hold only their share (30%): met. typed Lexicon schemas, global firehose, and custom AppViews for many apps; always-on PDS hosts serve offline users and thin clients"
         },
         "D4": {
           "dots": [
@@ -5275,7 +5589,8 @@
           "how": "signed MST repos",
           "why": "signed Merkle Search Tree repos verify cryptographically; Lexicons validate record shapes, though AppView indexing and feeds are unverified",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "AT Protocol · D4 Verification: 85% (signed MST repos) — static content checks itself (35%): met; mutable state & history verify locally (35%): met; untrusted code & delegated work are verifiable (30%): half (Lexicon schemas). signed Merkle Search Tree repos verify cryptographically; Lexicons validate record shapes, though AppView indexing and feeds are unverified"
         },
         "D5": {
           "dots": [
@@ -5294,7 +5609,8 @@
           "how": "outside funding",
           "why": "outside funding pays for PDSes, Relays, and AppViews; relies on global firehose; unbundled roles and open HTTP/Lexicons allow bridges",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "AT Protocol · D5 Coordination pressure: 20% (outside funding) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): not met; gradual, reversible merging (25%): half (unbundled roles); bridging / transition ramp (15%): half (open web). outside funding pays for PDSes, Relays, and AppViews; relies on global firehose; unbundled roles and open HTTP/Lexicons allow bridges"
         },
         "D6": {
           "dots": [
@@ -5313,7 +5629,8 @@
           "how": "credible exit + labelers",
           "why": "relies on hosted PDSes and central did:plc directory (or DNS); no protocol Sybil accounting; third-party labelers and portable DID/repo exit",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "AT Protocol · D6 Anti-capture: 30% (credible exit + labelers) — no structural chokepoint (30%): not met; Sybil & concentration resistance (30%): not met; collective moderation & governance (20%): half (labelers); cheap exit & survivable forks (20%): met. relies on hosted PDSes and central did:plc directory (or DNS); no protocol Sybil accounting; third-party labelers and portable DID/repo exit"
         }
       },
       "issues": [
@@ -5370,7 +5687,8 @@
           "how": "federated mesh",
           "why": "one-hop HTTPS between homeservers and single-sync clients are fast, but the origin pushes every event to every server in the room and users pile onto matrix.org",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Matrix · D1 Speed & scale: 68% (federated mesh) — latency/bandwidth-aware routing & placement (35%): half (direct mesh); low-round-trip lookup (35%): met; capacity scales with users (30%): half (per-server bill). one-hop HTTPS between homeservers and single-sync clients are fast, but the origin pushes every event to every server in the room and users pile onto matrix.org"
         },
         "D2": {
           "dots": [
@@ -5387,7 +5705,8 @@
           "how": "E2EE, metadata open",
           "why": "Olm/Megolm hide message bodies, but every participating homeserver sees membership, senders, and timing; self-hosting and per-room encryption are the only dial",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Matrix · D2 Adaptive privacy: 15% (E2EE, metadata open) — hides who talks to whom (35%): not met; hides what you fetch or look up (35%): not met; tunable dial per app or trust boundary (30%): half (per-room E2EE). Olm/Megolm hide message bodies, but every participating homeserver sees membership, senders, and timing; self-hosting and per-room encryption are the only dial"
         },
         "D3": {
           "dots": [
@@ -5404,7 +5723,8 @@
           "how": "rooms + Sliding Sync",
           "why": "custom event types and room state with live sync; always-on homeservers keep history for offline users and Sliding Sync lets phones fetch only the visible slice",
           "prov": false,
-          "ahead": true
+          "ahead": true,
+          "tip": "Matrix · D3 Apps & light clients: 100% (rooms + Sliding Sync) — general mutable apps with live updates (40%): met; async offline reachability (30%): met; light devices hold only their share (30%): met. custom event types and room state with live sync; always-on homeservers keep history for offline users and Sliding Sync lets phones fetch only the visible slice"
         },
         "D4": {
           "dots": [
@@ -5421,7 +5741,8 @@
           "how": "signed event DAG",
           "why": "event IDs are hashes and servers check signatures and auth rules, but media IDs are not content hashes, clients trust their homeserver for membership, and bridges see plaintext",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Matrix · D4 Verification: 35% (signed event DAG) — static content checks itself (35%): half (events not media); mutable state & history verify locally (35%): half (servers, not clients); untrusted code & delegated work are verifiable (30%): not met. event IDs are hashes and servers check signatures and auth rules, but media IDs are not content hashes, clients trust their homeserver for membership, and bridges see plaintext"
         },
         "D5": {
           "dots": [
@@ -5440,7 +5761,8 @@
           "how": "bridges, no incentives",
           "why": "no in-protocol incentives and a Foundation running deficits; a homeserver runs a group alone and rooms federate server by server; best-in-class puppeting bridges",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Matrix · D5 Coordination pressure: 52% (bridges, no incentives) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): met; gradual, reversible merging (25%): half (per-room federation); bridging / transition ramp (15%): met. no in-protocol incentives and a Foundation running deficits; a homeserver runs a group alone and rooms federate server by server; best-in-class puppeting bridges"
         },
         "D6": {
           "dots": [
@@ -5459,7 +5781,8 @@
           "how": "domain-bound IDs",
           "why": "no central directory but DNS-bound server names and a dominant matrix.org; no Sybil accounting; policy lists and policy servers beside spec-level creator mod-kings; rooms outlive servers but accounts cannot migrate",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Matrix · D6 Anti-capture: 35% (domain-bound IDs) — no structural chokepoint (30%): half (DNS + matrix.org); Sybil & concentration resistance (30%): not met; collective moderation & governance (20%): half (policy lists); cheap exit & survivable forks (20%): half (rooms, not accounts). no central directory but DNS-bound server names and a dominant matrix.org; no Sybil accounting; policy lists and policy servers beside spec-level creator mod-kings; rooms outlive servers but accounts cannot migrate"
         }
       },
       "issues": [
@@ -5526,7 +5849,8 @@
           "how": "direct relays",
           "why": "one direct WebSocket hop and relay hints keep reads fast, but authors pick relays by hand and relays are operator-paid servers with 98% redundant downloads",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Nostr · D1 Speed & scale: 52% (direct relays) — latency/bandwidth-aware routing & placement (35%): half (direct, hand-picked relays); low-round-trip lookup (35%): met; capacity scales with users (30%): not met. one direct WebSocket hop and relay hints keep reads fast, but authors pick relays by hand and relays are operator-paid servers with 98% redundant downloads"
         },
         "D2": {
           "dots": [
@@ -5543,7 +5867,8 @@
           "how": "relays see IPs",
           "why": "NIP-17 gift wraps hide DM senders from the public, but relays see client IPs, recipient tags, and every subscription filter; real anonymity needs outside Tor or VPN",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Nostr · D2 Adaptive privacy: 32% (relays see IPs) — hides who talks to whom (35%): half (gift-wrapped DMs); hides what you fetch or look up (35%): not met; tunable dial per app or trust boundary (30%): half (per-purpose relay sets). NIP-17 gift wraps hide DM senders from the public, but relays see client IPs, recipient tags, and every subscription filter; real anonymity needs outside Tor or VPN"
         },
         "D3": {
           "dots": [
@@ -5560,7 +5885,8 @@
           "how": "kinds + relays",
           "why": "open event kinds with replaceable and addressable state plus live REQ subscriptions power many apps; always-on relays serve sleeping authors and thin clients",
           "prov": false,
-          "ahead": true
+          "ahead": true,
+          "tip": "Nostr · D3 Apps & light clients: 100% (kinds + relays) — general mutable apps with live updates (40%): met; async offline reachability (30%): met; light devices hold only their share (30%): met. open event kinds with replaceable and addressable state plus live REQ subscriptions power many apps; always-on relays serve sleeping authors and thin clients"
         },
         "D4": {
           "dots": [
@@ -5577,7 +5903,8 @@
           "how": "signed events",
           "why": "event ids and Blossom blobs hash-verify and signatures prove authorship, but self-claimed timestamps and silent relay omission leave order and completeness unchecked; no compute verification",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Nostr · D4 Verification: 52% (signed events) — static content checks itself (35%): met; mutable state & history verify locally (35%): half (signed, unordered); untrusted code & delegated work are verifiable (30%): not met. event ids and Blossom blobs hash-verify and signatures prove authorship, but self-claimed timestamps and silent relay omission leave order and completeness unchecked; no compute verification"
         },
         "D5": {
           "dots": [
@@ -5596,7 +5923,8 @@
           "how": "paid relays + zaps",
           "why": "relay fees, zaps, and Cashu exist but most relays run on donations; any group can run its own relay, clusters merge by reading each other, and outside bridges reach Fediverse, RSS, and email",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Nostr · D5 Coordination pressure: 62% (paid relays + zaps) — in-protocol mutual resource pressure (35%): half (relay fees + zaps); local-first mutualism (25%): met; gradual, reversible merging (25%): half (union of relays); bridging / transition ramp (15%): half (third-party bridges). relay fees, zaps, and Cashu exist but most relays run on donations; any group can run its own relay, clusters merge by reading each other, and outside bridges reach Fediverse, RSS, and email"
         },
         "D6": {
           "dots": [
@@ -5615,7 +5943,8 @@
           "how": "keys + relay choice",
           "why": "no directory or required host and identity is a bare key; Sybil defense is optional PoW, paid relays, and Web-of-Trust filtering, and moderation is per-user mutes",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Nostr · D6 Anti-capture: 75% (keys + relay choice) — no structural chokepoint (30%): met; Sybil & concentration resistance (30%): half (WoT + paid relays); collective moderation & governance (20%): half (mute lists + reports); cheap exit & survivable forks (20%): met. no directory or required host and identity is a bare key; Sybil defense is optional PoW, paid relays, and Web-of-Trust filtering, and moderation is per-user mutes"
         }
       },
       "issues": [
@@ -5684,7 +6013,8 @@
           "how": "server-to-server HTTPS",
           "why": "direct HTTPS POSTs and one-hop WebFinger lookups are fast for known handles, but there is no global index and capacity grows only as volunteers add servers",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "ActivityPub · D1 Speed & scale: 68% (server-to-server HTTPS) — latency/bandwidth-aware routing & placement (35%): met; low-round-trip lookup (35%): half (known handles); capacity scales with users (30%): half (volunteer instances). direct HTTPS POSTs and one-hop WebFinger lookups are fast for known handles, but there is no global index and capacity grows only as volunteers add servers"
         },
         "D2": {
           "dots": [
@@ -5701,7 +6031,8 @@
           "how": "admins read all",
           "why": "plain server-to-server HTTPS shows both servers who talks to whom, and private mentions are readable by both admins since visibility levels are access control, not encryption",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "ActivityPub · D2 Adaptive privacy: 0% (admins read all) — hides who talks to whom (35%): not met; hides what you fetch or look up (35%): not met; tunable dial per app or trust boundary (30%): not met. plain server-to-server HTTPS shows both servers who talks to whom, and private mentions are readable by both admins since visibility levels are access control, not encryption"
         },
         "D3": {
           "dots": [
@@ -5718,7 +6049,8 @@
           "how": "shared vocabulary",
           "why": "ActivityStreams carries microblogs, video, photos and forums with live push to followers' servers, but replies reach only servers that already follow the poster, so threads arrive in pieces",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "ActivityPub · D3 Apps & light clients: 80% (shared vocabulary) — general mutable apps with live updates (40%): half (partial threads); async offline reachability (30%): met; light devices hold only their share (30%): met. ActivityStreams carries microblogs, video, photos and forums with live push to followers' servers, but replies reach only servers that already follow the poster, so threads arrive in pieces"
         },
         "D4": {
           "dots": [
@@ -5735,7 +6067,8 @@
           "how": "trust the origin",
           "why": "objects are named by HTTPS URLs with no content hashes, authorship checks against server-held HTTP Signature keys, and FEP-8b32 integrity proofs are still a draft that Mastodon only starts verifying in unreleased 4.7",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "ActivityPub · D4 Verification: 18% (trust the origin) — static content checks itself (35%): not met; mutable state & history verify locally (35%): half (origin-server sigs); untrusted code & delegated work are verifiable (30%): not met. objects are named by HTTPS URLs with no content hashes, authorship checks against server-held HTTP Signature keys, and FEP-8b32 integrity proofs are still a draft that Mastodon only starts verifying in unreleased 4.7"
         },
         "D5": {
           "dots": [
@@ -5754,7 +6087,8 @@
           "how": "federating servers",
           "why": "donation-run servers have no resource incentives, but each runs as a self-governed community, federates pairwise, and is the bridge target Threads and Bridgy Fed plug into",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "ActivityPub · D5 Coordination pressure: 52% (federating servers) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): met; gradual, reversible merging (25%): half (lossy defederation); bridging / transition ramp (15%): met. donation-run servers have no resource incentives, but each runs as a self-governed community, federates pairwise, and is the bridge target Threads and Bridgy Fed plug into"
         },
         "D6": {
           "dots": [
@@ -5773,7 +6107,8 @@
           "how": "many small mod-kings",
           "why": "no central directory but every account lives on an admin's domain, users pile onto a few big servers, each admin moderates alone, and migration moves followers but not posts",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "ActivityPub · D6 Anti-capture: 35% (many small mod-kings) — no structural chokepoint (30%): half (domain landlords); Sybil & concentration resistance (30%): not met; collective moderation & governance (20%): half (per-instance admins); cheap exit & survivable forks (20%): half (followers-only move). no central directory but every account lives on an admin's domain, users pile onto a few big servers, each admin moderates alone, and migration moves followers but not posts"
         }
       },
       "issues": [
@@ -5838,7 +6173,8 @@
           "how": "hosted pathfinder",
           "why": "one RPC call to a hosted max-flow pathfinder finds a route, but every payment is a global Gnosis Chain transaction and path search spans the whole trust graph",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Circles · D1 Speed & scale: 35% (hosted pathfinder) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): met; capacity scales with users (30%): not met. one RPC call to a hosted max-flow pathfinder finds a route, but every payment is a global Gnosis Chain transaction and path search spans the whole trust graph"
         },
         "D2": {
           "dots": [
@@ -5855,7 +6191,8 @@
           "how": "public ledger",
           "why": "every trust edge, balance and payment is plain Gnosis Chain state and path queries go to a hosted RPC",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Circles · D2 Adaptive privacy: 0% (public ledger) — hides who talks to whom (35%): not met; hides what you fetch or look up (35%): not met; tunable dial per app or trust boundary (30%): not met. every trust edge, balance and payment is plain Gnosis Chain state and path queries go to a hosted RPC"
         },
         "D3": {
           "dots": [
@@ -5872,7 +6209,8 @@
           "how": "money app on EVM",
           "why": "a currency protocol with mini apps on a general EVM chain; balances and payments wait on chain for offline owners and phones use hosted RPC",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Circles · D3 Apps & light clients: 80% (money app on EVM) — general mutable apps with live updates (40%): half (money layer on EVM); async offline reachability (30%): met; light devices hold only their share (30%): met. a currency protocol with mini apps on a general EVM chain; balances and payments wait on chain for offline owners and phones use hosted RPC"
         },
         "D4": {
           "dots": [
@@ -5889,7 +6227,8 @@
           "how": "on-chain flow check",
           "why": "profiles are hash-addressed and every transfer re-executes on chain; the Hub re-checks trust and flow conservation on pathfinder routes, but the Trust Score is a closed model",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Circles · D4 Verification: 85% (on-chain flow check) — static content checks itself (35%): met; mutable state & history verify locally (35%): met; untrusted code & delegated work are verifiable (30%): half (route checked, not search). profiles are hash-addressed and every transfer re-executes on chain; the Hub re-checks trust and flow conservation on pathfinder routes, but the Trust Score is a closed model"
         },
         "D5": {
           "dots": [
@@ -5908,7 +6247,8 @@
           "how": "trust-graph liquidity",
           "why": "the Rule of Trust turns holdings into shared routing liquidity and expiring trust edges merge clusters gradually, but infrastructure is Gnosis-subsidized on one global chain; ERC-20 wrappers, AMMs and Gnosis Pay bridge to fiat",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Circles · D5 Coordination pressure: 70% (trust-graph liquidity) — in-protocol mutual resource pressure (35%): half (liquidity, not infra); local-first mutualism (25%): half (global chain); gradual, reversible merging (25%): met; bridging / transition ramp (15%): met. the Rule of Trust turns holdings into shared routing liquidity and expiring trust edges merge clusters gradually, but infrastructure is Gnosis-subsidized on one global chain; ERC-20 wrappers, AMMs and Gnosis Pay bridge to fiat"
         },
         "D6": {
           "dots": [
@@ -5927,7 +6267,8 @@
           "how": "relative Sybil bound",
           "why": "one team runs pathfinder, invite quotas, group validation and an opaque Trust Score; Sybil reach is capped by fooled neighbors' holdings and demurrage caps hoards; groups are owner-run and forks are chain-bound",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Circles · D6 Anti-capture: 50% (relative Sybil bound) — no structural chokepoint (30%): half (team-run pathfinder); Sybil & concentration resistance (30%): half (trust-boundary bound); collective moderation & governance (20%): half (individual untrust); cheap exit & survivable forks (20%): half (chain-bound fork). one team runs pathfinder, invite quotas, group validation and an opaque Trust Score; Sybil reach is capped by fooled neighbors' holdings and demurrage caps hoards; groups are owner-run and forks are chain-bound"
         }
       },
       "issues": [
@@ -6041,7 +6382,8 @@
           "how": "global gossip",
           "why": "topology-blind flood gossip where every full node checks every transaction and wallets scan the whole chain, though no DHT walk is needed",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Monero · D1 Speed & scale: 18% (global gossip) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): half (no DHT, full scan); capacity scales with users (30%): not met. topology-blind flood gossip where every full node checks every transaction and wallets scan the whole chain, though no DHT walk is needed"
         },
         "D2": {
           "dots": [
@@ -6058,7 +6400,8 @@
           "how": "rings + Dandelion++",
           "why": "stealth addresses and RingCT hide receiver and amount while senders hide among 16 and spy nodes weaken Dandelion++; light clients leak to remote nodes; view keys and Tor/I2P are a coarse opt-in dial",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Monero · D2 Adaptive privacy: 50% (rings + Dandelion++) — hides who talks to whom (35%): half (16-member rings); hides what you fetch or look up (35%): half (remote node leaks); tunable dial per app or trust boundary (30%): half (view keys + node choice). stealth addresses and RingCT hide receiver and amount while senders hide among 16 and spy nodes weaken Dandelion++; light clients leak to remote nodes; view keys and Tor/I2P are a coarse opt-in dial"
         },
         "D3": {
           "dots": [
@@ -6075,7 +6418,8 @@
           "how": "payments only",
           "why": "a single-purpose payment ledger where payments wait on chain for offline receivers, but phones hand their view key to a scanning server or trust a remote node",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Monero · D3 Apps & light clients: 30% (payments only) — general mutable apps with live updates (40%): not met; async offline reachability (30%): half (payments only); light devices hold only their share (30%): half (view-key server). a single-purpose payment ledger where payments wait on chain for offline receivers, but phones hand their view key to a scanning server or trust a remote node"
         },
         "D4": {
           "dots": [
@@ -6092,7 +6436,8 @@
           "how": "full validation",
           "why": "hash-linked blocks and full-node checks of signatures, key images and hidden-amount commitments; only proof-of-work is verifiable delegated work while light-wallet scanning is trusted",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Monero · D4 Verification: 85% (full validation) — static content checks itself (35%): met; mutable state & history verify locally (35%): met; untrusted code & delegated work are verifiable (30%): half (PoW only). hash-linked blocks and full-node checks of signatures, key images and hidden-amount commitments; only proof-of-work is verifiable delegated work while light-wallet scanning is trusted"
         },
         "D5": {
           "dots": [
@@ -6111,7 +6456,8 @@
           "how": "block reward",
           "why": "block reward and tail emission pay miners but relays and storage are unpaid; one global chain upgraded by flag-day hard forks; trustless swaps run BTC to XMR only",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Monero · D5 Coordination pressure: 25% (block reward) — in-protocol mutual resource pressure (35%): half (miners only); local-first mutualism (25%): not met; gradual, reversible merging (25%): not met; bridging / transition ramp (15%): half (BTC atomic swaps). block reward and tail emission pay miners but relays and storage are unpaid; one global chain upgraded by flag-day hard forks; trustless swaps run BTC to XMR only"
         },
         "D6": {
           "dots": [
@@ -6130,7 +6476,8 @@
           "how": "CPU PoW + forkable",
           "why": "P2P after seed nodes with optional DNS checkpoints added after reorgs; RandomX keeps out mining chips but rented hashrate reached about a third; no single owner and seed phrases plus forkable chain make exit cheap",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Monero · D6 Anti-capture: 60% (CPU PoW + forkable) — no structural chokepoint (30%): half (seeds + DNS checkpoints); Sybil & concentration resistance (30%): half (PoW, rented hashrate); collective moderation & governance (20%): half (rough consensus); cheap exit & survivable forks (20%): met. P2P after seed nodes with optional DNS checkpoints added after reorgs; RandomX keeps out mining chips but rented hashrate reached about a third; no single owner and seed phrases plus forkable chain make exit cheap"
         }
       },
       "issues": [
@@ -6197,7 +6544,8 @@
           "how": "global replica",
           "why": "gossip ignores topology and every full node re-executes everything; reads are local only because each node holds the whole state, and L1 capacity is a social gas limit",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Ethereum · D1 Speed & scale: 18% (global replica) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): half (full replica); capacity scales with users (30%): not met. gossip ignores topology and every full node re-executes everything; reads are local only because each node holds the whole state, and L1 capacity is a social gas limit"
         },
         "D2": {
           "dots": [
@@ -6214,7 +6562,8 @@
           "how": "public ledger",
           "why": "public mempool, ledger, and RPC queries by default; users can opt into privacy apps like Privacy Pools or Aztec per use",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Ethereum · D2 Adaptive privacy: 15% (public ledger) — hides who talks to whom (35%): not met; hides what you fetch or look up (35%): not met; tunable dial per app or trust boundary (30%): half (opt-in ZK apps). public mempool, ledger, and RPC queries by default; users can opt into privacy apps like Privacy Pools or Aztec per use"
         },
         "D3": {
           "dots": [
@@ -6231,7 +6580,8 @@
           "how": "EVM contracts",
           "why": "general gas-metered contracts with event subscriptions; on-chain state stays reachable while owners are offline; light clients keep only headers",
           "prov": false,
-          "ahead": true
+          "ahead": true,
+          "tip": "Ethereum · D3 Apps & light clients: 100% (EVM contracts) — general mutable apps with live updates (40%): met; async offline reachability (30%): met; light devices hold only their share (30%): met. general gas-metered contracts with event subscriptions; on-chain state stays reachable while owners are offline; light clients keep only headers"
         },
         "D4": {
           "dots": [
@@ -6248,7 +6598,8 @@
           "how": "replay + proofs",
           "why": "every block re-executes deterministically with Merkle-proved state, and rollup work is checked by live fraud and validity proofs",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Ethereum · D4 Verification: 100% (replay + proofs) — static content checks itself (35%): met; mutable state & history verify locally (35%): met; untrusted code & delegated work are verifiable (30%): met. every block re-executes deterministically with Merkle-proved state, and rollup work is checked by live fraud and validity proofs"
         },
         "D5": {
           "dots": [
@@ -6267,7 +6618,8 @@
           "how": "stake rewards",
           "why": "issuance and fees pay validators but not storage, relaying, or RPC; one global consensus; rollups attach and mature stage by stage; stablecoins and EVM chains bridge in",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Ethereum · D5 Coordination pressure: 45% (stake rewards) — in-protocol mutual resource pressure (35%): half (validators only); local-first mutualism (25%): not met; gradual, reversible merging (25%): half (rollups attach); bridging / transition ramp (15%): met. issuance and fees pay validators but not storage, relaying, or RPC; one global consensus; rollups attach and mature stage by stage; stablecoins and EVM chains bridge in"
         },
         "D6": {
           "dots": [
@@ -6286,7 +6638,8 @@
           "how": "stake-weighted PoS",
           "why": "no directory authority but a few builders, relays, and RPC providers act as chokepoints; stake stops Sybils but not wealth pooling; forks like Ethereum Classic survive",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Ethereum · D6 Anti-capture: 60% (stake-weighted PoS) — no structural chokepoint (30%): half (builders + RPC); Sybil & concentration resistance (30%): half (stake not identities); collective moderation & governance (20%): half (ACD rough consensus); cheap exit & survivable forks (20%): met. no directory authority but a few builders, relays, and RPC providers act as chokepoints; stake stops Sybils but not wealth pooling; forks like Ethereum Classic survive"
         }
       },
       "issues": [
@@ -6357,7 +6710,8 @@
           "how": "hosted registry",
           "why": "one-round-trip HTTPS lookups to regionally hosted indexers, but more users add load to foundation-funded servers, GPU MPC nodes and Orbs",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Worldcoin · D1 Speed & scale: 52% (hosted registry) — latency/bandwidth-aware routing & placement (35%): half (regional indexers); low-round-trip lookup (35%): met; capacity scales with users (30%): not met. one-round-trip HTTPS lookups to regionally hosted indexers, but more users add load to foundation-funded servers, GPU MPC nodes and Orbs"
         },
         "D2": {
           "dots": [
@@ -6374,7 +6728,8 @@
           "how": "ZK nullifiers",
           "why": "ZK proofs hide which human proved, but traffic is clearnet and inclusion-proof fetches reveal the user's leaf index to the indexer; apps choose per-action vs session linkability",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Worldcoin · D2 Adaptive privacy: 32% (ZK nullifiers) — hides who talks to whom (35%): half (ZK, not network); hides what you fetch or look up (35%): not met; tunable dial per app or trust boundary (30%): half (nullifier scope). ZK proofs hide which human proved, but traffic is clearnet and inclusion-proof fetches reveal the user's leaf index to the indexer; apps choose per-action vs session linkability"
         },
         "D3": {
           "dots": [
@@ -6391,7 +6746,8 @@
           "how": "EVM L2 + phone",
           "why": "World Chain hosts arbitrary EVM apps but every state write costs gas; the chain and indexers stay up while users sleep and phones hold only their credential",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Worldcoin · D3 Apps & light clients: 80% (EVM L2 + phone) — general mutable apps with live updates (40%): half (gas-metered EVM); async offline reachability (30%): met; light devices hold only their share (30%): met. World Chain hosts arbitrary EVM apps but every state write costs gas; the chain and indexers stay up while users sleep and phones hold only their credential"
         },
         "D4": {
           "dots": [
@@ -6408,7 +6764,8 @@
           "how": "ZK membership",
           "why": "membership proofs verify locally against an on-chain root, but the sequencer isn't proven to accept only Orb keys and MPC/Orb results come with no proof",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Worldcoin · D4 Verification: 50% (ZK membership) — static content checks itself (35%): half (chain data only); mutable state & history verify locally (35%): half (trusts sequencer); untrusted code & delegated work are verifiable (30%): half (ZK, trusted AMPC). membership proofs verify locally against an on-chain root, but the sequencer isn't proven to accept only Orb keys and MPC/Orb results come with no proof"
         },
         "D5": {
           "dots": [
@@ -6427,7 +6784,8 @@
           "how": "foundation-paid",
           "why": "WLD pays Orb operators while foundation and company fund servers and gas; one global registry with no local operation or merging; state bridges and IDKit let any chain or web app verify",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Worldcoin · D5 Coordination pressure: 32% (foundation-paid) — in-protocol mutual resource pressure (35%): half (paid Orb ops); local-first mutualism (25%): not met; gradual, reversible merging (25%): not met; bridging / transition ramp (15%): met. WLD pays Orb operators while foundation and company fund servers and gas; one global registry with no local operation or merging; state bridges and IDKit let any chain or web app verify"
         },
         "D6": {
           "dots": [
@@ -6446,7 +6804,8 @@
           "how": "foundation roots",
           "why": "foundation signs firmware and issues credentials while one company builds every Orb; iris dedup stops cheap duplicates but credentials are rentable; no community vote; code forks but the uniqueness set doesn't",
           "prov": false,
-          "ahead": false
+          "ahead": false,
+          "tip": "Worldcoin · D6 Anti-capture: 25% (foundation roots) — no structural chokepoint (30%): not met; Sybil & concentration resistance (30%): half (iris dedup, rentable); collective moderation & governance (20%): not met; cheap exit & survivable forks (20%): half (open code, no set). foundation signs firmware and issues credentials while one company builds every Orb; iris dedup stops cheap duplicates but credentials are rentable; no community vote; code forks but the uniqueness set doesn't"
         }
       },
       "issues": [

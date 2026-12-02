@@ -15,7 +15,7 @@ Writes (with --write):
   2. research/awesome-protocols/_AXES.md            (Dither in theory & Dither today tables)
   3. research/awesome-protocols/<slug>.md           (<!-- BEGIN:SCORECARD --> block)
   4. research/awesome-protocols/AWESOME-PROTOCOLS.md (<!-- BEGIN:MASTER_TABLE --> block)
-  5. research/comparisons.md                        (synced mdBook chapter)
+  5. research/comparisons.md                        (synced docs chapter)
   6. website/data/compare.json                      (data for /compare/ and /compare/<slug>/)
   7. website/content/compare/_index.md              (seeded only if missing; hand-edited intro prose)
   8. website/content/compare/<slug>.md              (Hugo versus pages, one per protocol)
@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import html
 import json
+import math
 import pathlib
 import re
 import sys
@@ -493,7 +494,31 @@ def build_compare_json(
     theory = by_name[THEORY_NAME]
     today = by_name[TODAY_NAME]
 
-    def pack_scores(row_axes: dict[str, dict[str, Any]], check_ahead: bool) -> dict[str, Any]:
+    def format_tip(name: str, a: dict[str, Any], r: dict[str, Any]) -> str:
+        clauses = a.get("clauseDetails") or [{"label": c, "weight": None} for c in a["clauses"]]
+        parts = []
+        for idx, cl in enumerate(clauses):
+            raw_v = str(r["vals"][idx]).strip() if idx < len(r["vals"]) else "0"
+            if raw_v.startswith("1"):
+                verdict = "met"
+            elif raw_v.startswith("½"):
+                m = re.search(r"\(([^)]+)\)", raw_v)
+                verdict = f"half ({m.group(1)})" if m else "halfway"
+            elif raw_v.startswith("—"):
+                verdict = "n/a"
+            elif raw_v.startswith("?"):
+                verdict = "open (?)"
+            else:
+                verdict = "not met"
+            wt = f" ({cl['weight']}%)" if cl.get("weight") is not None else ""
+            parts.append(f"{cl['label']}{wt}: {verdict}")
+        head = f"{name} · {a['id']} {a['name']}: {r['pct']}%{'?' if r['prov'] else ''}"
+        if r["how"]:
+            head += f" ({r['how']})"
+        tail = f" {r['why']}" if r["why"] else ""
+        return f"{head} — {'; '.join(parts)}.{tail}"
+
+    def pack_scores(name: str, row_axes: dict[str, dict[str, Any]], check_ahead: bool) -> dict[str, Any]:
         out = {}
         for a in axes:
             r = row_axes[a["id"]]
@@ -505,6 +530,7 @@ def build_compare_json(
                 "why": r["why"],
                 "prov": r["prov"],
                 "ahead": bool(check_ahead and r["pct"] > theory[a["id"]]["pct"]),
+                "tip": format_tip(name, a, r),
             }
         return out
 
@@ -523,13 +549,86 @@ def build_compare_json(
                 "docsUrl": f"/docs/comparisons.html#{p['anchor']}",
                 "sourceFile": f"research/awesome-protocols/{p['file']}",
                 "avg": avg_pct(by_name[p["name"]], axes),
-                "scores": pack_scores(by_name[p["name"]], True),
+                "scores": pack_scores(p["name"], by_name[p["name"]], True),
                 "issues": [inline_md_to_html(rw_web(x)) for x in p["issues"]],
                 "issuesPlain": [strip_md(x) for x in p["issues"]],
                 "approach": [inline_md_to_html(rw_web(x)) for x in p["approach"]],
                 "learn": [inline_md_to_html(rw_web(x)) for x in p["learn"]],
                 "honesty": inline_md_to_html(rw_web(p["honesty"])),
                 "hasNotes": bool(p["notes"]),
+            }
+        )
+
+    # Precompute static radar SVG geometry for zero-JS first paint
+    R = 98.0
+    n_axes = len(axes)
+
+    def pt(i: int, frac: float) -> tuple[float, float]:
+        t = -math.pi / 2.0 + (2.0 * math.pi * i) / n_axes
+        return (math.cos(t) * R * frac, math.sin(t) * R * frac)
+
+    def poly(vals: list[float]) -> str:
+        return " ".join(f"{pt(i, v / 100.0)[0]:.1f},{pt(i, v / 100.0)[1]:.1f}" for i, v in enumerate(vals))
+
+    def label_lines(name: str) -> list[str]:
+        if len(name) <= 13 or " " not in name:
+            return [name]
+        parts = name.split(" ")
+        mid = math.ceil(len(parts) / 2)
+        return [" ".join(parts[:mid]), " ".join(parts[mid:])]
+
+    by_slug = {p["slug"]: p for p in json_projects}
+    default_picks = [s for s in ("freenet", "tor") if s in by_slug]
+    if not default_picks and json_projects:
+        default_picks = [json_projects[0]["slug"]]
+
+    radar_rings = [
+        {"points": poly([r * 100.0] * n_axes), "strokeWidth": 1.2 if r == 1.0 else 0.7}
+        for r in (0.25, 0.5, 0.75, 1.0)
+    ]
+    radar_spokes = []
+    for i, a in enumerate(axes):
+        x2, y2 = pt(i, 1.0)
+        lx, ly = pt(i, 1.24)
+        lines = label_lines(a["name"])
+        radar_spokes.append(
+            {
+                "x2": round(x2, 1),
+                "y2": round(y2, 1),
+                "lx": round(lx, 1),
+                "ly": round(ly if len(lines) == 1 else ly - 5.0, 1),
+                "lines": lines,
+            }
+        )
+
+    theory_packed = pack_scores("Dither in theory", theory, False)
+    today_packed = pack_scores("Dither today", today, False)
+    pick_colors = ["var(--c1)", "var(--c2)"]
+    radar_series = [
+        {
+            "name": "Dither in theory",
+            "color": "var(--c0)",
+            "dash": "4 3",
+            "fill": False,
+            "points": poly([theory_packed[a["id"]]["pct"] for a in axes]),
+        },
+        {
+            "name": "Dither today",
+            "color": "var(--c0)",
+            "dash": "",
+            "fill": True,
+            "points": poly([today_packed[a["id"]]["pct"] for a in axes]),
+        },
+    ]
+    for slot, slug in enumerate(default_picks):
+        p = by_slug[slug]
+        radar_series.append(
+            {
+                "name": p["name"],
+                "color": pick_colors[slot % len(pick_colors)],
+                "dash": "",
+                "fill": False,
+                "points": poly([p["scores"][a["id"]]["pct"] for a in axes]),
             }
         )
 
@@ -545,8 +644,14 @@ def build_compare_json(
             "theoryAvg": avg_pct(theory, axes),
             "todayAvg": avg_pct(today, axes),
             "todayNote": meta["todayNote"],
-            "theory": pack_scores(theory, False),
-            "today": pack_scores(today, False),
+            "theory": theory_packed,
+            "today": today_packed,
+        },
+        "defaultPicks": default_picks,
+        "radar": {
+            "rings": radar_rings,
+            "spokes": radar_spokes,
+            "series": radar_series,
         },
         "projects": json_projects,
         "approachTable": approach_table,

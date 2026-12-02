@@ -290,6 +290,8 @@ small, .small {
   font-size: 13px;
 }
 
+.nojs-only { display: none; }
+
 .tools .hint {
   color: var(--muted);
 }

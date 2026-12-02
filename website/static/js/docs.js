@@ -1,6 +1,6 @@
 (function () {
   var sidebar = document.getElementById('docs-sidebar');
-  var backdrop = document.getElementById('docs-backdrop');
+  var drawerToggle = document.getElementById('docs-drawer-toggle');
   var menuBtn = document.getElementById('docs-menu-btn');
   var closeBtn = document.getElementById('drawer-close');
 
@@ -13,33 +13,21 @@
   syncHeaderHeight();
   window.addEventListener('resize', syncHeaderHeight, { passive: true });
 
-  /* Mobile chapter drawer */
-  function openDrawer() {
-    if (!sidebar || !backdrop) return;
-    sidebar.classList.add('open');
-    backdrop.hidden = false;
-    requestAnimationFrame(function () { backdrop.classList.add('open'); });
-    document.body.classList.add('docs-drawer-open');
-    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
-  }
-
+  /* Enhance pure-CSS mobile chapter drawer with keyboard support & link auto-close */
   function closeDrawer() {
-    if (!sidebar || !backdrop) return;
-    sidebar.classList.remove('open');
-    backdrop.classList.remove('open');
-    document.body.classList.remove('docs-drawer-open');
-    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-    setTimeout(function () {
-      if (!sidebar.classList.contains('open')) backdrop.hidden = true;
-    }, 240);
+    if (drawerToggle) drawerToggle.checked = false;
   }
-
-  if (menuBtn) menuBtn.addEventListener('click', function () {
-    if (sidebar && sidebar.classList.contains('open')) closeDrawer();
-    else openDrawer();
-  });
-  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
-  if (backdrop) backdrop.addEventListener('click', closeDrawer);
+  function bindLabelKeys(el) {
+    if (!el || !drawerToggle) return;
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        drawerToggle.checked = !drawerToggle.checked;
+      }
+    });
+  }
+  bindLabelKeys(menuBtn);
+  bindLabelKeys(closeBtn);
   if (sidebar) {
     sidebar.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', closeDrawer);
@@ -266,7 +254,7 @@
     }
     if (e.key === 'Escape') {
       if (modal && !modal.hidden) { closeSearch(); return; }
-      if (sidebar && sidebar.classList.contains('open')) { closeDrawer(); return; }
+      if (drawerToggle && drawerToggle.checked) { closeDrawer(); return; }
     }
     if (typing || (modal && !modal.hidden)) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
