@@ -12,7 +12,7 @@ At its core, Dither is software that lets applications built on top of it:
  - Send data to other computers in a flexibly private manner, where the user chooses how untraceable their connection should be (improves on TOR, I2P, and others). [Routing docs](https://dither.link/docs/dither/02-routing.html)
  - Host public data so the burden of hosting is distributed over everyone interested in it, while hiding information about individual hosts and users (improves on IPFS, BitTorrent, and others). [Directional trail search](https://dither.link/docs/dither/directional-trail-search.html)
 
-On top of these, services for identity, consensus, and storage combine into a cohesive decentralized, private, and trustless internet. Programs themselves are meant to be shared and verified via [Disp](https://dither.link/docs/disp/disp.html), a language where programs are data structures identified by hash ([prototype](https://github.com/libdither/disp)).
+On top of these, services for identity, consensus, and storage combine into a cohesive decentralized, private, and trustless internet. Programs themselves are meant to be shared and verified via [Disp](https://disp-lang.net), a language where programs are data structures identified by hash ([prototype](https://github.com/libdither/disp)).
 
 ## This Repository
 

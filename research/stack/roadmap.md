@@ -9,7 +9,7 @@
 
 | # | Layer | Project / doc | Maturity |
 |---|-------|---------------|----------|
-| 1 | Language & verification | disp ([disp/disp.md](../disp/disp.md), `libdither/disp`) | **Working prototype.** Kernel + elaboration stages 0–3 self-hosted; effects, erasure, optimizer pending. |
+| 1 | Language & verification | [Disp](https://disp-lang.net) ([libdither/disp](https://github.com/libdither/disp)) | **Working prototype.** Kernel + elaboration stages 0–3 self-hosted; effects, erasure, optimizer pending. |
 | 2 | Routing & data | Dither: DAR ([dither/02-routing.md](../dither/02-routing.md)), DTS, RHL, identity | **Detailed design (DAR) → sketches (DTS/RHL/identity).** No implementation; simulator work exists (`dither-sim`). |
 | 3 | Currency & incentives | [Money](04-money.md); [Math Core](mathematical-core.md) §4; routing incentives, [fractional funding](../applications/fractional-funding.md) | **Redesigned (draft).** Pool-equity shares + per-zone demurrage; egalitarian-attractor and δ-dial formalized; payments are consensus-number-1. Open: zone definition, the δ-floor / global baseline, the exchange-rate field, threat model. |
 | 4 | Data & compute trading | [dither/decentralized-data-ideas.md](../dither/decentralized-data-ideas.md) | **Research agenda only.** No protocol design. |

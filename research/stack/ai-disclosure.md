@@ -18,6 +18,6 @@ The full marker legend for this section:
 | 📐 | pointer to the formal treatment |
 | 🧪 | working note; rawer than book prose |
 
-Documents *outside* this section — the `dither/` routing designs, the `disp/` language docs, the application sketches — are largely human-written unless individually marked.
+Documents *outside* this section — the `dither/` routing designs and the application sketches — are largely human-written unless individually marked.
 
-If you find an error, that is the system working as described; the whole design is about paying for error correction. Until the machinery in [chapter 3](03-market.md) exists to pay you properly, consider filing an issue at [libdither/dither-spec](https://github.com/libdither/dither-spec) an act of unpaid forecasting.
+If you find an error, that is the system working as described; the whole design is about paying for error correction. Until the machinery in [chapter 3](03-market.md) exists to pay you properly, consider filing an issue at [libdither/libdither](https://github.com/libdither/libdither) an act of unpaid forecasting.
