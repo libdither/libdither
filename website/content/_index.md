@@ -18,7 +18,7 @@ Three principles guide the design:{{< note >}}See [Core Design Tenets](/docs/dit
 
 ## Research Projects
 
-Dither is at the moment mainly a research project that aims to identify the major problems with existing centralized networks and devise a set of formal specifications, that if satisfied, would implement an ideal peer-to-peer protocol. Some examples of problems with existing protocols: Tor and I2P are slow, BitTorrent and IPFS lookups leak queries and burn round trips, messages need to be stored while nodes are down, the new Freenet omits privacy and incentives, and AT Protocol keeps hosted servers.{{< note >}}See [Comparisons to Other Networks](/docs/comparisons.html), for more details.{{< /note >}} Each section is a major problem different p2p systems run into.
+Dither is at the moment mainly a research project that aims to identify the major problems with existing centralized networks and devise a set of formal specifications—that if satisfied—would implement an ideal peer-to-peer protocol. Some examples of problems with existing protocols: Tor and I2P are slow, BitTorrent and IPFS lookups leak queries and take unnecessary round trips, messages need to be stored while nodes are down, the new Freenet omits privacy and incentives, and AT Protocol keeps hosted servers.{{< note >}}See [Comparisons to Other Networks](/docs/comparisons.html), for more details.{{< /note >}} Each section is a major problem different p2p systems run into.
 
 ### Distance-based anonymous routing
 
