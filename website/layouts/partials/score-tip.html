@@ -1,0 +1,133 @@
+<div class="score-tip" id="score-tip" role="tooltip" aria-hidden="true"></div>
+<script>
+window.DitherScoreTip = (function () {
+  var el = document.getElementById('score-tip');
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function levelWord(pct) {
+    return pct >= 80 ? 'meets need' : pct >= 25 ? 'partial' : 'not met';
+  }
+
+  function parseVal(raw) {
+    var s = String(raw || '').trim();
+    if (s.indexOf('1') === 0) return { cls: 'met', text: 'met' };
+    if (s.indexOf('½') === 0) {
+      var m = s.match(/\(([^)]+)\)/);
+      return { cls: 'half', text: m ? ('half (' + m[1] + ')') : 'halfway' };
+    }
+    if (s.indexOf('—') === 0) return { cls: 'na', text: 'n/a' };
+    if (s.indexOf('?') === 0) return { cls: 'no', text: 'open (?)' };
+    return { cls: 'no', text: 'not met' };
+  }
+
+  function place(ev, anchorEl) {
+    var rect = el.getBoundingClientRect();
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    var cx, cy, flip;
+    if (ev && typeof ev.clientX === 'number' && (ev.clientX || ev.clientY)) {
+      cx = ev.clientX;
+      cy = ev.clientY;
+      flip = cy > vh * 0.52;
+      var x = cx + 14;
+      if (x + rect.width + 12 > vw) x = cx - rect.width - 14;
+      x = Math.max(12, Math.min(x, vw - rect.width - 12));
+      var y = flip ? (cy - rect.height - 14) : (cy + 14);
+      y = Math.max(12, Math.min(y, vh - rect.height - 12));
+      el.style.left = Math.round(x) + 'px';
+      el.style.top = Math.round(y) + 'px';
+    } else if (anchorEl) {
+      var ar = anchorEl.getBoundingClientRect();
+      var x2 = Math.max(12, Math.min(ar.left, vw - rect.width - 12));
+      var flip2 = ar.bottom + rect.height + 16 > vh && ar.top > rect.height + 16;
+      var y2 = flip2 ? (ar.top - rect.height - 8) : (ar.bottom + 8);
+      el.style.left = Math.round(x2) + 'px';
+      el.style.top = Math.round(Math.max(12, y2)) + 'px';
+    }
+  }
+
+  function open(html, cls, ev, anchorEl) {
+    el.className = 'score-tip show' + (cls ? (' ' + cls) : '');
+    el.innerHTML = html;
+    el.setAttribute('aria-hidden', 'false');
+    place(ev, anchorEl);
+  }
+
+  function hide() {
+    el.className = 'score-tip';
+    el.setAttribute('aria-hidden', 'true');
+  }
+
+  function showScore(ev, anchorEl, name, ax, sc, opts) {
+    opts = opts || {};
+    var details = ax.clauseDetails || ax.clauses.map(function (c, i) {
+      return { key: String.fromCharCode(97 + i), label: c, weight: null };
+    });
+    var clausesHtml = details.map(function (cl, i) {
+      var v = parseVal(sc.vals[i]);
+      var wt = cl.weight != null ? ' <span class="wt">(' + cl.weight + '%)</span>' : '';
+      return '<div class="tip-clause"><i class="cd ' + v.cls + '"></i><span>' +
+        esc(cl.label) + wt + ' — <span class="verdict ' + v.cls + '">' + esc(v.text) + '</span></span></div>';
+    }).join('');
+
+    var aheadBadge = (!opts.isDither && sc.ahead) ? '<span class="tip-ahead">ahead of Dither</span>' : '';
+    var sub = levelWord(sc.pct) + (sc.how ? (' · ' + sc.how) : '');
+    var html =
+      '<div class="tip-head">' +
+        '<span class="tip-title">' + esc(name) + ' · ' + esc(ax.id) + ' ' + esc(ax.name) + '</span>' +
+        '<span class="tip-pct">' + sc.pct + '%' + (sc.prov ? '?' : '') + aheadBadge + '</span>' +
+      '</div>' +
+      '<div class="tip-sub">' + esc(sub) + '</div>' +
+      '<div class="tip-clauses">' + clausesHtml + '</div>' +
+      (sc.why ? '<div class="tip-why">' + esc(sc.why) + '</div>' : '') +
+      (opts.footerHtml ? '<div class="tip-foot">' + opts.footerHtml + '</div>' : '');
+
+    var cls = '';
+    if (!opts.isDither && sc.ahead) cls = 'ahead';
+    else if (opts.isTheory) cls = 'theory';
+    open(html, cls, ev, anchorEl);
+  }
+
+  function showAxis(ev, anchorEl, ax) {
+    var details = ax.clauseDetails || ax.clauses.map(function (c, i) {
+      return { key: String.fromCharCode(97 + i), label: c, detail: '', weight: null };
+    });
+    var list = details.map(function (cl) {
+      var wt = cl.weight != null ? ' <span class="wt">(' + cl.weight + '%)</span>' : '';
+      var det = cl.detail ? (' — ' + esc(cl.detail)) : '';
+      return '<div class="tip-clause"><span class="ck">(' + esc(cl.key) + ')</span><span><strong>' +
+        esc(cl.label) + '</strong>' + wt + det + '</span></div>';
+    }).join('');
+    var html =
+      '<div class="tip-head">' +
+        '<span class="tip-title">' + esc(ax.id) + ' ' + esc(ax.name) + '</span>' +
+        '<span class="tip-pct wt">click to sort</span>' +
+      '</div>' +
+      '<div class="tip-sub">' + esc(ax.blurb) + '</div>' +
+      '<div class="tip-clauses">' + list + '</div>' +
+      '<div class="tip-foot">Clauses score 0, ½(route) or 1; axis % is their weighted mean.</div>';
+    open(html, '', ev, anchorEl);
+  }
+
+  function showAvg(ev, anchorEl, count) {
+    var html =
+      '<div class="tip-head">' +
+        '<span class="tip-title">Project average</span>' +
+        '<span class="tip-pct wt">click to sort</span>' +
+      '</div>' +
+      '<div class="tip-sub">' + count + ' surveyed protocols</div>' +
+      '<div class="tip-foot">Unweighted mean across all axes. Click to cycle highest → lowest → grouped by family.</div>';
+    open(html, '', ev, anchorEl);
+  }
+
+  window.addEventListener('scroll', hide, { passive: true });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+
+  return { showScore: showScore, showAxis: showAxis, showAvg: showAvg, move: place, hide: hide };
+})();
+</script>

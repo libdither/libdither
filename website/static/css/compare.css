@@ -501,6 +501,19 @@ tr.picked td.name {
 table.matrix td.cell {
   background: rgba(var(--fill), calc(var(--f) * 0.0022));
   min-width: 78px;
+  cursor: help;
+  transition: box-shadow 100ms ease;
+}
+
+table.matrix td.cell:hover,
+table.matrix td.cell:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  outline: none;
+}
+
+table.matrix td.cell.ahead:hover,
+table.matrix td.cell.ahead:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--ahead);
 }
 
 table.matrix td.cell .p {
@@ -794,8 +807,17 @@ table.approach thead th {
   grid-template-columns: 185px minmax(0, 1fr) 235px;
   gap: 16px;
   align-items: center;
-  padding: 8px 0;
+  padding: 8px 6px;
+  margin: 0 -6px;
   border-bottom: 1px solid var(--rule);
+  cursor: help;
+  transition: background 100ms ease;
+}
+
+.bell:hover,
+.bell:focus-visible {
+  background: rgba(var(--fill), 0.05);
+  outline: none;
 }
 
 .bell .ax {
@@ -1038,6 +1060,147 @@ table.approach thead th {
 .writeup td:nth-child(3) {
   min-width: 140px;
   max-width: 230px;
+}
+
+/* ========== WARM TUFTE GRADING POPUP ========== */
+.score-tip {
+  display: none;
+  position: fixed;
+  z-index: 80;
+  width: max-content;
+  max-width: min(370px, calc(100vw - 24px));
+  padding: 10px 13px 11px;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--link-ul);
+  border-top: 2.5px solid var(--accent);
+  border-radius: 2px;
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.16);
+  font-size: 13.5px;
+  line-height: 1.44;
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .score-tip {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .score-tip {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+  }
+}
+
+.score-tip.show {
+  display: block;
+}
+
+.score-tip.ahead {
+  border-top-color: var(--ahead);
+}
+
+.score-tip.theory {
+  border-top-style: dashed;
+}
+
+.score-tip .tip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 2px;
+}
+
+.score-tip .tip-title {
+  font-weight: 600;
+  color: var(--fg);
+  font-size: 14px;
+}
+
+.score-tip .tip-pct {
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 600;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.score-tip .tip-ahead {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 0 5px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ahead);
+  border: 1px solid var(--ahead);
+  border-radius: 2px;
+  vertical-align: 1px;
+}
+
+.score-tip .tip-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 7px;
+}
+
+.score-tip .tip-clauses {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.score-tip .tip-clause {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.score-tip .tip-clause .cd {
+  flex: none;
+  margin-right: 0;
+  vertical-align: 0;
+  transform: translateY(-0.5px);
+}
+
+.score-tip .tip-clause .ck {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 12px;
+  flex: none;
+}
+
+.score-tip .tip-clause .wt {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.score-tip .tip-clause .verdict {
+  font-weight: 600;
+}
+
+.score-tip .tip-clause .verdict.met { color: var(--met); }
+.score-tip .tip-clause .verdict.half { color: var(--half); }
+.score-tip .tip-clause .verdict.no,
+.score-tip .tip-clause .verdict.na { color: var(--muted); font-weight: 400; }
+
+.score-tip .tip-why {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-style: italic;
+  line-height: 1.42;
+}
+
+.score-tip .tip-foot {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 12px;
 }
 
 /* Footer (matches home.css) */

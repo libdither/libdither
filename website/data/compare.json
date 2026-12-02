@@ -14,6 +14,26 @@
         "latency/bandwidth-aware routing & placement",
         "low-round-trip lookup",
         "capacity scales with users"
+      ],
+      "clauseDetails": [
+        {
+          "key": "a",
+          "label": "latency/bandwidth-aware routing & placement",
+          "detail": "routes and placement follow real network topology, not random hops",
+          "weight": 35
+        },
+        {
+          "key": "b",
+          "label": "low-round-trip lookup",
+          "detail": "finding content or peers avoids slow iterative global DHT walks",
+          "weight": 35
+        },
+        {
+          "key": "c",
+          "label": "capacity scales with users",
+          "detail": "more participants add bandwidth/storage capacity rather than a central server bill",
+          "weight": 30
+        }
       ]
     },
     {
@@ -24,6 +44,26 @@
         "hides who talks to whom",
         "hides what you fetch or look up",
         "tunable dial per app or trust boundary"
+      ],
+      "clauseDetails": [
+        {
+          "key": "a",
+          "label": "hides who talks to whom",
+          "detail": "outsiders and relays cannot link sender and receiver",
+          "weight": 35
+        },
+        {
+          "key": "b",
+          "label": "hides what you fetch or look up",
+          "detail": "queries and content requests aren't broadcast in the clear",
+          "weight": 35
+        },
+        {
+          "key": "c",
+          "label": "tunable dial per app or trust boundary",
+          "detail": "apps and trusted local clusters can trade anonymity for speed instead of one fixed setting",
+          "weight": 30
+        }
       ]
     },
     {
@@ -34,6 +74,26 @@
         "general mutable apps with live updates",
         "async offline reachability",
         "light devices hold only their share"
+      ],
+      "clauseDetails": [
+        {
+          "key": "a",
+          "label": "general mutable apps with live updates",
+          "detail": "arbitrary interactive apps with shared mutable state and live fan-out, not files-only or one silo",
+          "weight": 40
+        },
+        {
+          "key": "b",
+          "label": "async offline reachability",
+          "detail": "data and messages stay reachable when owners sleep, without overlapping uptime",
+          "weight": 30
+        },
+        {
+          "key": "c",
+          "label": "light devices hold only their share",
+          "detail": "phones don't carry the entire community or network archive",
+          "weight": 30
+        }
       ]
     },
     {
@@ -44,6 +104,26 @@
         "static content checks itself",
         "mutable state & history verify locally",
         "untrusted code & delegated work are verifiable"
+      ],
+      "clauseDetails": [
+        {
+          "key": "a",
+          "label": "static content checks itself",
+          "detail": "fetched blobs verify cryptographically against their hash",
+          "weight": 35
+        },
+        {
+          "key": "b",
+          "label": "mutable state & history verify locally",
+          "detail": "readers verify state transitions, authorship, and ordering without trusting a replica or server",
+          "weight": 35
+        },
+        {
+          "key": "c",
+          "label": "untrusted code & delegated work are verifiable",
+          "detail": "running third-party code or offloading compute/indexing is sandboxed, proved, or challengeable",
+          "weight": 30
+        }
       ]
     },
     {
@@ -55,6 +135,32 @@
         "local-first mutualism",
         "gradual, reversible merging",
         "bridging / transition ramp"
+      ],
+      "clauseDetails": [
+        {
+          "key": "a",
+          "label": "in-protocol mutual resource pressure",
+          "detail": "routing, storage, and compute are driven by built-in reciprocity or economic incentives rather than pure altruism or outside subsidies, including for light devices",
+          "weight": 35
+        },
+        {
+          "key": "b",
+          "label": "local-first mutualism",
+          "detail": "a small group operates usefully while adversarial to the outside, with no global consensus or registry",
+          "weight": 25
+        },
+        {
+          "key": "c",
+          "label": "gradual, reversible merging",
+          "detail": "separate clusters couple and merge into larger networks as mutual surplus grows, without a flag day",
+          "weight": 25
+        },
+        {
+          "key": "d",
+          "label": "bridging / transition ramp",
+          "detail": "can interoperate with or wrap existing protocols/platforms so adoption is incremental",
+          "weight": 15
+        }
       ]
     },
     {
@@ -66,6 +172,32 @@
         "Sybil & concentration resistance",
         "collective moderation & governance",
         "cheap exit & survivable forks"
+      ],
+      "clauseDetails": [
+        {
+          "key": "a",
+          "label": "no structural chokepoint",
+          "detail": "no central directory authority, DNS root, or required hosted landlord can censor or pull the plug",
+          "weight": 30
+        },
+        {
+          "key": "b",
+          "label": "Sybil & concentration resistance",
+          "detail": "fake identities don't multiply influence, and wealth or hub centrality can't become an uncontestable monopoly",
+          "weight": 30
+        },
+        {
+          "key": "c",
+          "label": "collective moderation & governance",
+          "detail": "communities moderate and change rules without a single owner/mod-king",
+          "weight": 20
+        },
+        {
+          "key": "d",
+          "label": "cheap exit & survivable forks",
+          "detail": "portable data, identity, and group state cap what any hub or moderator can extract",
+          "weight": 20
+        }
       ]
     }
   ],
