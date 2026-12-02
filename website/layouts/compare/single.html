@@ -46,7 +46,7 @@
       {{- $hi := $thPct -}}
       {{- if lt $thPct $v }}{{ $lo = $thPct }}{{ $hi = $v }}{{ end -}}
       {{- $w := sub $hi $lo -}}
-      <div class="bell" tabindex="0" data-bell-ax="{{ $ax.id }}">
+      <div class="bell" tabindex="0" data-bell-ax="{{ $ax.id }}" title="{{ $ps.tip }}">
         <div class="ax">{{ $ax.name }}<small>{{ $ax.blurb }}</small></div>
         <div class="bt">
           <div class="base"></div>
@@ -119,6 +119,7 @@
   document.querySelectorAll('[data-bell-ax]').forEach(function (row) {
     var ax = axById[row.dataset.bellAx];
     if (!ax) return;
+    row.removeAttribute('title');
     var ps = D.proj.scores[ax.id];
     var th = D.dither.theory[ax.id];
     var td = D.dither.today[ax.id];

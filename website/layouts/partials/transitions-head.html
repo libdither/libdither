@@ -1,5 +1,32 @@
+  {{- if not .IsHome }}
+  <link rel="prefetch" href="/">
+  {{- end }}
+  {{- if ne .Section "docs" }}
+  <link rel="prefetch" href="/docs/dither.html">
+  {{- end }}
+  {{- if ne .Section "compare" }}
+  <link rel="prefetch" href="/compare/">
+  {{- end }}
+  <script type="speculationrules">
+    {
+      "prerender": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/papers/*" } },
+              { "not": { "href_matches": "/learner-theory/*" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
   <script>
     (function () {
+      /* Optional entrance fallback for browsers without cross-document View Transitions. */
+      if ('onpagereveal' in window) return;
       var html = document.documentElement;
       function kindOf(urlStr) {
         try {
@@ -9,41 +36,7 @@
           return 'home';
         } catch (e) { return 'home'; }
       }
-      function pairType(fromK, toK) {
-        if (fromK === toK) {
-          if (fromK === 'docs') return 'docs-to-docs';
-          if (fromK === 'compare') return 'compare-to-compare';
-          return 'same';
-        }
-        if (toK === 'docs') return 'site-to-docs';
-        if (fromK === 'docs') return 'docs-to-site';
-        if (toK === 'compare') return 'site-to-compare';
-        return 'compare-to-site';
-      }
       var curKind = html.dataset.pageKind || kindOf(location.href);
-      var handledByVT = false;
-
-      if ('onpageswap' in window) {
-        window.addEventListener('pageswap', function (e) {
-          if (!e.viewTransition || !e.activation || !e.activation.entry) return;
-          var toK = kindOf(e.activation.entry.url);
-          html.dataset.vt = pairType(curKind, toK);
-          e.viewTransition.finished.finally(function () { delete html.dataset.vt; });
-        });
-      }
-      if ('onpagereveal' in window) {
-        window.addEventListener('pagereveal', function (e) {
-          if (!e.viewTransition) return;
-          handledByVT = true;
-          var fromUrl = (window.navigation && navigation.activation && navigation.activation.from)
-            ? navigation.activation.from.url : document.referrer;
-          var fromK = fromUrl ? kindOf(fromUrl) : curKind;
-          html.dataset.vt = pairType(fromK, curKind);
-          e.viewTransition.finished.finally(function () { delete html.dataset.vt; });
-        });
-      }
-
-      /* Fallback entrance for browsers without cross-document View Transitions */
       try {
         var raw = sessionStorage.getItem('dither-vt');
         if (raw) {
@@ -52,14 +45,12 @@
           if (rec && (Date.now() - rec.at) < 2500 && rec.from !== curKind) {
             var fbClass = curKind === 'docs' ? 'vt-fb-docs' : 'vt-fb-page';
             window.addEventListener('DOMContentLoaded', function () {
-              if (handledByVT) return;
               html.classList.add(fbClass);
-              setTimeout(function () { html.classList.remove(fbClass); }, 520);
+              setTimeout(function () { html.classList.remove(fbClass); }, 500);
             });
           }
         }
       } catch (e) {}
-
       document.addEventListener('click', function (e) {
         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;

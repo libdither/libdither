@@ -1,14 +1,14 @@
   <nav class="top">
     <div class="nav-left">
       {{- if eq .Section "docs" }}
-      <button type="button" class="nav-menu-btn" id="docs-menu-btn" aria-label="Open chapters menu" aria-controls="docs-sidebar" aria-expanded="false">
+      <label for="docs-drawer-toggle" class="nav-menu-btn" id="docs-menu-btn" role="button" tabindex="0" aria-label="Open chapters menu" aria-controls="docs-sidebar">
         <svg viewBox="0 0 18 14" width="16" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
           <line x1="1" y1="2" x2="17" y2="2"/>
           <line x1="1" y1="7" x2="17" y2="7"/>
           <line x1="1" y1="12" x2="17" y2="12"/>
         </svg>
         <span class="menu-label">Chapters</span>
-      </button>
+      </label>
       {{- end }}
       <a class="brand" href="/">
         <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

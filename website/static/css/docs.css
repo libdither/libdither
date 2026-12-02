@@ -90,9 +90,18 @@ body.docs-page {
   overflow-x: clip;
 }
 
-body.docs-drawer-open,
+body.docs-page:has(#docs-drawer-toggle:checked),
 body.docs-search-open {
   overflow: hidden;
+}
+
+.drawer-toggle {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  margin: 0;
 }
 
 /* Sticky full-width top bar matching / and /compare/ */
@@ -301,7 +310,9 @@ aside.toc-left {
 }
 
 .drawer-close {
-  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: none;
   border: 1px solid var(--rule);
   border-radius: 2px;
@@ -311,6 +322,7 @@ aside.toc-left {
   line-height: 1;
   color: var(--muted);
   cursor: pointer;
+  user-select: none;
 }
 
 .drawer-close:hover {
@@ -446,11 +458,13 @@ aside.toc-left {
   z-index: 70;
   background: var(--backdrop);
   opacity: 0;
+  pointer-events: none;
   transition: opacity 220ms ease;
 }
 
-.docs-backdrop.open {
+#docs-drawer-toggle:checked ~ .docs-backdrop {
   opacity: 1;
+  pointer-events: auto;
 }
 
 /* Center reading column */
@@ -1120,8 +1134,13 @@ aside.toc-right {
     transform: translateX(-104%);
     transition: transform 280ms var(--ease-out);
   }
-  aside.toc-left.open {
+  #docs-drawer-toggle:checked ~ .docs-shell aside.toc-left {
     transform: translateX(0);
+  }
+  .doc-body > table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .drawer-head {
     display: flex;
