@@ -1,16 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page-kind="home">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dither</title>
   <meta name="description" content="An open-source toolbox and research program for privacy-respecting decentralized applications.">
-{{ partial "theme-head.html" . }}  <link rel="stylesheet" href="/css/home.css">
+{{ partial "theme-head.html" . }}{{ partial "transitions-head.html" . }}  <link rel="stylesheet" href="/css/transitions.css">
+  <link rel="stylesheet" href="/css/home.css">
 </head>
 <body>
 <div class="page">
 {{ partial "nav.html" . }}
-  <article>
+  <article class="page-main">
     {{ .Content }}
   </article>
 

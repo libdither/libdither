@@ -19,9 +19,8 @@
             pkg-config
             eza
             fd
-            # docs: build research/ locally with `mdbook build research -d /tmp/docs`
-            mdbook
-            mdbook-katex
+            # docs & website: build with `./website/build.sh` inside `website/` devshell
+            nodejs
             (rust-bin.fromRustupToolchainFile ./rust-toolchain.toml)
           ];
 

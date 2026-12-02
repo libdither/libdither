@@ -1,0 +1,1 @@
+<h{{ .Level }} id="{{ .Anchor | safeURL }}">{{ .Text | safeHTML }}{{- if and (eq .Page.Section "docs") (ge .Level 2) (le .Level 4) }}<a class="anchor" href="#{{ .Anchor | safeURL }}" aria-label="Link to this section">#</a>{{- end }}</h{{ .Level }}>

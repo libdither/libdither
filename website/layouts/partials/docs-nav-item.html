@@ -1,0 +1,37 @@
+{{- $node := .node -}}
+{{- $current := .current -}}
+{{- $isActive := and $node.url (eq $node.url $current) -}}
+{{- $hasKids := gt (len $node.children) 0 -}}
+{{- if eq $node.depth 0 -}}
+  <li class="nav-sec{{ if $hasKids }} has-kids{{ end }}">
+    {{- if $node.url -}}
+      <a class="sec-link{{ if $node.ai }} ai{{ end }}{{ if $isActive }} active{{ end }}" href="{{ $node.url }}"{{ if $isActive }} aria-current="page"{{ end }}>{{ $node.title }}</a>
+    {{- else -}}
+      <span class="sec-label{{ if $node.ai }} ai{{ end }}">{{ $node.title }}</span>
+    {{- end -}}
+    {{- if $hasKids -}}
+      <ul class="ch-list">
+        {{- range $node.children -}}
+          {{ partial "docs-nav-item.html" (dict "node" . "current" $current) }}
+        {{- end -}}
+      </ul>
+    {{- end -}}
+  </li>
+{{- else -}}
+  <li class="ch-item{{ if $hasKids }} has-sub{{ end }}">
+    {{- if $node.url -}}
+      <a class="{{ if $node.ai }}ai{{ end }}{{ if $isActive }} active{{ end }}" href="{{ $node.url }}"{{ if $isActive }} aria-current="page"{{ end }}>{{ $node.title }}</a>
+    {{- else if $hasKids -}}
+      <span class="sub-label">{{ $node.title }}</span>
+    {{- else -}}
+      <span class="wip" aria-disabled="true">{{ $node.title }}</span>
+    {{- end -}}
+    {{- if $hasKids -}}
+      <ul class="sub-list">
+        {{- range $node.children -}}
+          {{ partial "docs-nav-item.html" (dict "node" . "current" $current) }}
+        {{- end -}}
+      </ul>
+    {{- end -}}
+  </li>
+{{- end -}}

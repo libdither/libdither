@@ -70,6 +70,12 @@ nav.top {
   font-size: 14.5px;
 }
 
+nav.top .nav-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
 nav.top .brand {
   display: inline-flex;
   align-items: center;

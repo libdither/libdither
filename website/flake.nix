@@ -12,8 +12,7 @@
 
 		buildInputs = with pkgs; [
 			hugo
-			mdbook
-			mdbook-katex
+			nodejs
 			lychee
 		];
 	in utils.lib.mkFlake {

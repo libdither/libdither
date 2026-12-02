@@ -1,0 +1,217 @@
+/* Cross-document View Transitions & progressive fallback across /, /docs/, /compare/ */
+@view-transition {
+  navigation: auto;
+}
+
+/* Shared named regions */
+nav.top .brand {
+  view-transition-name: site-brand;
+}
+
+nav.top .nav-right {
+  view-transition-name: site-nav-right;
+}
+
+.page-main,
+.doc-main {
+  view-transition-name: page-main;
+}
+
+.docs-page .pager {
+  view-transition-name: docs-pager;
+}
+
+@media (min-width: 901px) {
+  .docs-page aside.toc-left {
+    view-transition-name: docs-sidebar;
+  }
+}
+
+@media (min-width: 1181px) {
+  .docs-page aside.toc-right {
+    view-transition-name: docs-rail;
+  }
+}
+
+@media (min-width: 981px) {
+  .radar-box {
+    view-transition-name: compare-radar;
+  }
+}
+
+/* Keyframes */
+@keyframes vt-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes vt-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes vt-rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes vt-rise-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes vt-from-left {
+  from { opacity: 0; transform: translateX(-100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes vt-to-left {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(-100%); }
+}
+@keyframes vt-from-right {
+  from { opacity: 0; transform: translateX(48px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes vt-to-right {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(48px); }
+}
+@keyframes vt-from-bottom {
+  from { opacity: 0; transform: translateY(34px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes vt-to-bottom {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(30px); }
+}
+
+/* Smooth header geometry morph across /, /docs/, /compare/ */
+::view-transition-group(site-brand),
+::view-transition-group(site-nav-right) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-group(root) {
+  animation-duration: 240ms;
+}
+
+/* 1. Home or Compare -> Docs: sidebar from left, rail from right, pager from bottom */
+:root[data-vt="site-to-docs"]::view-transition-new(docs-sidebar) {
+  animation: vt-from-left 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+:root[data-vt="site-to-docs"]::view-transition-new(docs-rail) {
+  animation: vt-from-right 380ms cubic-bezier(0.22, 1, 0.36, 1) 45ms both;
+}
+:root[data-vt="site-to-docs"]::view-transition-new(docs-pager) {
+  animation: vt-from-bottom 360ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+}
+:root[data-vt="site-to-docs"]::view-transition-old(page-main) {
+  animation: vt-rise-out 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+:root[data-vt="site-to-docs"]::view-transition-new(page-main) {
+  animation: vt-rise-in 320ms cubic-bezier(0.22, 1, 0.36, 1) 35ms both;
+}
+:root[data-vt="site-to-docs"]::view-transition-old(compare-radar) {
+  animation: vt-to-right 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 2. Docs -> Home or Compare: reverse glides out cleanly */
+:root[data-vt="docs-to-site"]::view-transition-old(docs-sidebar) {
+  animation: vt-to-left 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+:root[data-vt="docs-to-site"]::view-transition-old(docs-rail) {
+  animation: vt-to-right 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+:root[data-vt="docs-to-site"]::view-transition-old(docs-pager) {
+  animation: vt-to-bottom 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+:root[data-vt="docs-to-site"]::view-transition-old(page-main) {
+  animation: vt-fade-out 180ms ease both;
+}
+:root[data-vt="docs-to-site"]::view-transition-new(page-main) {
+  animation: vt-rise-in 300ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+}
+:root[data-vt="docs-to-site"]::view-transition-new(compare-radar) {
+  animation: vt-from-right 340ms cubic-bezier(0.22, 1, 0.36, 1) 50ms both;
+}
+
+/* 3. Docs chapter -> Docs chapter: pin chrome, swiftly crossfade article only */
+:root[data-vt="docs-to-docs"]::view-transition-group(docs-sidebar),
+:root[data-vt="docs-to-docs"]::view-transition-group(docs-rail),
+:root[data-vt="docs-to-docs"]::view-transition-group(docs-pager) {
+  animation-duration: 140ms;
+}
+:root[data-vt="docs-to-docs"]::view-transition-old(page-main) {
+  animation: vt-fade-out 140ms ease both;
+}
+:root[data-vt="docs-to-docs"]::view-transition-new(page-main) {
+  animation: vt-rise-in 200ms cubic-bezier(0.22, 1, 0.36, 1) 30ms both;
+}
+
+/* 4. Home <-> Compare: smooth crossfade + radar glides gently from right */
+:root[data-vt="site-to-compare"]::view-transition-old(page-main),
+:root[data-vt="compare-to-site"]::view-transition-old(page-main) {
+  animation: vt-rise-out 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+:root[data-vt="site-to-compare"]::view-transition-new(page-main),
+:root[data-vt="compare-to-site"]::view-transition-new(page-main) {
+  animation: vt-rise-in 280ms cubic-bezier(0.22, 1, 0.36, 1) 30ms both;
+}
+:root[data-vt="site-to-compare"]::view-transition-new(compare-radar) {
+  animation: vt-from-right 340ms cubic-bezier(0.22, 1, 0.36, 1) 45ms both;
+}
+:root[data-vt="compare-to-site"]::view-transition-old(compare-radar) {
+  animation: vt-to-right 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 5. Compare <-> Compare protocol page */
+:root[data-vt="compare-to-compare"]::view-transition-old(page-main) {
+  animation: vt-fade-out 140ms ease both;
+}
+:root[data-vt="compare-to-compare"]::view-transition-new(page-main) {
+  animation: vt-rise-in 210ms cubic-bezier(0.22, 1, 0.36, 1) 25ms both;
+}
+:root[data-vt="compare-to-compare"]::view-transition-old(compare-radar) {
+  animation: vt-to-right 180ms ease both;
+}
+:root[data-vt="compare-to-compare"]::view-transition-new(compare-radar) {
+  animation: vt-from-right 280ms cubic-bezier(0.22, 1, 0.36, 1) 35ms both;
+}
+
+/* Progressive fallback (Firefox & non-VT browsers) */
+@media (min-width: 901px) {
+  html.vt-fb-docs aside.toc-left {
+    animation: vt-from-left 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@media (min-width: 1181px) {
+  html.vt-fb-docs aside.toc-right {
+    animation: vt-from-right 380ms cubic-bezier(0.22, 1, 0.36, 1) 45ms both;
+  }
+}
+html.vt-fb-docs .pager {
+  animation: vt-from-bottom 360ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+}
+html.vt-fb-docs .doc-main,
+html.vt-fb-page .page-main {
+  animation: vt-rise-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (min-width: 981px) {
+  html.vt-fb-page .radar-box {
+    animation: vt-from-right 340ms cubic-bezier(0.22, 1, 0.36, 1) 45ms both;
+  }
+}
+
+/* Respect reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  html.vt-fb-docs aside.toc-left,
+  html.vt-fb-docs aside.toc-right,
+  html.vt-fb-docs .pager,
+  html.vt-fb-docs .doc-main,
+  html.vt-fb-page .page-main,
+  html.vt-fb-page .radar-box {
+    animation: none !important;
+  }
+}

@@ -1,4 +1,4 @@
-{{- if or .Page.IsHome (eq .Page.Section "compare") -}}
+{{- if or .Page.IsHome (eq .Page.Section "compare") (eq .Page.Section "docs") -}}
 <a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
 {{- else -}}
   {{- $destination := .Destination -}}

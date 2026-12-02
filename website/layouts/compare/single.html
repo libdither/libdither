@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page-kind="compare">
 {{- $data := .Site.Data.compare -}}
 {{- $slug := .Params.projectSlug -}}
 {{- $proj := index (where $data.projects "slug" $slug) 0 -}}
@@ -8,11 +8,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ $proj.name }} vs Dither · Dither</title>
   <meta name="description" content="Head-to-head comparison of {{ $proj.name }} and Dither across {{ len $data.axes }} decentralized protocol axes.">
-{{ partial "theme-head.html" . }}  <link rel="stylesheet" href="/css/compare.css">
+{{ partial "theme-head.html" . }}{{ partial "transitions-head.html" . }}  <link rel="stylesheet" href="/css/transitions.css">
+  <link rel="stylesheet" href="/css/compare.css">
 </head>
 <body>
 <div class="page versus-page">
 {{ partial "nav.html" . }}
+  <main class="page-main">
   <div class="crumb"><a href="/compare/">&larr; All protocols (matrix &amp; radar)</a></div>
 
   <nav class="tabs" aria-label="Compare another protocol">
@@ -103,6 +105,7 @@
   <section class="writeup">
     {{ .Content }}
   </section>
+  </main>
 
 {{ partial "footer.html" . }}</div>
 {{ partial "score-tip.html" . }}<script id="versus-tip-data" type="application/json">{{ dict "axes" $data.axes "proj" $proj "dither" $data.dither | jsonify | safeJS }}</script>
