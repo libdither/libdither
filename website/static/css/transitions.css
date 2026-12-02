@@ -1,15 +1,101 @@
-/* Pure-CSS cross-document View Transitions across /, /docs/, /compare/ (zero JS required) */
+/* Pure-CSS cross-document View Transitions & top-bar micro-animations across /, /docs/, /compare/ */
 @view-transition {
   navigation: auto;
 }
 
-/* Shared named regions */
+/* ====== Top status bar indicators (shared across /, /compare/, /docs/) ====== */
+nav.top .links a {
+  position: relative;
+  padding-bottom: 2px;
+  transition: color 180ms ease;
+}
+
+.nav-indicator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  background: var(--fg);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.theme-toggle {
+  position: relative;
+}
+
+.theme-toggle button {
+  transition: color 180ms ease;
+}
+
+.theme-toggle.has-ind button[aria-pressed="true"] {
+  border-bottom-color: transparent !important;
+}
+
+.theme-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--fg);
+  border-radius: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 140ms ease,
+    background-color 220ms ease;
+}
+
+.theme-indicator.ready {
+  opacity: 1;
+}
+
+/* Smooth color crossfade only while actively switching Light / Dark / System */
+html.theme-animating body,
+html.theme-animating .docs-header,
+html.theme-animating aside.toc-left,
+html.theme-animating .doc-body blockquote,
+html.theme-animating .doc-body pre,
+html.theme-animating .search-trigger,
+html.theme-animating .card,
+html.theme-animating .approach-box {
+  transition:
+    background-color 240ms ease,
+    color 240ms ease,
+    border-color 240ms ease;
+}
+
+/* ====== Named View Transition regions ====== */
+/* Every top-bar item glides individually across /, /compare/, /docs/ */
 nav.top .brand {
   view-transition-name: site-brand;
 }
 
-nav.top .nav-right {
-  view-transition-name: site-nav-right;
+nav.top .search-trigger {
+  view-transition-name: site-search;
+}
+
+nav.top a[data-nav-item="docs"] {
+  view-transition-name: nav-docs;
+}
+
+nav.top a[data-nav-item="compare"] {
+  view-transition-name: nav-compare;
+}
+
+nav.top a[data-nav-item="github"] {
+  view-transition-name: nav-github;
+}
+
+nav.top .theme-toggle {
+  view-transition-name: nav-theme;
+}
+
+nav.top .nav-indicator {
+  view-transition-name: nav-indicator;
 }
 
 .page-main,
@@ -39,18 +125,14 @@ nav.top .nav-right {
   }
 }
 
-/* Keyframes */
-@keyframes vt-fade-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
+/* ====== Keyframes ====== */
 @keyframes vt-rise-in {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes vt-rise-out {
   from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 0; transform: translateY(-8px); }
 }
 @keyframes vt-from-left {
   from { opacity: 0; transform: translateX(-100%); }
@@ -76,104 +158,164 @@ nav.top .nav-right {
   from { opacity: 1; transform: translateY(0); }
   to { opacity: 0; transform: translateY(30px); }
 }
+@keyframes vt-search-in {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes vt-search-out {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(-14px); }
+}
+@keyframes vt-ind-in {
+  from { opacity: 0; transform: scaleX(0); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+@keyframes vt-ind-out {
+  from { opacity: 1; transform: scaleX(1); }
+  to { opacity: 0; transform: scaleX(0); }
+}
 
-/* Keep brand & top nav crisp (no text stretching) while gliding across /, /compare/, /docs/ */
+/* ====== Top status bar transitions (always crisp, never stretched, above panels) ====== */
 ::view-transition-group(site-brand),
-::view-transition-group(site-nav-right) {
-  animation-duration: 280ms;
+::view-transition-group(site-search),
+::view-transition-group(nav-docs),
+::view-transition-group(nav-compare),
+::view-transition-group(nav-github),
+::view-transition-group(nav-theme),
+::view-transition-group(nav-indicator) {
+  z-index: 20;
+  animation-duration: 320ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 ::view-transition-old(site-brand),
 ::view-transition-new(site-brand),
-::view-transition-old(site-nav-right),
-::view-transition-new(site-nav-right) {
+::view-transition-old(nav-docs),
+::view-transition-new(nav-docs),
+::view-transition-old(nav-compare),
+::view-transition-new(nav-compare),
+::view-transition-old(nav-github),
+::view-transition-new(nav-github),
+::view-transition-old(nav-theme),
+::view-transition-new(nav-theme) {
   height: 100%;
   width: auto;
 }
 
+/* Search pill glides smoothly in/out beside Dither when entering/leaving Docs */
+::view-transition-old(site-search):only-child {
+  animation: vt-search-out 150ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(site-search):only-child {
+  animation: vt-search-in 280ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+/* Active underline indicator: glides between Docs <-> Comparisons automatically,
+ * and scales cleanly in/out when navigating to/from Home */
+::view-transition-old(nav-indicator):only-child {
+  animation: vt-ind-out 150ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(nav-indicator):only-child {
+  animation: vt-ind-in 260ms cubic-bezier(0.22, 1, 0.36, 1) 145ms both;
+}
+
 ::view-transition-group(root) {
-  animation-duration: 220ms;
+  animation-duration: 240ms;
 }
 
-/* Pure-CSS directional entrances & exits via :only-child (works with zero JS):
- * - Entering /docs/ from / or /compare/: sidebar from left, rail from right, pager from bottom.
- * - Leaving /docs/ to / or /compare/: reverse glides out cleanly.
- * - Moving between /docs/ chapters: regions exist on both pages, so :only-child does NOT match
- *   and the chrome stays pinned in place!
- * - Entering/leaving /compare/: radar glides smoothly from/to the right. */
-::view-transition-new(docs-sidebar):only-child {
-  animation: vt-from-left 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-::view-transition-old(docs-sidebar):only-child {
-  animation: vt-to-left 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-::view-transition-new(docs-rail):only-child {
-  animation: vt-from-right 360ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
-}
-::view-transition-old(docs-rail):only-child {
-  animation: vt-to-right 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-::view-transition-new(docs-pager):only-child {
-  animation: vt-from-bottom 340ms cubic-bezier(0.22, 1, 0.36, 1) 65ms both;
-}
-::view-transition-old(docs-pager):only-child {
-  animation: vt-to-bottom 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-::view-transition-new(compare-radar):only-child {
-  animation: vt-from-right 320ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
-}
-::view-transition-old(compare-radar):only-child {
-  animation: vt-to-right 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Pinned chrome speed when staying within /docs/ */
+/* ====== Staged OUT-AND-IN choreography (100% pure CSS via :only-child) ======
+ * Phase 1 — OUT (0 -> 180ms, snappy ease-in): outgoing chrome & prose clear the stage.
+ * Phase 2 — IN  (155 -> 480ms, lush ease-out): incoming panels glide cleanly from their edges.
+ * Moving between /docs/ chapters: sidebar/rail/pager exist on both pages, so :only-child
+ * does NOT match and they stay rock-solid pinned in place. */
 ::view-transition-group(docs-sidebar),
 ::view-transition-group(docs-rail),
-::view-transition-group(docs-pager) {
+::view-transition-group(docs-pager),
+::view-transition-group(compare-radar) {
+  z-index: 10;
   animation-duration: 140ms;
 }
 
-/* Main content crossfade + subtle rise across all views */
-::view-transition-old(page-main) {
-  animation: vt-rise-out 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+::view-transition-old(docs-sidebar):only-child {
+  animation: vt-to-left 180ms cubic-bezier(0.4, 0, 1, 1) both;
 }
-::view-transition-new(page-main) {
-  animation: vt-rise-in 260ms cubic-bezier(0.22, 1, 0.36, 1) 25ms both;
+::view-transition-new(docs-sidebar):only-child {
+  animation: vt-from-left 340ms cubic-bezier(0.22, 1, 0.36, 1) 155ms both;
 }
 
-/* Progressive JS fallback for browsers without cross-document View Transitions (e.g. Firefox) */
+::view-transition-old(docs-rail):only-child {
+  animation: vt-to-right 175ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(docs-rail):only-child {
+  animation: vt-from-right 340ms cubic-bezier(0.22, 1, 0.36, 1) 185ms both;
+}
+
+::view-transition-old(docs-pager):only-child {
+  animation: vt-to-bottom 165ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(docs-pager):only-child {
+  animation: vt-from-bottom 320ms cubic-bezier(0.22, 1, 0.36, 1) 210ms both;
+}
+
+::view-transition-old(compare-radar):only-child {
+  animation: vt-to-right 175ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(compare-radar):only-child {
+  animation: vt-from-right 340ms cubic-bezier(0.22, 1, 0.36, 1) 190ms both;
+}
+
+/* Main content: crisp out-and-in (old recedes cleanly before new rises in) */
+::view-transition-group(page-main) {
+  z-index: 1;
+}
+::view-transition-old(page-main) {
+  animation: vt-rise-out 150ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(page-main) {
+  animation: vt-rise-in 270ms cubic-bezier(0.22, 1, 0.36, 1) 145ms both;
+}
+
+/* ====== Progressive JS fallback for browsers without cross-document View Transitions ====== */
 @media (min-width: 901px) {
   html.vt-fb-docs aside.toc-left {
-    animation: vt-from-left 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: vt-from-left 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 @media (min-width: 1181px) {
   html.vt-fb-docs aside.toc-right {
-    animation: vt-from-right 360ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+    animation: vt-from-right 340ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
   }
 }
 html.vt-fb-docs .pager {
-  animation: vt-from-bottom 340ms cubic-bezier(0.22, 1, 0.36, 1) 65ms both;
+  animation: vt-from-bottom 320ms cubic-bezier(0.22, 1, 0.36, 1) 65ms both;
 }
 html.vt-fb-docs .doc-main,
 html.vt-fb-page .page-main {
-  animation: vt-rise-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: vt-rise-in 270ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @media (min-width: 981px) {
   html.vt-fb-page .radar-box {
-    animation: vt-from-right 320ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+    animation: vt-from-right 340ms cubic-bezier(0.22, 1, 0.36, 1) 45ms both;
   }
 }
 
-/* Respect reduced motion everywhere */
+/* ====== Respect reduced motion everywhere ====== */
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+  }
+  .theme-indicator,
+  html.theme-animating body,
+  html.theme-animating .docs-header,
+  html.theme-animating aside.toc-left,
+  html.theme-animating .doc-body blockquote,
+  html.theme-animating .doc-body pre,
+  html.theme-animating .search-trigger,
+  html.theme-animating .card,
+  html.theme-animating .approach-box {
+    transition: none !important;
   }
   html.vt-fb-docs aside.toc-left,
   html.vt-fb-docs aside.toc-right,
