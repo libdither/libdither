@@ -216,21 +216,19 @@ button {
 }
 
 .lede {
-  max-width: 720px;
+  max-width: 840px;
+  font-size: 15.5px;
+  line-height: 1.5;
   color: var(--fg);
-  margin: 0 0 22px;
+  margin: 0 0 18px;
 }
 
 .lede p {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
 }
 
 .lede p:last-child {
   margin-bottom: 0;
-}
-
-.lede em {
-  color: var(--muted);
 }
 
 .muted {
