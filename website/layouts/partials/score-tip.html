@@ -125,7 +125,7 @@ window.DitherScoreTip = (function () {
     open(html, '', ev, anchorEl);
   }
 
-  window.addEventListener('scroll', hide, { passive: true });
+  window.addEventListener('scroll', hide, { passive: true, capture: true });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
 
   return { showScore: showScore, showAxis: showAxis, showAvg: showAvg, move: place, hide: hide };
