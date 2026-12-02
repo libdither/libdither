@@ -4,7 +4,7 @@ projectSlug: "bittorrent"
 projectName: "BitTorrent"
 kind: "file sharing"
 status: "deployed, huge"
-weight: 1
+weight: 10
 ---
 
 ## What it is

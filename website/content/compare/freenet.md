@@ -4,7 +4,7 @@ projectSlug: "freenet"
 projectName: "Freenet"
 kind: "decentralized app platform"
 status: "live alpha, ~440 peers"
-weight: 4
+weight: 18
 ---
 
 ## What it is

@@ -4,7 +4,7 @@ projectSlug: "atproto"
 projectName: "AT Protocol"
 kind: "unbundled social servers"
 status: "tens of millions of accounts"
-weight: 6
+weight: 32
 ---
 
 ## What it is

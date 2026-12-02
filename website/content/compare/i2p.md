@@ -4,7 +4,7 @@ projectSlug: "i2p"
 projectName: "I2P"
 kind: "garlic routing"
 status: "deployed, small"
-weight: 3
+weight: 2
 ---
 
 ## What it is

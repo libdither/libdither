@@ -4,7 +4,7 @@ projectSlug: "quiet"
 projectName: "Quiet"
 kind: "serverless team chat"
 status: "ships desktop & Android"
-weight: 5
+weight: 26
 ---
 
 ## What it is

@@ -68,7 +68,7 @@ It (allegedly) shows that urban land markets (rent, height limits, sprawl) and c
 
 | Project | State | Entry points |
 | --- | --- | --- |
-| Prior-art comparisons | active notes | [BitTorrent, Tor, I2P, Freenet, Quiet, ATProto](/compare/) |
+| Prior-art comparisons | 39 protocols surveyed | [Interactive matrix & versus pages](/compare/) |
 | Anonymous routing | simulated | [spec](/docs/dither/02-routing.html), [whitepaper PDF](/papers/distance-based-routing-whitepaper.pdf), Rust simulator in `node/` |
 | Trail search | design notes | [Directional Trail Search](/docs/dither/directional-trail-search.html) |
 | Disp language | prototype | [repository](https://github.com/libdither/disp), [disp-lang.net](https://disp-lang.net) |
