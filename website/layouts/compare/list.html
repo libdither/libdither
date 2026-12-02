@@ -19,7 +19,8 @@
   <div class="top-grid">
     <div>
       <div class="tools">
-        <span class="hint">click an axis to sort · click a project to overlay on the radar (up to two) · click <em>vs →</em> for a head-to-head page</span>
+        <span class="hint">click any column header to sort · click a project to overlay on the radar (up to two) · click <em>vs →</em> for a head-to-head page</span>
+        <span class="sort-status" id="sort-status"></span>
       </div>
       <div class="wrap"><table class="matrix" id="matrix-table"></table></div>
       <div class="key">
@@ -92,11 +93,22 @@
   if (projects.some(function (p) { return p.slug === 'tor'; })) picks.push({ slug: 'tor', slot: 1 });
   if (!picks.length && projects.length) picks.push({ slug: projects[0].slug, slot: 0 });
   var sortId = null;
+  var sortDir = 'desc';
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
+  }
+
+  function sortIcon(id) {
+    var active = sortId === id;
+    var upCls = active && sortDir === 'asc' ? ' on' : '';
+    var dnCls = active && sortDir === 'desc' ? ' on' : '';
+    return '<svg class="sort-ic" viewBox="0 0 8 11" width="8" height="11" aria-hidden="true">' +
+      '<path class="up' + upCls + '" d="M4 1L7.2 4.5H0.8Z"/>' +
+      '<path class="dn' + dnCls + '" d="M4 10L0.8 6.5H7.2Z"/>' +
+      '</svg>';
   }
 
   function dotsHtml(ds) {
@@ -117,16 +129,25 @@
   function render() {
     var rows = projects.slice();
     if (sortId) {
+      var mul = sortDir === 'asc' ? -1 : 1;
       rows.sort(function (a, b) {
-        return sortId === 'avg' ? b.avg - a.avg : b.scores[sortId].pct - a.scores[sortId].pct;
+        var diff = sortId === 'avg' ? (b.avg - a.avg) : (b.scores[sortId].pct - a.scores[sortId].pct);
+        if (diff !== 0) return diff * mul;
+        return b.avg - a.avg;
       });
     }
 
-    var head = '<thead><tr><th class="name' + (sortId === 'avg' ? ' on' : '') + '">' +
-      '<button type="button" data-sort="avg">Project <span class="id">by average</span></button></th>' +
+    var avgAria = sortId === 'avg' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none';
+    var head = '<thead><tr><th class="name' + (sortId === 'avg' ? ' on' : '') + '" aria-sort="' + avgAria + '">' +
+      '<button type="button" class="th-btn th-name" data-sort="avg" title="Sort projects by overall average score">' +
+      '<span class="th-meta"><span class="id">' + projects.length + ' protocols</span><span class="sort-lbl">Avg ' + sortIcon('avg') + '</span></span>' +
+      '<span class="th-title">Project</span></button></th>' +
       axes.map(function (a) {
-        return '<th class="' + (sortId === a.id ? ' on' : '') + '" title="' + esc(a.blurb) + '">' +
-          '<button type="button" data-sort="' + esc(a.id) + '"><span class="id">' + esc(a.id) + '</span>' + esc(a.name) + '</button></th>';
+        var aria = sortId === a.id ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none';
+        return '<th class="' + (sortId === a.id ? 'on' : '') + '" aria-sort="' + aria + '" title="' + esc(a.blurb) + '">' +
+          '<button type="button" class="th-btn" data-sort="' + esc(a.id) + '">' +
+          '<span class="th-meta"><span class="id">' + esc(a.id) + '</span>' + sortIcon(a.id) + '</span>' +
+          '<span class="th-title">' + esc(a.name) + '</span></button></th>';
       }).join('') + '</tr></thead>';
 
     function drow(k, label, note, avgVal) {
@@ -152,10 +173,34 @@
     tbl.querySelectorAll('[data-sort]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var id = btn.dataset.sort;
-        sortId = sortId === id ? null : id;
+        if (sortId !== id) {
+          sortId = id;
+          sortDir = 'desc';
+        } else if (sortDir === 'desc') {
+          sortDir = 'asc';
+        } else {
+          sortId = null;
+          sortDir = 'desc';
+        }
         render();
       });
     });
+
+    var statusEl = document.getElementById('sort-status');
+    if (statusEl) {
+      if (sortId) {
+        var label = sortId === 'avg' ? 'Average' : (sortId + ' ' + axes.find(function (a) { return a.id === sortId; }).name);
+        statusEl.innerHTML = 'sorted by <strong>' + esc(label) + '</strong> ' + (sortDir === 'desc' ? '↓' : '↑') +
+          ' · <button type="button" class="reset-sort">reset</button>';
+        statusEl.querySelector('.reset-sort').addEventListener('click', function () {
+          sortId = null;
+          sortDir = 'desc';
+          render();
+        });
+      } else {
+        statusEl.innerHTML = '';
+      }
+    }
     tbl.querySelectorAll('[data-toggle]').forEach(function (btn) {
       btn.addEventListener('click', function () { toggle(btn.dataset.toggle); });
     });

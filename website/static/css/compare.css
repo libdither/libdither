@@ -270,7 +270,8 @@ small, .small {
 
 .tools {
   display: flex;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 8px 14px;
   align-items: baseline;
   flex-wrap: wrap;
   margin-bottom: 8px;
@@ -279,6 +280,30 @@ small, .small {
 
 .tools .hint {
   color: var(--muted);
+}
+
+.tools .sort-status {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.tools .sort-status strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.tools .reset-sort {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--link-ul);
+  padding: 0;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.tools .reset-sort:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
 .wrap {
@@ -306,27 +331,101 @@ table.matrix tbody tr:last-child td {
 
 table.matrix thead th {
   font-weight: 400;
-  vertical-align: bottom;
+  vertical-align: top;
+  padding: 0;
   border-bottom: 1px solid var(--fg);
+  transition: background 120ms ease;
 }
 
-table.matrix thead th button {
+table.matrix thead th:hover {
+  background: rgba(var(--fill), 0.06);
+}
+
+table.matrix thead th.on {
+  background: rgba(var(--fill), 0.08);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+table.matrix thead th .th-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 9px 6px 8px;
   background: none;
   border: 0;
   cursor: pointer;
-  padding: 0;
   line-height: 1.2;
+  text-align: center;
+  gap: 3px;
 }
 
-table.matrix thead th .id {
-  display: block;
-  font-size: 12px;
+table.matrix thead th .th-btn.th-name {
+  align-items: stretch;
+  text-align: left;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+table.matrix thead th .th-meta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 11.5px;
+  line-height: 1;
   color: var(--muted);
+  letter-spacing: 0.02em;
 }
 
-table.matrix thead th.on button {
-  text-decoration: underline;
-  text-underline-offset: 2px;
+table.matrix thead th .th-btn.th-name .th-meta {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+table.matrix thead th .sort-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+table.matrix thead th .th-title {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.22;
+  color: var(--fg);
+}
+
+table.matrix thead th.on .th-title,
+table.matrix thead th.on .th-meta {
+  color: var(--accent);
+}
+
+table.matrix thead th .sort-ic {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: -1px;
+}
+
+table.matrix thead th .sort-ic path {
+  fill: var(--muted);
+  opacity: 0.35;
+  transition: opacity 120ms ease, fill 120ms ease;
+}
+
+table.matrix thead th:hover .sort-ic path {
+  opacity: 0.7;
+}
+
+table.matrix thead th.on .sort-ic path {
+  opacity: 0.2;
+}
+
+table.matrix thead th.on .sort-ic path.on {
+  fill: var(--accent);
+  opacity: 1;
 }
 
 table.matrix th.name,
@@ -334,6 +433,9 @@ table.matrix td.name {
   text-align: left;
   min-width: 168px;
   max-width: 205px;
+}
+
+table.matrix td.name {
   padding-left: 8px;
   padding-right: 8px;
 }
