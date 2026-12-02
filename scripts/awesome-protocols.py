@@ -17,7 +17,7 @@ Writes (with --write):
   4. research/awesome-protocols/AWESOME-PROTOCOLS.md (<!-- BEGIN:MASTER_TABLE --> block)
   5. research/comparisons.md                        (synced mdBook chapter)
   6. website/data/compare.json                      (data for /compare/ and /compare/<slug>/)
-  7. website/content/compare/_index.md              (Hugo section index)
+  7. website/content/compare/_index.md              (seeded only if missing; hand-edited intro prose)
   8. website/content/compare/<slug>.md              (Hugo versus pages, one per protocol)
 """
 
@@ -561,13 +561,18 @@ def write_hugo_content(
     slug_to_anchor: dict[str, str],
 ) -> None:
     COMPARE_CONTENT_DIR.mkdir(parents=True, exist_ok=True)
-    index_md = (
-        "---\n"
-        'title: "How Dither compares"\n'
-        f'description: "Comparing decentralized, peer-to-peer, and privacy networks against the {len(axes)} things Dither has to get right."\n'
-        "---\n"
-    )
-    (COMPARE_CONTENT_DIR / "_index.md").write_text(index_md, encoding="utf-8")
+    index_path = COMPARE_CONTENT_DIR / "_index.md"
+    if not index_path.exists():
+        index_md = (
+            "---\n"
+            'title: "How Dither compares"\n'
+            f'description: "Comparing decentralized, peer-to-peer, and privacy networks against the {len(axes)} things Dither has to get right."\n'
+            "---\n\n"
+            f"Every network Dither learns from, scored on the same {len(axes)} things Dither has to get right, as a "
+            "percentage of what Dither needs on each. *Dither in theory* is what the design documents argue it can reach; "
+            "*Dither today* is what runs. Most projects here are deployed and Dither is not, so read the second row first.\n"
+        )
+        index_path.write_text(index_md, encoding="utf-8")
 
     expected = {"_index.md"}
     for idx, p in enumerate(projects, start=1):

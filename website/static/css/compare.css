@@ -212,7 +212,15 @@ button {
 .lede {
   max-width: 720px;
   color: var(--fg);
-  margin: 0 0 24px;
+  margin: 0 0 22px;
+}
+
+.lede p {
+  margin: 0 0 10px;
+}
+
+.lede p:last-child {
+  margin-bottom: 0;
 }
 
 .lede em {
@@ -271,15 +279,20 @@ small, .small {
 .tools {
   display: flex;
   justify-content: space-between;
-  gap: 8px 14px;
+  gap: 6px 14px;
   align-items: baseline;
   flex-wrap: wrap;
-  margin-bottom: 8px;
-  font-size: 13.5px;
+  margin-bottom: 6px;
+  font-size: 13px;
 }
 
 .tools .hint {
   color: var(--muted);
+}
+
+.tools .hint strong {
+  color: var(--fg);
+  font-weight: 600;
 }
 
 .tools .sort-status {
@@ -307,13 +320,17 @@ small, .small {
 }
 
 .wrap {
-  overflow-x: auto;
+  overflow: auto;
+  max-height: clamp(320px, 52vh, 540px);
   border-top: 1.5px solid var(--fg);
   border-bottom: 1.5px solid var(--fg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--link-ul) transparent;
 }
 
 table.matrix {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   width: 100%;
   font-size: 13.5px;
 }
@@ -330,19 +347,23 @@ table.matrix tbody tr:last-child td {
 }
 
 table.matrix thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: var(--bg);
   font-weight: 400;
   vertical-align: top;
   padding: 0;
   border-bottom: 1px solid var(--fg);
-  transition: background 120ms ease;
+  transition: background-image 120ms ease;
 }
 
 table.matrix thead th:hover {
-  background: rgba(var(--fill), 0.06);
+  background-image: linear-gradient(rgba(var(--fill), 0.06), rgba(var(--fill), 0.06));
 }
 
 table.matrix thead th.on {
-  background: rgba(var(--fill), 0.08);
+  background-image: linear-gradient(rgba(var(--fill), 0.08), rgba(var(--fill), 0.08));
   box-shadow: inset 0 -2px 0 var(--accent);
 }
 
@@ -481,17 +502,36 @@ table.matrix td.name .vs-link:hover {
 }
 
 .sw {
+  position: relative;
   display: inline-block;
-  width: 9px;
-  height: 9px;
+  width: 11px;
+  height: 11px;
   margin-right: 6px;
   border: 1.3px solid var(--muted);
-  vertical-align: 0;
+  border-radius: 1.5px;
+  vertical-align: -1px;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+table.matrix td.name button:hover .sw {
+  border-color: var(--accent);
 }
 
 tr.picked .sw {
   background: var(--pc);
   border-color: var(--pc);
+}
+
+tr.picked .sw::after {
+  content: "";
+  position: absolute;
+  left: 2.5px;
+  top: 0.5px;
+  width: 3px;
+  height: 6px;
+  border: solid var(--bg);
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
 }
 
 tr.picked td.name {
@@ -612,7 +652,7 @@ aside.radar-box p {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
   gap: 28px;
-  margin-top: 36px;
+  margin-top: 28px;
 }
 
 .card {
