@@ -8,15 +8,15 @@ title: 'Dither'
 
 Vast swaths of the internet depend on a handful of companies to stay running. That creates central points of failure, censorship, and surveillance, with personal data sitting in corporate datacenters at the whim of companies and governments. Dither's goal is to let programmers build actually competitive applications with no central points of failure, user-controlled data, and scale-free coordination to make it happen.
 
-Three principles guide the design:{{< note >}}Most of Dither is still in design and simulation rather than finished software.{{< /note >}}
+Dither has three core tenets that guide the design:{{< note >}}Most of Dither is still in design and simulation rather than finished software.{{< /note >}}
 
-- Dither should be as modular and comprehensible as possible.
+- Dither be as comprehensible as possible, aiming to solve all the problems.{{< note >}}See precise qualities dither aims to have on [Comparison](/compare/) page{{< /note >}}
 - Protocols, formats, and communities should be adversarially interoperable with existing ones.{{< note >}}In progress on the client side: [dither-chat](https://github.com/libdither/dither-chat) ([notes](/docs/applications/dither-chat.html)), a self-hosted inbox unifying Discord, Signal, WhatsApp, Matrix, Telegram, X, and email.{{< /note >}}
 - Dither should rely on itself rather than centralized infrastructure.
 
-## Research Projects
+## Design Research
 
-Dither is at the moment mainly a research project that aims to identify the major problems with existing centralized networks and devise a set of formal specifications—that if satisfied—would implement an ideal peer-to-peer protocol. Some examples of problems with existing protocols: Tor and I2P are slow, BitTorrent and IPFS lookups leak queries and take unnecessary round trips, messages need to be stored while nodes are down, the new Freenet omits privacy and incentives, and AT Protocol keeps hosted servers.{{< note >}}See [Comparisons to Other Networks](/compare/), for more details.{{< /note >}} Each section is a major problem different p2p systems run into.
+Dither is at the moment mainly a research project that aims to identify the major problems with existing centralized networks and devise a set of formal specifications—that if satisfied—would implement an ideal peer-to-peer protocol. Some examples of problems with existing protocols: Tor and I2P are slow, BitTorrent and IPFS lookups leak queries and take unnecessary round trips, messages need to be stored while nodes are down, the new Freenet omits privacy and incentives, and AT Protocol keeps hosted servers.{{< note >}}See [Comparisons to Other Networks](/compare/), for more details.{{< /note >}} Each section is a major problem different peer-to-peer systems run into.
 
 ### Distance-based anonymous routing
 
