@@ -20,13 +20,12 @@ The dominant P2P file-sharing protocol. Swarms exchange pieces of files, peers f
 
 | Axis | Score | Clauses | Why |
 |---|:--:|---|---|
-| D1 Speed | ◐ 33% (swarm bandwidth) | 0 · 0 · 1 | iterative DHT lookups take seconds across distant peers, but swarm download capacity scales with peers |
-| D2 Privacy | ✗ 0% (IPs public) | 0 · 0 · 0 | peer IPs are visible to swarms and trackers; DHT queries broadcast what hash you want |
-| D3 Persistence | ◐ 50% (while seeded) | ½ · 0 · 1 | stays online only while seeders remain up; rare files with few seeders die |
-| D4 Incentives | ✗ 17% (tit-for-tat) | 0 · ½ · 0 | tit-for-tat choking incentivizes bandwidth only within one active download swarm |
-| D5 Sybil & moderation | ✗ 0% (none) | 0 · 0 · 0 | no identity, Sybil, or moderation layer |
-| D6 No center | ✅ 83% (infohash) | ½ · 1 · 1 | Mainline DHT needs no central tracker once bootstrapped; piece hashes verify every downloaded chunk |
-| D7 Apps | ✗ 0% (files only) | 0 · 0 · 0 | distributes static immutable file blobs only |
+| D1 Speed & scale | ◐ 30% (swarm bandwidth) | 0 · 0 · 1 | iterative DHT lookups take seconds across distant peers, but swarm download capacity scales with peers |
+| D2 Adaptive privacy | ✗ 0% (IPs public) | 0 · 0 · 0 | peer IPs are visible to swarms and trackers; DHT queries broadcast what hash you want |
+| D3 Apps & light clients | ◐ 45% (static blobs) | 0 · ½(while seeded) · 1 | static immutable files only; stays up only while seeders stay online; peers store only swarms they choose |
+| D4 Verification | ◐ 35% (piece hashes) | 1 · 0 · 0 | piece hashes verify every downloaded chunk against the infohash; no mutable state or verifiable compute |
+| D5 Coordination pressure | ◐ 42% (per-swarm barter) | ½(per-swarm barter) · 1 · 0 · 0 | tit-for-tat works inside one active swarm and swarms run locally without global consensus; no cross-swarm accounting or bridging |
+| D6 Anti-capture | ◐ 35% (open infohashes) | ½(DHT bootstrap) · 0 · 0 · 1 | Mainline DHT needs no central tracker once bootstrapped; no Sybil or governance layer; open infohashes give zero lock-in |
 
 ### Where it breaks
 
@@ -55,13 +54,12 @@ Anonymity network using onion routing over volunteer-run relays, typically three
 
 | Axis | Score | Clauses | Why |
 |---|:--:|---|---|
-| D1 Speed | ✗ 17% (random relays) | 0 · ½ · 0 | topology-oblivious 3-hop circuits over a few thousand volunteer relays |
-| D2 Privacy | ◐ 50% (3 hops, fixed) | 1 · ½ · 0 | strong 3-hop onion routing hides endpoints, but fixed circuit length with no per-app dial |
-| D3 Persistence | ✗ 0% (no storage) | 0 · 0 · — | transport layer only; no persistence model |
-| D4 Incentives | ✗ 0% (volunteers) | 0 · 0 · 0 | purely unpaid volunteer relays |
-| D5 Sybil & moderation | ✗ 17% (dir. authorities) | ½ · 0 · 0 | directory authorities manually vet relays and block bad exits |
-| D6 No center | ◐ 25% (dir. authorities) | 0 · ½ · — | small fixed set of centrally operated directory authorities enumerate the relay consensus |
-| D7 Apps | ◐ 33% (a transport) | 0 · 0 · 1 | general TCP transport for any app, with no built-in state or pub-sub layer |
+| D1 Speed & scale | ✗ 18% (random relays) | 0 · ½(dir cache) · 0 | topology-oblivious 3-hop circuits over a few thousand volunteer relays; clients cache relay descriptors locally |
+| D2 Adaptive privacy | ◐ 52% (3 hops, fixed) | 1 · ½(exits see clearnet) · 0 | strong 3-hop onion circuits hide endpoints; onion services hide lookups while clearnet exits see destinations; fixed circuit length |
+| D3 Apps & light clients | ◐ 29% (transport only) | ½(TCP transport) · 0 · — | general TCP transport for any app with no built-in state, pub-sub, or storage layer |
+| D4 Verification | ✗ 0% (transport only) | 0 · 0 · 0 | encrypted transport only; does not verify application data, state, or compute |
+| D5 Coordination pressure | ✗ 15% (volunteers, wraps TCP) | 0 · 0 · 0 · 1 | purely unpaid volunteer relays and one global directory consensus; transparently wraps existing TCP/clearnet apps |
+| D6 Anti-capture | ✗ 15% (dir. authorities) | 0 · ½(dir auth vetting) · 0 · 0 | small central set of directory authorities own relay consensus and manually vet bad exits; no community governance or forkable exit |
 
 ### Where it breaks
 
@@ -92,13 +90,12 @@ A fully internal anonymity network ("garlic routing" over peer-to-peer tunnels).
 
 | Axis | Score | Clauses | Why |
 |---|:--:|---|---|
-| D1 Speed | ◐ 33% (random tunnels) | 0 · ½ · ½ | tunnel hops mostly ignore latency, though every router contributes transit by default |
-| D2 Privacy | ✅ 83% (garlic routing) | 1 · 1 · ½ | internal garlic-routed tunnels hide endpoints and lookups; apps can tune tunnel hop counts (without latency targeting) |
-| D3 Persistence | ✗ 0% (no storage) | 0 · 0 · — | transport layer only; no persistence model |
-| D4 Incentives | ✗ 17% (routes by default) | ½ · 0 · 0 | every router carries transit traffic by default, but light devices cannot trade another resource for bandwidth |
-| D5 Sybil & moderation | ✗ 17% (peer profiling) | ½ · 0 · 0 | local peer profiling mitigates bad routers, but small enumerable netDb faces Sybil pressure |
-| D6 No center | ◐ 75% (reseed servers) | ½ · 1 · — | peer-to-peer floodfill netDb needs no central servers after initial reseed bootstrap |
-| D7 Apps | ✗ 17% (silo) | 0 · 0 · ½ | transport overlay mostly used by I2P-specific internal apps |
+| D1 Speed & scale | ◐ 32% (random tunnels) | 0 · ½(floodfill) · ½(transit default) | tunnel hops mostly ignore latency; every router contributes transit by default, though light devices struggle |
+| D2 Adaptive privacy | **✅ 85% (garlic routing)** | 1 · 1 · ½(hop knob) | internal garlic-routed tunnels hide endpoints and lookups; apps can tune tunnel hop counts (without latency/trust targeting) |
+| D3 Apps & light clients | ◐ 29% (transport silo) | ½(internal silo) · 0 · — | transport overlay mostly used by I2P-internal apps, with no storage layer |
+| D4 Verification | ✗ 0% (transport only) | 0 · 0 · 0 | encrypted transport only; does not verify application data, state, or compute |
+| D5 Coordination pressure | ◐ 25% (routes by default) | ½(transit default) · 0 · 0 · ½(outproxies) | every router carries transit by default (unfriendly to light devices); single global floodfill netDb; marginal clearnet outproxies |
+| D6 Anti-capture | ◐ 40% (reseed + profiling) | ½(reseed servers) · ½(peer profiling) · 0 · ½(open routers) | P2P floodfill netDb after reseed bootstrap; local peer profiling mitigates bad routers under Sybil pressure; no moderation/governance |
 
 ### Where it breaks
 
@@ -130,13 +127,12 @@ Freenet is the oldest project in this comparison (started 1999 by Ian Clarke) an
 
 | Axis | Score | Clauses | Why |
 |---|:--:|---|---|
-| D1 Speed | ◐ 50% (learned routing) | ½ · ½ · ½ | hash-ring locations are geographically random, partially recovered by per-neighbor isotonic models; tail hops hit the 10-hop cap at ~440 peers |
-| D2 Privacy | ✗ 0% (removed) | 0 · 0 · 0 | anonymity was deliberately removed from core; ring locations leak IP /24 prefixes |
-| D3 Persistence | ✅ 83% (replicated contracts) | 1 · ½ · 1 | contract state is replicated across peer network while peers stay up; altruism-only caching risks eviction of rare state |
-| D4 Incentives | ✗ 0% (goodwill) | 0 · 0 · 0 | relies on donated surplus capacity; whitepaper flags missing incentive layer as an open problem |
-| D5 Sybil & moderation | ✗ 17% (IP prefixes) | ½ · 0 · 0 | locations hash IP /24 prefixes to raise grinding cost; reputation contracts deferred to app layer |
-| D6 No center | ◐ 67% (state unverified) | ½ · 1 · ½ | peer-to-peer after gateway join, but contract keys commit to code/params rather than state (stale-but-valid state possible) |
-| D7 Apps | **✅ 100% (WASM contracts)** | 1 · 1 · 1 | WebAssembly CRDT contracts with leased subscription trees for real-time general-purpose apps |
+| D1 Speed & scale | ◐ 50% (learned routing) | ½(isotonic model) · ½(10-hop tail cap) · ½(440-peer alpha) | hash-ring locations are geographically random, partially recovered by per-neighbor isotonic models; tail hops hit the 10-hop cap at ~440 peers |
+| D2 Adaptive privacy | ✗ 0% (removed) | 0 · 0 · 0 | anonymity was deliberately removed from core; ring locations leak IP /24 prefixes |
+| D3 Apps & light clients | **✅ 100% (WASM contracts)** | 1 · 1 · 1 | WebAssembly CRDT contracts with leased subscription trees for live general-purpose apps; replicated for offline users and light clients |
+| D4 Verification | ◐ 50% (WASM sandbox) | ½(code not state) · ½(valid predicate) · ½(WASM sandbox) | contract keys commit to code+params rather than state (stale-but-valid state possible; merge laws unverified); contracts run in WASM sandbox |
+| D5 Coordination pressure | ✗ 12% (goodwill ring) | 0 · ½(no global chain) · 0 · 0 | relies on donated surplus capacity; avoids global consensus, but joins one global ring with no local-cluster merging or bridging |
+| D6 Anti-capture | ◐ 40% (IP prefix + open code) | ½(join gateways) · ½(IP /24 hash) · 0 · ½(open contracts) | P2P after gateway join; IP /24 prefix hashing raises grinding cost while reputation contracts are deferred; open contracts clone without reputation |
 
 ### Where it breaks
 
@@ -194,13 +190,12 @@ Freenet is ahead of Dither in the only currency that ultimately counts: it has a
 
 | Axis | Score | Clauses | Why |
 |---|:--:|---|---|
-| D1 Speed | ✗ 17% (via Tor) | 0 · ½ · 0 | routes exclusively over Tor onion services; peer list comes from the synced community log |
-| D2 Privacy | ◐ 67% (Tor onions) | 1 · 1 · 0 | members connect only over Tor onion services with no dial; global passive observer still sees member activity |
-| D3 Persistence | ✗ 0% (overlapping online) | 0 · 0 · 0 | requires a continuous chain of online members and full community replication on every device |
-| D4 Incentives | ✗ 0% (none) | 0 · 0 · 0 | no strangers host data, so no payment layer exists |
-| D5 Sybil & moderation | ✗ 17% (owner is CA) | ½ · 0 · 0 | community owner signs member certs; owner is single mod-king and member removal is incomplete |
-| D6 No center | ◐ 50% (owner CA) | 0 · 1 · ½ | almost no servers (GitHub updates + Apple push), but community owner acts as central CA; message order trusts timestamps |
-| D7 Apps | ◐ 50% (chat only) | 1 · ½ · 0 | OrbitDB CRDT log for team chat; live delivery requires online peers; single-app silo |
+| D1 Speed & scale | ✗ 18% (via Tor) | 0 · ½(member log) · 0 | routes exclusively over Tor onion services; peer list comes from the synced community log with no DHT |
+| D2 Adaptive privacy | ◐ 70% (Tor onions) | 1 · 1 · 0 | members connect only over Tor onion services with no dial; global passive observer still sees member activity |
+| D3 Apps & light clients | ✗ 20% (chat only) | ½(chat silo) · 0 · 0 | OrbitDB CRDT log for team chat only; requires continuous chain of online members and full community replica on every device |
+| D4 Verification | ◐ 52% (OrbitDB log) | 1 · ½(trusts timestamps) · 0 | content-addressed IPFS/OrbitDB entries; message order trusts senders' timestamps and threat model notes spoofing risk |
+| D5 Coordination pressure | ◐ 25% (sealed local group) | 0 · 1 · 0 · 0 | no resource incentives; works locally and adversarially to outsiders, but communities are sealed 30–100 person silos that cannot merge outward |
+| D6 Anti-capture | ✗ 15% (owner is mod-king) | ½(owner CA) · 0 · 0 · 0 | almost no servers (GitHub updates + Apple push), but community owner acts as central CA and single mod-king; no exit with community certs |
 
 ### Where it breaks
 
@@ -237,13 +232,12 @@ Each account's public records live in a signed, content-addressed [Merkle Search
 
 | Axis | Score | Clauses | Why |
 |---|:--:|---|---|
-| D1 Speed | ◐ 67% (hosted servers) | 1 · 1 · 0 | clearnet HTTPS and centralized/hosted AppViews make reads fast, but more users add server cost rather than peer capacity |
-| D2 Privacy | ✗ 0% (public by default) | 0 · 0 · 0 | clearnet HTTPS over hosted PDSes; public firehose by default and Spaces explicitly offers access control, not E2EE |
-| D3 Persistence | ✅ 83% (PDS hosts) | 1 · ½ · 1 | always-on PDS servers serve offline users and light clients, though rare repos vanish if a host shuts down unmirrored |
-| D4 Incentives | ✗ 0% (outside funding) | — · 0 · 0 | nothing in the protocol pays for PDS hosting, Relays, AppViews, or moderation labelers |
-| D5 Sybil & moderation | ◐ 50% (labelers) | 0 · 1 · ½ | no protocol-level Sybil accounting, but composable third-party labelers separate speech from reach; exit is portable though did:plc is central |
-| D6 No center | ◐ 33% (did:plc) | 0 · 0 · 1 | signed Merkle Search Tree repositories verify cryptographically, but accounts rely on hosted PDSes and the central PLC directory (or DNS) |
-| D7 Apps | **✅ 100% (lexicons)** | 1 · 1 · 1 | typed Lexicon schemas, global firehose relays, and custom AppViews powering many independent social/web apps |
+| D1 Speed & scale | ◐ 70% (hosted servers) | 1 · 1 · 0 | clearnet HTTPS and hosted AppView indexers make reads fast, but more users add server bill rather than peer capacity |
+| D2 Adaptive privacy | ✗ 0% (public by default) | 0 · 0 · 0 | clearnet HTTPS over hosted PDSes; public firehose by default and Spaces explicitly offers access control, not E2EE |
+| D3 Apps & light clients | **✅ 100% (Lexicons + PDS)** | 1 · 1 · 1 | typed Lexicon schemas, global firehose, and custom AppViews for many apps; always-on PDS hosts serve offline users and thin clients |
+| D4 Verification | ✅ 85% (signed MST repos) | 1 · 1 · ½(Lexicon schemas) | signed Merkle Search Tree repos verify cryptographically; Lexicons validate record shapes, though AppView indexing and feeds are unverified |
+| D5 Coordination pressure | ✗ 20% (outside funding) | 0 · 0 · ½(unbundled roles) · ½(open web) | outside funding pays for PDSes, Relays, and AppViews; relies on global firehose; unbundled roles and open HTTP/Lexicons allow bridges |
+| D6 Anti-capture | ◐ 30% (credible exit + labelers) | 0 · 0 · ½(labelers) · 1 | relies on hosted PDSes and central did:plc directory (or DNS); no protocol Sybil accounting; third-party labelers and portable DID/repo exit |
 
 ### Where it breaks
 

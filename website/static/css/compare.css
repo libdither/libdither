@@ -923,9 +923,13 @@ table.approach thead th {
   border-bottom: 1px solid var(--fg);
 }
 
-.writeup td:nth-child(2),
-.writeup td:nth-child(3) {
+.writeup td:nth-child(2) {
   white-space: nowrap;
+}
+
+.writeup td:nth-child(3) {
+  min-width: 140px;
+  max-width: 230px;
 }
 
 /* Footer (matches home.css) */

@@ -13,13 +13,12 @@ A fully internal anonymity network ("garlic routing" over peer-to-peer tunnels).
 <!-- BEGIN:SCORECARD -->
 | Axis | Score | Clauses | Why |
 |---|:--:|---|---|
-| D1 Speed | ◐ 33% (random tunnels) | 0 · ½ · ½ | tunnel hops mostly ignore latency, though every router contributes transit by default |
-| D2 Privacy | ✅ 83% (garlic routing) | 1 · 1 · ½ | internal garlic-routed tunnels hide endpoints and lookups; apps can tune tunnel hop counts (without latency targeting) |
-| D3 Persistence | ✗ 0% (no storage) | 0 · 0 · — | transport layer only; no persistence model |
-| D4 Incentives | ✗ 17% (routes by default) | ½ · 0 · 0 | every router carries transit traffic by default, but light devices cannot trade another resource for bandwidth |
-| D5 Sybil & moderation | ✗ 17% (peer profiling) | ½ · 0 · 0 | local peer profiling mitigates bad routers, but small enumerable netDb faces Sybil pressure |
-| D6 No center | ◐ 75% (reseed servers) | ½ · 1 · — | peer-to-peer floodfill netDb needs no central servers after initial reseed bootstrap |
-| D7 Apps | ✗ 17% (silo) | 0 · 0 · ½ | transport overlay mostly used by I2P-specific internal apps |
+| D1 Speed & scale | ◐ 32% (random tunnels) | 0 · ½(floodfill) · ½(transit default) | tunnel hops mostly ignore latency; every router contributes transit by default, though light devices struggle |
+| D2 Adaptive privacy | **✅ 85% (garlic routing)** | 1 · 1 · ½(hop knob) | internal garlic-routed tunnels hide endpoints and lookups; apps can tune tunnel hop counts (without latency/trust targeting) |
+| D3 Apps & light clients | ◐ 29% (transport silo) | ½(internal silo) · 0 · — | transport overlay mostly used by I2P-internal apps, with no storage layer |
+| D4 Verification | ✗ 0% (transport only) | 0 · 0 · 0 | encrypted transport only; does not verify application data, state, or compute |
+| D5 Coordination pressure | ◐ 25% (routes by default) | ½(transit default) · 0 · 0 · ½(outproxies) | every router carries transit by default (unfriendly to light devices); single global floodfill netDb; marginal clearnet outproxies |
+| D6 Anti-capture | ◐ 40% (reseed + profiling) | ½(reseed servers) · ½(peer profiling) · 0 · ½(open routers) | P2P floodfill netDb after reseed bootstrap; local peer profiling mitigates bad routers under Sybil pressure; no moderation/governance |
 <!-- END:SCORECARD -->
 
 ## Where it breaks

@@ -1,22 +1,22 @@
 # Awesome Decentralized Protocols — Comparison Index
 
-A structured, primary-source comparison of decentralized, peer-to-peer, and privacy networks against the seven axes Dither has to get right. See [`_AXES.md`](./_AXES.md) for the rubric, clauses, and where Dither stands in theory vs. today, and [`_SCORES.md`](./_SCORES.md) for the single-source-of-truth clause table.
+A structured, primary-source comparison of decentralized, peer-to-peer, and privacy networks against the six axes Dither has to get right. See [`_AXES.md`](./_AXES.md) for the rubric, clauses, and where Dither stands in theory vs. today, and [`_SCORES.md`](./_SCORES.md) for the single-source-of-truth clause table.
 
 > **Draft pass:** Only the six protocols ported from [`research/comparisons.md`](../comparisons.md) are populated so far. The axes, clauses, and scores are a starting point to iterate on before surveying more protocols.
 
 ## Master Scorecard
 
 <!-- BEGIN:MASTER_TABLE -->
-| Project | D1 Speed | D2 Privacy | D3 Persistence | D4 Incentives | D5 Sybil & moderation | D6 No center | D7 Apps | Avg |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---:|
-| *Dither in theory* | ✅ 100% | ✅ 83% | ✅ 83% | ✅ 100% | ✅ 100% | ✅ 100% | ✅ 83% | 93% |
-| *Dither today* | ✗ 17% | ✗ 17% | ✗ 0% | ✗ 0% | ✗ 0% | ✗ 0% | ✗ 0% | 5% |
-| [**BitTorrent**](./bittorrent.md) | ◐ 33% | ✗ 0% | ◐ 50% | ✗ 17% | ✗ 0% | ✅ 83% | ✗ 0% | 26% |
-| [**Tor**](./tor.md) | ✗ 17% | ◐ 50% | ✗ 0% | ✗ 0% | ✗ 17% | ◐ 25% | ◐ 33% | 20% |
-| [**I2P**](./i2p.md) | ◐ 33% | ✅ 83% | ✗ 0% | ✗ 17% | ✗ 17% | ◐ 75% | ✗ 17% | 35% |
-| [**Freenet**](./freenet.md) | ◐ 50% | ✗ 0% | ✅ 83% | ✗ 0% | ✗ 17% | ◐ 67% | **✅ 100%** | 45% |
-| [**Quiet**](./quiet.md) | ✗ 17% | ◐ 67% | ✗ 0% | ✗ 0% | ✗ 17% | ◐ 50% | ◐ 50% | 29% |
-| [**AT Protocol**](./atproto.md) | ◐ 67% | ✗ 0% | ✅ 83% | ✗ 0% | ◐ 50% | ◐ 33% | **✅ 100%** | 48% |
+| Project | D1 Speed & scale | D2 Adaptive privacy | D3 Apps & light clients | D4 Verification | D5 Coordination pressure | D6 Anti-capture | Avg |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|---:|
+| *Dither in theory* | ✅ 100% | ✅ 82% | ✅ 80% | ✅ 100% | ✅ 82% | ✅ 85% | 88% |
+| *Dither today* | ✗ 18% | ✗ 18% | ✗ 0% | ✗ 0% | ✗ 0% | ✗ 0% | 6% |
+| [**BitTorrent**](./bittorrent.md) | ◐ 30% | ✗ 0% | ◐ 45% | ◐ 35% | ◐ 42% | ◐ 35% | 31% |
+| [**Tor**](./tor.md) | ✗ 18% | ◐ 52% | ◐ 29% | ✗ 0% | ✗ 15% | ✗ 15% | 22% |
+| [**I2P**](./i2p.md) | ◐ 32% | **✅ 85%** | ◐ 29% | ✗ 0% | ◐ 25% | ◐ 40% | 35% |
+| [**Freenet**](./freenet.md) | ◐ 50% | ✗ 0% | **✅ 100%** | ◐ 50% | ✗ 12% | ◐ 40% | 42% |
+| [**Quiet**](./quiet.md) | ✗ 18% | ◐ 70% | ✗ 20% | ◐ 52% | ◐ 25% | ✗ 15% | 33% |
+| [**AT Protocol**](./atproto.md) | ◐ 70% | ✗ 0% | **✅ 100%** | ✅ 85% | ✗ 20% | ◐ 30% | 51% |
 <!-- END:MASTER_TABLE -->
 
 ## Updating scores

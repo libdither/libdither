@@ -15,13 +15,12 @@ Each account's public records live in a signed, content-addressed [Merkle Search
 <!-- BEGIN:SCORECARD -->
 | Axis | Score | Clauses | Why |
 |---|:--:|---|---|
-| D1 Speed | ◐ 67% (hosted servers) | 1 · 1 · 0 | clearnet HTTPS and centralized/hosted AppViews make reads fast, but more users add server cost rather than peer capacity |
-| D2 Privacy | ✗ 0% (public by default) | 0 · 0 · 0 | clearnet HTTPS over hosted PDSes; public firehose by default and Spaces explicitly offers access control, not E2EE |
-| D3 Persistence | ✅ 83% (PDS hosts) | 1 · ½ · 1 | always-on PDS servers serve offline users and light clients, though rare repos vanish if a host shuts down unmirrored |
-| D4 Incentives | ✗ 0% (outside funding) | — · 0 · 0 | nothing in the protocol pays for PDS hosting, Relays, AppViews, or moderation labelers |
-| D5 Sybil & moderation | ◐ 50% (labelers) | 0 · 1 · ½ | no protocol-level Sybil accounting, but composable third-party labelers separate speech from reach; exit is portable though did:plc is central |
-| D6 No center | ◐ 33% (did:plc) | 0 · 0 · 1 | signed Merkle Search Tree repositories verify cryptographically, but accounts rely on hosted PDSes and the central PLC directory (or DNS) |
-| D7 Apps | **✅ 100% (lexicons)** | 1 · 1 · 1 | typed Lexicon schemas, global firehose relays, and custom AppViews powering many independent social/web apps |
+| D1 Speed & scale | ◐ 70% (hosted servers) | 1 · 1 · 0 | clearnet HTTPS and hosted AppView indexers make reads fast, but more users add server bill rather than peer capacity |
+| D2 Adaptive privacy | ✗ 0% (public by default) | 0 · 0 · 0 | clearnet HTTPS over hosted PDSes; public firehose by default and Spaces explicitly offers access control, not E2EE |
+| D3 Apps & light clients | **✅ 100% (Lexicons + PDS)** | 1 · 1 · 1 | typed Lexicon schemas, global firehose, and custom AppViews for many apps; always-on PDS hosts serve offline users and thin clients |
+| D4 Verification | ✅ 85% (signed MST repos) | 1 · 1 · ½(Lexicon schemas) | signed Merkle Search Tree repos verify cryptographically; Lexicons validate record shapes, though AppView indexing and feeds are unverified |
+| D5 Coordination pressure | ✗ 20% (outside funding) | 0 · 0 · ½(unbundled roles) · ½(open web) | outside funding pays for PDSes, Relays, and AppViews; relies on global firehose; unbundled roles and open HTTP/Lexicons allow bridges |
+| D6 Anti-capture | ◐ 30% (credible exit + labelers) | 0 · 0 · ½(labelers) · 1 | relies on hosted PDSes and central did:plc directory (or DNS); no protocol Sybil accounting; third-party labelers and portable DID/repo exit |
 <!-- END:SCORECARD -->
 
 ## Where it breaks

@@ -16,13 +16,12 @@ Freenet is the oldest project in this comparison (started 1999 by Ian Clarke) an
 <!-- BEGIN:SCORECARD -->
 | Axis | Score | Clauses | Why |
 |---|:--:|---|---|
-| D1 Speed | ◐ 50% (learned routing) | ½ · ½ · ½ | hash-ring locations are geographically random, partially recovered by per-neighbor isotonic models; tail hops hit the 10-hop cap at ~440 peers |
-| D2 Privacy | ✗ 0% (removed) | 0 · 0 · 0 | anonymity was deliberately removed from core; ring locations leak IP /24 prefixes |
-| D3 Persistence | ✅ 83% (replicated contracts) | 1 · ½ · 1 | contract state is replicated across peer network while peers stay up; altruism-only caching risks eviction of rare state |
-| D4 Incentives | ✗ 0% (goodwill) | 0 · 0 · 0 | relies on donated surplus capacity; whitepaper flags missing incentive layer as an open problem |
-| D5 Sybil & moderation | ✗ 17% (IP prefixes) | ½ · 0 · 0 | locations hash IP /24 prefixes to raise grinding cost; reputation contracts deferred to app layer |
-| D6 No center | ◐ 67% (state unverified) | ½ · 1 · ½ | peer-to-peer after gateway join, but contract keys commit to code/params rather than state (stale-but-valid state possible) |
-| D7 Apps | **✅ 100% (WASM contracts)** | 1 · 1 · 1 | WebAssembly CRDT contracts with leased subscription trees for real-time general-purpose apps |
+| D1 Speed & scale | ◐ 50% (learned routing) | ½(isotonic model) · ½(10-hop tail cap) · ½(440-peer alpha) | hash-ring locations are geographically random, partially recovered by per-neighbor isotonic models; tail hops hit the 10-hop cap at ~440 peers |
+| D2 Adaptive privacy | ✗ 0% (removed) | 0 · 0 · 0 | anonymity was deliberately removed from core; ring locations leak IP /24 prefixes |
+| D3 Apps & light clients | **✅ 100% (WASM contracts)** | 1 · 1 · 1 | WebAssembly CRDT contracts with leased subscription trees for live general-purpose apps; replicated for offline users and light clients |
+| D4 Verification | ◐ 50% (WASM sandbox) | ½(code not state) · ½(valid predicate) · ½(WASM sandbox) | contract keys commit to code+params rather than state (stale-but-valid state possible; merge laws unverified); contracts run in WASM sandbox |
+| D5 Coordination pressure | ✗ 12% (goodwill ring) | 0 · ½(no global chain) · 0 · 0 | relies on donated surplus capacity; avoids global consensus, but joins one global ring with no local-cluster merging or bridging |
+| D6 Anti-capture | ◐ 40% (IP prefix + open code) | ½(join gateways) · ½(IP /24 hash) · 0 · ½(open contracts) | P2P after gateway join; IP /24 prefix hashing raises grinding cost while reputation contracts are deferred; open contracts clone without reputation |
 <!-- END:SCORECARD -->
 
 ## Where it breaks

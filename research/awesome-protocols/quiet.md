@@ -13,13 +13,12 @@
 <!-- BEGIN:SCORECARD -->
 | Axis | Score | Clauses | Why |
 |---|:--:|---|---|
-| D1 Speed | ✗ 17% (via Tor) | 0 · ½ · 0 | routes exclusively over Tor onion services; peer list comes from the synced community log |
-| D2 Privacy | ◐ 67% (Tor onions) | 1 · 1 · 0 | members connect only over Tor onion services with no dial; global passive observer still sees member activity |
-| D3 Persistence | ✗ 0% (overlapping online) | 0 · 0 · 0 | requires a continuous chain of online members and full community replication on every device |
-| D4 Incentives | ✗ 0% (none) | 0 · 0 · 0 | no strangers host data, so no payment layer exists |
-| D5 Sybil & moderation | ✗ 17% (owner is CA) | ½ · 0 · 0 | community owner signs member certs; owner is single mod-king and member removal is incomplete |
-| D6 No center | ◐ 50% (owner CA) | 0 · 1 · ½ | almost no servers (GitHub updates + Apple push), but community owner acts as central CA; message order trusts timestamps |
-| D7 Apps | ◐ 50% (chat only) | 1 · ½ · 0 | OrbitDB CRDT log for team chat; live delivery requires online peers; single-app silo |
+| D1 Speed & scale | ✗ 18% (via Tor) | 0 · ½(member log) · 0 | routes exclusively over Tor onion services; peer list comes from the synced community log with no DHT |
+| D2 Adaptive privacy | ◐ 70% (Tor onions) | 1 · 1 · 0 | members connect only over Tor onion services with no dial; global passive observer still sees member activity |
+| D3 Apps & light clients | ✗ 20% (chat only) | ½(chat silo) · 0 · 0 | OrbitDB CRDT log for team chat only; requires continuous chain of online members and full community replica on every device |
+| D4 Verification | ◐ 52% (OrbitDB log) | 1 · ½(trusts timestamps) · 0 | content-addressed IPFS/OrbitDB entries; message order trusts senders' timestamps and threat model notes spoofing risk |
+| D5 Coordination pressure | ◐ 25% (sealed local group) | 0 · 1 · 0 · 0 | no resource incentives; works locally and adversarially to outsiders, but communities are sealed 30–100 person silos that cannot merge outward |
+| D6 Anti-capture | ✗ 15% (owner is mod-king) | ½(owner CA) · 0 · 0 · 0 | almost no servers (GitHub updates + Apple push), but community owner acts as central CA and single mod-king; no exit with community certs |
 <!-- END:SCORECARD -->
 
 ## Where it breaks

@@ -47,10 +47,12 @@ def symbol(pct: int) -> str:
 
 
 def parse_clause_val(raw: str, ctx: str) -> tuple[str, str]:
-    """Return (base_symbol, raw_token) for a clause cell like '1', '½', '½(note)', '0', '?', '—'."""
+    """Return (base_symbol, raw_token) for a clause cell like '1', '½(route)', '0', '?', '—'."""
     m = re.match(r"^(1|½|0|\?|—)(?:\(([^)]+)\))?†?$", raw.strip())
     if not m:
         sys.exit(f"ERROR: {ctx}: invalid clause value {raw!r}")
+    if m.group(1) == "½" and not m.group(2):
+        sys.exit(f"ERROR: {ctx}: bare ½ without a route tag in {raw!r} — write ½(route)")
     return m.group(1), raw.strip()
 
 
@@ -78,7 +80,16 @@ def parse_axes() -> tuple[list[dict[str, Any]], dict[str, str]]:
         m = re.match(r"^\|\s*\*\*(D\d+)\s+[^*]+\*\*\s*\|\s*(.+?)\s*\|$", line)
         if m and m.group(1) in by_id:
             raw_clauses = [c.strip() for c in m.group(2).split("·")]
-            clauses = [re.sub(r"^\([a-z]\)\s*", "", c).strip() for c in raw_clauses if c.strip()]
+            clauses = []
+            for c in raw_clauses:
+                c = c.strip()
+                if not c:
+                    continue
+                bm = re.match(r"^\([a-z]\)\s*\*\*(.+?)\*\*", c)
+                if bm:
+                    clauses.append(bm.group(1).strip())
+                else:
+                    clauses.append(re.sub(r"^\([a-z]\)\s*", "", c).strip())
             by_id[m.group(1)]["clauses"] = clauses
 
     if not axes:
@@ -310,8 +321,8 @@ def inline_md_to_html(text: str) -> str:
     s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link_repl, s)
     s = format_emphasis(s)
 
-    for idx, frag in enumerate(tokens):
-        s = s.replace(f"\x00TOK{idx}\x00", frag)
+    for idx in range(len(tokens) - 1, -1, -1):
+        s = s.replace(f"\x00TOK{idx}\x00", tokens[idx])
     return s
 
 
@@ -541,7 +552,7 @@ def write_hugo_content(
     index_md = (
         "---\n"
         'title: "How Dither compares"\n'
-        'description: "Comparing decentralized, peer-to-peer, and privacy networks against the seven things Dither has to get right."\n'
+        f'description: "Comparing decentralized, peer-to-peer, and privacy networks against the {len(axes)} things Dither has to get right."\n'
         "---\n"
     )
     (COMPARE_CONTENT_DIR / "_index.md").write_text(index_md, encoding="utf-8")
