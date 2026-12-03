@@ -21,27 +21,43 @@
   <div class="top-grid">
     <div>
       <div class="tools">
-        <span class="hint js-only"><strong>Hover for details</strong> · <strong>Click to sort</strong> · <strong>Check two to compare below</strong></span>
+        <span class="hint js-only hover-only"><strong>Hover for details</strong> · <strong>Click header to sort</strong> · <strong>Check two to compare below</strong></span>
+        <span class="hint js-only touch-only"><strong>Tap cell or <em>i</em></strong> for grading · <strong>Tap header</strong> to sort · <strong>Check two below</strong></span>
         <span class="hint nojs-only"><strong>Hover any cell for grading notes</strong> · <strong>Click <em>vs →</em> for a head-to-head breakdown</strong></span>
         <span class="sort-status" id="sort-status"></span>
       </div>
-      {{- $defaultPicks := $data.defaultPicks | default (slice "freenet" "tor") -}}
+      {{- $defaultPicks := $data.defaultPicks | default (slice "nostr" "gnunet") -}}
       {{- $pickColors := slice "var(--c1)" "var(--c2)" -}}
       <div class="wrap"><table class="matrix" id="matrix-table">
         <thead>
           <tr>
-            <th class="name" aria-sort="none">
-              <button type="button" class="th-btn th-name" data-sort="avg" data-tip-avg="1" title="Unweighted mean across all {{ len $data.axes }} axes ({{ len $data.projects }} surveyed protocols)">
-                <span class="th-meta"><span class="id">{{ len $data.projects }} protocols</span><span class="sort-lbl">Avg <svg class="sort-ic" viewBox="0 0 8 11" width="8" height="11" aria-hidden="true"><path class="up" d="M4 1L7.2 4.5H0.8Z"/><path class="dn" d="M4 10L0.8 6.5H7.2Z"/></svg></span></span>
-                <span class="th-title">Project</span>
-              </button>
+            <th class="name on" aria-sort="descending">
+              <div class="th-wrap th-name-wrap">
+                <div class="th-top">
+                  <button type="button" class="th-sort-id" data-sort="frontier" title="Pareto frontier sort (default): non-dominated frontier first, ties broken by 6-axis average">
+                    <span class="id">{{ len $data.projects }} protocols</span>
+                    <span class="sort-lbl">Pareto <svg class="sort-ic" viewBox="0 0 8 11" width="8" height="11" aria-hidden="true"><path class="up" d="M4 1L7.2 4.5H0.8Z"/><path class="dn on" d="M4 10L0.8 6.5H7.2Z"/></svg></span>
+                  </button>
+                  <button type="button" class="th-info" data-info="frontier" aria-label="About Pareto frontier sort">i</button>
+                </div>
+                <button type="button" class="th-sort-title" data-sort="frontier">
+                  <span class="th-title">Project</span>
+                </button>
+              </div>
             </th>
             {{- range $data.axes }}
             <th aria-sort="none">
-              <button type="button" class="th-btn" data-sort="{{ .id }}" data-tip-header="{{ .id }}" title="{{ .id }} {{ .name }} — {{ .blurb }}">
-                <span class="th-meta"><span class="id">{{ .id }}</span><svg class="sort-ic" viewBox="0 0 8 11" width="8" height="11" aria-hidden="true"><path class="up" d="M4 1L7.2 4.5H0.8Z"/><path class="dn" d="M4 10L0.8 6.5H7.2Z"/></svg></span>
-                <span class="th-title">{{ .name }}</span>
-              </button>
+              <div class="th-wrap">
+                <div class="th-top">
+                  <button type="button" class="th-sort-id" data-sort="{{ .id }}" title="{{ .id }} {{ .name }} — {{ .blurb }}">
+                    <span class="id">{{ .id }}</span><svg class="sort-ic" viewBox="0 0 8 11" width="8" height="11" aria-hidden="true"><path class="up" d="M4 1L7.2 4.5H0.8Z"/><path class="dn" d="M4 10L0.8 6.5H7.2Z"/></svg>
+                  </button>
+                  <button type="button" class="th-info" data-info="{{ .id }}" aria-label="About {{ .id }} {{ .name }}">i</button>
+                </div>
+                <button type="button" class="th-sort-title" data-sort="{{ .id }}">
+                  <span class="th-title">{{ .name }}</span>
+                </button>
+              </div>
             </th>
             {{- end }}
           </tr>
@@ -75,7 +91,7 @@
               <td class="name">
                 <button type="button" data-toggle="{{ $p.slug }}"><i class="sw"></i>{{ $p.name }}</button>
                 <span class="avg num">{{ $p.avg }}%</span>
-                <span class="kind">{{ $p.kind }} · <a class="vs-link" href="{{ $p.url }}">vs →</a></span>
+                <span class="kind">{{ if eq (int $p.paretoLayer) 0 }}<span class="fr-tag" title="On the 6-axis Pareto frontier: no surveyed protocol matches or beats it on every axis at once">frontier</span> {{ end }}{{ $p.kind }} · <a class="vs-link" href="{{ $p.url }}">vs →</a></span>
               </td>
               {{- range $data.axes }}
                 {{- $sc := index $p.scores .id -}}
@@ -94,6 +110,7 @@
         <span><i class="cd no"></i>not met</span>
         <span><i class="cd na"></i>does not apply</span>
         <span><i class="ak"></i>ahead of Dither in theory</span>
+        <span><span class="fr-tag">frontier</span> Pareto non-dominated</span>
         <span>small text: how</span>
         <span>hatched: designed, not built</span>
       </div>
@@ -201,13 +218,21 @@
   var axes = DATA.axes;
   var projects = DATA.projects;
   var dither = DATA.dither;
+  var frontierCount = projects.filter(function (p) { return p.paretoLayer === 0; }).length;
   var COLORS = ['var(--c1)', 'var(--c2)'];
   var picks = [];
-  if (projects.some(function (p) { return p.slug === 'freenet'; })) picks.push({ slug: 'freenet', slot: 0 });
-  if (projects.some(function (p) { return p.slug === 'tor'; })) picks.push({ slug: 'tor', slot: 1 });
+  var defPicks = DATA.defaultPicks || ['nostr', 'gnunet'];
+  defPicks.forEach(function (slug) {
+    if (picks.length < 2 && projects.some(function (p) { return p.slug === slug; })) {
+      picks.push({ slug: slug, slot: picks.length });
+    }
+  });
   if (!picks.length && projects.length) picks.push({ slug: projects[0].slug, slot: 0 });
-  var sortId = null;
+
+  /* Default sort matches Disp: Pareto frontier layers asc, 6-axis average desc */
+  var sortId = 'frontier';
   var sortDir = 'desc';
+  var isTouch = window.matchMedia && window.matchMedia('(hover: none)').matches;
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
@@ -238,28 +263,81 @@
       '<span class="how">' + esc(sc.how) + '</span></td>';
   }
 
+  function paretoRank(p) {
+    return -(p.paretoLayer || 0) * 1000 + p.avg;
+  }
+
+  function cycleSort(id) {
+    if (id === 'frontier') {
+      if (sortId !== 'frontier') {
+        sortId = 'frontier';
+        sortDir = 'desc';
+      } else if (sortDir === 'desc') {
+        sortDir = 'asc';
+      } else {
+        sortId = 'family';
+        sortDir = 'asc';
+      }
+    } else {
+      if (sortId !== id) {
+        sortId = id;
+        sortDir = 'desc';
+      } else if (sortDir === 'desc') {
+        sortDir = 'asc';
+      } else {
+        sortId = 'frontier';
+        sortDir = 'desc';
+      }
+    }
+    render();
+  }
+
   function render() {
     var rows = projects.slice();
-    if (sortId) {
+    if (sortId === 'family') {
+      rows.sort(function (a, b) { return (a.familyIndex || 0) - (b.familyIndex || 0); });
+    } else if (sortId === 'frontier') {
+      var mulF = sortDir === 'asc' ? -1 : 1;
+      rows.sort(function (a, b) {
+        var diff = paretoRank(b) - paretoRank(a);
+        if (diff !== 0) return diff * mulF;
+        return (a.familyIndex || 0) - (b.familyIndex || 0);
+      });
+    } else if (sortId) {
       var mul = sortDir === 'asc' ? -1 : 1;
       rows.sort(function (a, b) {
-        var diff = sortId === 'avg' ? (b.avg - a.avg) : (b.scores[sortId].pct - a.scores[sortId].pct);
+        var diff = b.scores[sortId].pct - a.scores[sortId].pct;
         if (diff !== 0) return diff * mul;
-        return b.avg - a.avg;
+        var pDiff = paretoRank(b) - paretoRank(a);
+        return pDiff !== 0 ? pDiff : (b.avg - a.avg);
       });
     }
 
-    var avgAria = sortId === 'avg' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none';
-    var head = '<thead><tr><th class="name' + (sortId === 'avg' ? ' on' : '') + '" aria-sort="' + avgAria + '">' +
-      '<button type="button" class="th-btn th-name" data-sort="avg" data-tip-avg="1">' +
-      '<span class="th-meta"><span class="id">' + projects.length + ' protocols</span><span class="sort-lbl">Avg ' + sortIcon('avg') + '</span></span>' +
-      '<span class="th-title">Project</span></button></th>' +
+    var nameAria = sortId === 'frontier' ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none';
+    var nameLabel = sortId === 'family' ? 'Family' : 'Pareto';
+    var head = '<thead><tr><th class="name' + (sortId === 'frontier' ? ' on' : '') + '" aria-sort="' + nameAria + '" data-tip-pareto="1">' +
+      '<div class="th-wrap th-name-wrap">' +
+        '<div class="th-top">' +
+          '<button type="button" class="th-sort-id" data-sort="frontier">' +
+            '<span class="id">' + projects.length + ' protocols</span>' +
+            '<span class="sort-lbl">' + nameLabel + ' ' + sortIcon('frontier') + '</span>' +
+          '</button>' +
+          '<button type="button" class="th-info" data-info="frontier" aria-label="About Pareto frontier sort">i</button>' +
+        '</div>' +
+        '<button type="button" class="th-sort-title" data-sort="frontier"><span class="th-title">Project</span></button>' +
+      '</div></th>' +
       axes.map(function (a) {
         var aria = sortId === a.id ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none';
-        return '<th class="' + (sortId === a.id ? 'on' : '') + '" aria-sort="' + aria + '">' +
-          '<button type="button" class="th-btn" data-sort="' + esc(a.id) + '" data-tip-header="' + esc(a.id) + '">' +
-          '<span class="th-meta"><span class="id">' + esc(a.id) + '</span>' + sortIcon(a.id) + '</span>' +
-          '<span class="th-title">' + esc(a.name) + '</span></button></th>';
+        return '<th class="' + (sortId === a.id ? 'on' : '') + '" aria-sort="' + aria + '" data-tip-header="' + esc(a.id) + '">' +
+          '<div class="th-wrap">' +
+            '<div class="th-top">' +
+              '<button type="button" class="th-sort-id" data-sort="' + esc(a.id) + '">' +
+                '<span class="id">' + esc(a.id) + '</span>' + sortIcon(a.id) +
+              '</button>' +
+              '<button type="button" class="th-info" data-info="' + esc(a.id) + '" aria-label="About ' + esc(a.id) + ' ' + esc(a.name) + '">i</button>' +
+            '</div>' +
+            '<button type="button" class="th-sort-title" data-sort="' + esc(a.id) + '"><span class="th-title">' + esc(a.name) + '</span></button>' +
+          '</div></th>';
       }).join('') + '</tr></thead>';
 
     function drow(k, label, note, avgVal) {
@@ -273,31 +351,21 @@
       drow('today', 'Dither today', dither.todayNote, dither.todayAvg) +
       rows.map(function (p) {
         var pk = picks.find(function (x) { return x.slug === p.slug; });
+        var fr = p.paretoLayer === 0 ? '<span class="fr-tag" title="On the 6-axis Pareto frontier: no surveyed protocol matches or beats it on every axis at once">frontier</span> ' : '';
         return '<tr class="' + (pk ? 'picked' : '') + '" style="' + (pk ? '--pc:' + COLORS[pk.slot] : '') + '">' +
           '<td class="name"><button type="button" data-toggle="' + esc(p.slug) + '" aria-pressed="' + (pk ? 'true' : 'false') + '"><i class="sw" aria-hidden="true"></i>' + esc(p.name) + '</button>' +
           '<span class="avg num">' + p.avg + '%</span>' +
-          '<span class="kind">' + esc(p.kind) + ' · <a class="vs-link" href="' + esc(p.url) + '">vs →</a></span></td>' +
+          '<span class="kind">' + fr + esc(p.kind) + ' · <a class="vs-link" href="' + esc(p.url) + '">vs →</a></span></td>' +
           axes.map(function (a) { return cellHtml(p.scores[a.id], a, p.slug, true); }).join('') + '</tr>';
       }).join('');
 
     var tbl = document.getElementById('matrix-table');
     tbl.innerHTML = head + '<tbody>' + body + '</tbody>';
     var TIP = window.DitherScoreTip;
-    if (TIP) TIP.hide();
+    if (TIP) TIP.close();
+
     tbl.querySelectorAll('[data-sort]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var id = btn.dataset.sort;
-        if (sortId !== id) {
-          sortId = id;
-          sortDir = 'desc';
-        } else if (sortDir === 'desc') {
-          sortDir = 'asc';
-        } else {
-          sortId = null;
-          sortDir = 'desc';
-        }
-        render();
-      });
+      btn.addEventListener('click', function () { cycleSort(btn.dataset.sort); });
     });
 
     if (TIP) {
@@ -306,60 +374,99 @@
       var projBySlug = {};
       projects.forEach(function (p) { projBySlug[p.slug] = p; });
 
-      tbl.querySelectorAll('[data-tip-row]').forEach(function (td) {
-        function trigger(ev) {
-          var rk = td.dataset.tipRow;
-          var ax = axById[td.dataset.tipAx];
-          if (!ax) return;
-          if (rk === '__theory') {
-            TIP.showScore(ev, td, 'Dither in theory', ax, dither.theory[ax.id], { isDither: true, isTheory: true });
-          } else if (rk === '__today') {
-            TIP.showScore(ev, td, 'Dither today', ax, dither.today[ax.id], { isDither: true });
-          } else if (projBySlug[rk]) {
-            var p = projBySlug[rk];
-            TIP.showScore(ev, td, p.name, ax, p.scores[ax.id], { isDither: false });
-          }
-        }
-        td.addEventListener('mouseenter', trigger);
-        td.addEventListener('mousemove', function (ev) { TIP.move(ev, td); });
-        td.addEventListener('mouseleave', TIP.hide);
-        td.addEventListener('focus', function () { trigger(null); });
-        td.addEventListener('blur', TIP.hide);
-      });
-
-      tbl.querySelectorAll('[data-tip-header]').forEach(function (btn) {
-        var ax = axById[btn.dataset.tipHeader];
+      function showCell(ev, td, pin) {
+        var rk = td.dataset.tipRow;
+        var ax = axById[td.dataset.tipAx];
         if (!ax) return;
-        btn.addEventListener('mouseenter', function (ev) { TIP.showAxis(ev, btn, ax); });
-        btn.addEventListener('mousemove', function (ev) { TIP.move(ev, btn); });
-        btn.addEventListener('mouseleave', TIP.hide);
-        btn.addEventListener('focus', function () { TIP.showAxis(null, btn, ax); });
-        btn.addEventListener('blur', TIP.hide);
+        if (rk === '__theory') {
+          TIP.showScore(ev, td, 'Dither in theory', ax, dither.theory[ax.id], { isDither: true, isTheory: true, pin: pin });
+        } else if (rk === '__today') {
+          TIP.showScore(ev, td, 'Dither today', ax, dither.today[ax.id], { isDither: true, pin: pin });
+        } else if (projBySlug[rk]) {
+          var p = projBySlug[rk];
+          TIP.showScore(ev, td, p.name, ax, p.scores[ax.id], { isDither: false, pin: pin });
+        }
+      }
+
+      tbl.querySelectorAll('[data-tip-row]').forEach(function (td) {
+        if (!isTouch) {
+          td.addEventListener('mouseenter', function (ev) { showCell(ev, td, false); });
+          td.addEventListener('mousemove', function (ev) { TIP.move(ev, td); });
+          td.addEventListener('mouseleave', TIP.hide);
+        }
+        td.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          showCell(ev, td, true);
+        });
+        td.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            showCell(null, td, true);
+          }
+        });
       });
 
-      var avgBtn = tbl.querySelector('[data-tip-avg]');
-      if (avgBtn) {
-        avgBtn.addEventListener('mouseenter', function (ev) { TIP.showAvg(ev, avgBtn, projects.length); });
-        avgBtn.addEventListener('mousemove', function (ev) { TIP.move(ev, avgBtn); });
-        avgBtn.addEventListener('mouseleave', TIP.hide);
-        avgBtn.addEventListener('focus', function () { TIP.showAvg(null, avgBtn, projects.length); });
-        avgBtn.addEventListener('blur', TIP.hide);
+      /* Desktop hover on column headers; explicit click/tap on `i` opens info without sorting */
+      tbl.querySelectorAll('th[data-tip-header]').forEach(function (th) {
+        var ax = axById[th.dataset.tipHeader];
+        if (!ax) return;
+        if (!isTouch) {
+          th.addEventListener('mouseenter', function (ev) { TIP.showAxis(ev, th, ax, { pin: false }); });
+          th.addEventListener('mousemove', function (ev) { TIP.move(ev, th); });
+          th.addEventListener('mouseleave', TIP.hide);
+        }
+      });
+
+      var paretoTh = tbl.querySelector('th[data-tip-pareto]');
+      if (paretoTh && !isTouch) {
+        paretoTh.addEventListener('mouseenter', function (ev) { TIP.showPareto(ev, paretoTh, projects.length, frontierCount, { pin: false }); });
+        paretoTh.addEventListener('mousemove', function (ev) { TIP.move(ev, paretoTh); });
+        paretoTh.addEventListener('mouseleave', TIP.hide);
       }
+
+      tbl.querySelectorAll('.th-info').forEach(function (btn) {
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          var target = btn.dataset.info;
+          if (target === 'frontier') {
+            TIP.showPareto(ev, btn, projects.length, frontierCount, {
+              pin: true,
+              actionLabel: sortId === 'frontier' && sortDir === 'desc' ? 'Group by family' : 'Reset to Pareto ↓',
+              onAction: function () {
+                if (sortId === 'frontier' && sortDir === 'desc') { sortId = 'family'; sortDir = 'asc'; }
+                else { sortId = 'frontier'; sortDir = 'desc'; }
+                render();
+              }
+            });
+          } else {
+            var ax = axById[target];
+            if (!ax) return;
+            TIP.showAxis(ev, btn, ax, {
+              pin: true,
+              actionLabel: 'Sort by ' + ax.id + ' ↓',
+              onAction: function () { sortId = ax.id; sortDir = 'desc'; render(); }
+            });
+          }
+        });
+      });
     }
 
     var statusEl = document.getElementById('sort-status');
     if (statusEl) {
-      if (sortId) {
-        var label = sortId === 'avg' ? 'Average' : (sortId + ' ' + axes.find(function (a) { return a.id === sortId; }).name);
-        statusEl.innerHTML = 'sorted by <strong>' + esc(label) + '</strong> ' + (sortDir === 'desc' ? '↓' : '↑') +
-          ' · <button type="button" class="reset-sort">reset</button>';
+      if (sortId === 'frontier' && sortDir === 'desc') {
+        statusEl.innerHTML = 'default: <strong>Pareto frontier ↓</strong>';
+      } else {
+        var label = sortId === 'family'
+          ? 'Family order'
+          : sortId === 'frontier'
+            ? ('Pareto frontier ' + (sortDir === 'desc' ? '↓' : '↑'))
+            : (sortId + ' ' + axes.find(function (a) { return a.id === sortId; }).name + ' ' + (sortDir === 'desc' ? '↓' : '↑'));
+        statusEl.innerHTML = 'sorted by <strong>' + esc(label) + '</strong> · <button type="button" class="reset-sort">reset</button>';
         statusEl.querySelector('.reset-sort').addEventListener('click', function () {
-          sortId = null;
+          sortId = 'frontier';
           sortDir = 'desc';
           render();
         });
-      } else {
-        statusEl.innerHTML = '';
       }
     }
     tbl.querySelectorAll('[data-toggle]').forEach(function (btn) {
