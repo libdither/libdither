@@ -537,7 +537,7 @@ def build_compare_json(
     rw_web = lambda s: rewrite_links(s, "website", slug_to_anchor)
 
     json_projects = []
-    for p in projects:
+    for fam_idx, p in enumerate(projects):
         json_projects.append(
             {
                 "slug": p["slug"],
@@ -548,6 +548,7 @@ def build_compare_json(
                 "url": f"/compare/{p['slug']}/",
                 "docsUrl": f"/docs/comparisons.html#{p['anchor']}",
                 "sourceFile": f"research/awesome-protocols/{p['file']}",
+                "familyIndex": fam_idx,
                 "avg": avg_pct(by_name[p["name"]], axes),
                 "scores": pack_scores(p["name"], by_name[p["name"]], True),
                 "issues": [inline_md_to_html(rw_web(x)) for x in p["issues"]],
@@ -558,6 +559,33 @@ def build_compare_json(
                 "hasNotes": bool(p["notes"]),
             }
         )
+
+    # Pareto frontier peeling (matching Disp's comparison rubric):
+    # Layer 0 = non-dominated frontier (no other surveyed protocol matches or
+    # beats it on every axis at once); ties within each layer break by average desc.
+    axis_ids = [a["id"] for a in axes]
+
+    def score_vec(proj: dict[str, Any]) -> list[int]:
+        return [proj["scores"][aid]["pct"] for aid in axis_ids]
+
+    def dominates(a: list[int], b: list[int]) -> bool:
+        return all(x >= y for x, y in zip(a, b)) and any(x > y for x, y in zip(a, b))
+
+    pool = list(json_projects)
+    layer = 0
+    while pool:
+        vecs = {p["slug"]: score_vec(p) for p in pool}
+        front = [
+            p for p in pool
+            if not any(q is not p and dominates(vecs[q["slug"]], vecs[p["slug"]]) for q in pool)
+        ]
+        front_slugs = {p["slug"] for p in front}
+        for p in front:
+            p["paretoLayer"] = layer
+        pool = [p for p in pool if p["slug"] not in front_slugs]
+        layer += 1
+
+    json_projects.sort(key=lambda p: (p["paretoLayer"], -p["avg"], p["familyIndex"]))
 
     # Precompute static radar SVG geometry for zero-JS first paint
     R = 98.0
@@ -578,9 +606,9 @@ def build_compare_json(
         return [" ".join(parts[:mid]), " ".join(parts[mid:])]
 
     by_slug = {p["slug"]: p for p in json_projects}
-    default_picks = [s for s in ("freenet", "tor") if s in by_slug]
+    default_picks = [s for s in ("nostr", "gnunet") if s in by_slug]
     if not default_picks and json_projects:
-        default_picks = [json_projects[0]["slug"]]
+        default_picks = [p["slug"] for p in json_projects[:2]]
 
     radar_rings = [
         {"points": poly([r * 100.0] * n_axes), "strokeWidth": 1.2 if r == 1.0 else 0.7}

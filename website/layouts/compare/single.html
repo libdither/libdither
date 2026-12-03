@@ -116,6 +116,7 @@
   var D = JSON.parse(document.getElementById('versus-tip-data').textContent);
   var axById = {};
   D.axes.forEach(function (a) { axById[a.id] = a; });
+  var isTouch = window.matchMedia && window.matchMedia('(hover: none)').matches;
   document.querySelectorAll('[data-bell-ax]').forEach(function (row) {
     var ax = axById[row.dataset.bellAx];
     if (!ax) return;
@@ -124,14 +125,24 @@
     var th = D.dither.theory[ax.id];
     var td = D.dither.today[ax.id];
     var foot = 'Dither in theory: <strong>' + th.pct + '%</strong> (' + th.vals.join(' · ') + ') · today ' + td.pct + '%';
-    function trigger(ev) {
-      TIP.showScore(ev, row, D.proj.name, ax, ps, { isDither: false, footerHtml: foot });
+    function trigger(ev, pin) {
+      TIP.showScore(ev, row, D.proj.name, ax, ps, { isDither: false, footerHtml: foot, pin: pin });
     }
-    row.addEventListener('mouseenter', trigger);
-    row.addEventListener('mousemove', function (ev) { TIP.move(ev, row); });
-    row.addEventListener('mouseleave', TIP.hide);
-    row.addEventListener('focus', function () { trigger(null); });
-    row.addEventListener('blur', TIP.hide);
+    if (!isTouch) {
+      row.addEventListener('mouseenter', function (ev) { trigger(ev, false); });
+      row.addEventListener('mousemove', function (ev) { TIP.move(ev, row); });
+      row.addEventListener('mouseleave', TIP.hide);
+    }
+    row.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      trigger(ev, true);
+    });
+    row.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        trigger(null, true);
+      }
+    });
   });
 })();
 </script>

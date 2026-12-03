@@ -1,12 +1,20 @@
+<div class="score-sheet-backdrop" id="score-sheet-backdrop" aria-hidden="true"></div>
 <div class="score-tip" id="score-tip" role="tooltip" aria-hidden="true"></div>
 <script>
 window.DitherScoreTip = (function () {
   var el = document.getElementById('score-tip');
+  var backdrop = document.getElementById('score-sheet-backdrop');
+  var pinned = false;
+  var activeAnchor = null;
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
+  }
+
+  function useSheet() {
+    return window.innerWidth <= 760 || (window.matchMedia && window.matchMedia('(hover: none)').matches);
   }
 
   function levelWord(pct) {
@@ -25,15 +33,26 @@ window.DitherScoreTip = (function () {
     return { cls: 'no', text: 'not met' };
   }
 
+  function clearAnchor() {
+    if (activeAnchor) {
+      activeAnchor.classList.remove('inspected', 'active');
+      activeAnchor = null;
+    }
+  }
+
   function place(ev, anchorEl) {
+    if (el.classList.contains('sheet')) {
+      el.style.left = '';
+      el.style.top = '';
+      return;
+    }
     var rect = el.getBoundingClientRect();
     var vw = window.innerWidth;
     var vh = window.innerHeight;
-    var cx, cy, flip;
     if (ev && typeof ev.clientX === 'number' && (ev.clientX || ev.clientY)) {
-      cx = ev.clientX;
-      cy = ev.clientY;
-      flip = cy > vh * 0.52;
+      var cx = ev.clientX;
+      var cy = ev.clientY;
+      var flip = cy > vh * 0.52;
       var x = cx + 14;
       if (x + rect.width + 12 > vw) x = cx - rect.width - 14;
       x = Math.max(12, Math.min(x, vw - rect.width - 12));
@@ -51,16 +70,76 @@ window.DitherScoreTip = (function () {
     }
   }
 
-  function open(html, cls, ev, anchorEl) {
-    el.className = 'score-tip show' + (cls ? (' ' + cls) : '');
-    el.innerHTML = html;
-    el.setAttribute('aria-hidden', 'false');
-    place(ev, anchorEl);
+  function hide(force) {
+    if (pinned && !force) return;
+    pinned = false;
+    clearAnchor();
+    el.className = 'score-tip';
+    el.style.left = '';
+    el.style.top = '';
+    el.setAttribute('aria-hidden', 'true');
+    el.setAttribute('role', 'tooltip');
+    if (backdrop) {
+      backdrop.classList.remove('show');
+      backdrop.setAttribute('aria-hidden', 'true');
+    }
   }
 
-  function hide() {
-    el.className = 'score-tip';
-    el.setAttribute('aria-hidden', 'true');
+  function open(html, cls, ev, anchorEl, opts) {
+    opts = opts || {};
+    var wantPin = !!opts.pin;
+    // Don't let desktop hover clobber a pinned popup
+    if (pinned && !wantPin) return;
+
+    if (wantPin && activeAnchor && activeAnchor === anchorEl && el.classList.contains('show')) {
+      hide(true);
+      return;
+    }
+
+    clearAnchor();
+    pinned = wantPin;
+    var sheetMode = wantPin && useSheet();
+
+    var fullHtml = html;
+    if (wantPin) {
+      fullHtml = '<button type="button" class="tip-close" aria-label="Close">&times;</button>' + fullHtml;
+    }
+    if (wantPin && opts.actionLabel && typeof opts.onAction === 'function') {
+      fullHtml += '<div class="tip-actions"><button type="button" class="tip-action-btn">' + esc(opts.actionLabel) + '</button></div>';
+    }
+
+    var classes = ['score-tip', 'show'];
+    if (cls) classes.push(cls);
+    if (wantPin) classes.push('pinned');
+    if (sheetMode) classes.push('sheet');
+    el.className = classes.join(' ');
+    el.innerHTML = fullHtml;
+    el.setAttribute('aria-hidden', 'false');
+    el.setAttribute('role', sheetMode ? 'dialog' : 'tooltip');
+
+    if (wantPin && anchorEl) {
+      activeAnchor = anchorEl;
+      anchorEl.classList.add(anchorEl.classList.contains('th-info') ? 'active' : 'inspected');
+    }
+
+    if (backdrop) {
+      backdrop.classList.toggle('show', sheetMode);
+      backdrop.setAttribute('aria-hidden', sheetMode ? 'false' : 'true');
+    }
+
+    var closeBtn = el.querySelector('.tip-close');
+    if (closeBtn) closeBtn.addEventListener('click', function () { hide(true); });
+
+    var actBtn = el.querySelector('.tip-action-btn');
+    if (actBtn && typeof opts.onAction === 'function') {
+      actBtn.addEventListener('click', function () {
+        var fn = opts.onAction;
+        hide(true);
+        fn();
+      });
+    }
+
+    place(sheetMode ? null : ev, anchorEl);
   }
 
   function showScore(ev, anchorEl, name, ax, sc, opts) {
@@ -90,10 +169,11 @@ window.DitherScoreTip = (function () {
     var cls = '';
     if (!opts.isDither && sc.ahead) cls = 'ahead';
     else if (opts.isTheory) cls = 'theory';
-    open(html, cls, ev, anchorEl);
+    open(html, cls, ev, anchorEl, opts);
   }
 
-  function showAxis(ev, anchorEl, ax) {
+  function showAxis(ev, anchorEl, ax, opts) {
+    opts = opts || {};
     var details = ax.clauseDetails || ax.clauses.map(function (c, i) {
       return { key: String.fromCharCode(97 + i), label: c, detail: '', weight: null };
     });
@@ -106,28 +186,52 @@ window.DitherScoreTip = (function () {
     var html =
       '<div class="tip-head">' +
         '<span class="tip-title">' + esc(ax.id) + ' ' + esc(ax.name) + '</span>' +
-        '<span class="tip-pct wt">click to sort</span>' +
+        (!opts.pin ? '<span class="tip-pct wt">click header to sort</span>' : '') +
       '</div>' +
       '<div class="tip-sub">' + esc(ax.blurb) + '</div>' +
       '<div class="tip-clauses">' + list + '</div>' +
       '<div class="tip-foot">Clauses score 0, ½(route) or 1; axis % is their weighted mean.</div>';
-    open(html, '', ev, anchorEl);
+    open(html, '', ev, anchorEl, opts);
   }
 
-  function showAvg(ev, anchorEl, count) {
+  function showPareto(ev, anchorEl, count, frontierCount, opts) {
+    opts = opts || {};
     var html =
       '<div class="tip-head">' +
-        '<span class="tip-title">Project average</span>' +
-        '<span class="tip-pct wt">click to sort</span>' +
+        '<span class="tip-title">Pareto frontier sort</span>' +
+        (!opts.pin ? '<span class="tip-pct wt">click header to cycle</span>' : '') +
       '</div>' +
-      '<div class="tip-sub">' + count + ' surveyed protocols</div>' +
-      '<div class="tip-foot">Unweighted mean across all axes. Click to cycle highest → lowest → grouped by family.</div>';
-    open(html, '', ev, anchorEl);
+      '<div class="tip-sub">' + frontierCount + ' of ' + count + ' surveyed protocols on the frontier</div>' +
+      '<div class="tip-why" style="margin-top:0;padding-top:0;border-top:0;font-style:normal"><strong>Frontier</strong> protocols are non-dominated: no other surveyed project matches or beats them on every axis at once. Peeling off successive layers keeps strong single-axis specialists near the top, with the 6-axis average breaking ties inside each layer.</div>' +
+      '<div class="tip-foot">Click Project to cycle: Pareto ↓ (default) → Pareto ↑ → grouped by family.</div>';
+    open(html, '', ev, anchorEl, opts);
   }
 
-  window.addEventListener('scroll', hide, { passive: true, capture: true });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+  function move(ev, anchorEl) {
+    if (pinned) return;
+    place(ev, anchorEl);
+  }
 
-  return { showScore: showScore, showAxis: showAxis, showAvg: showAvg, move: place, hide: hide };
+  if (backdrop) {
+    backdrop.addEventListener('click', function () { hide(true); });
+  }
+  document.addEventListener('click', function (e) {
+    if (!pinned) return;
+    if (el.contains(e.target)) return;
+    if (activeAnchor && activeAnchor.contains(e.target)) return;
+    hide(true);
+  });
+  window.addEventListener('scroll', function () { if (!pinned) hide(true); }, { passive: true, capture: true });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(true); });
+
+  return {
+    showScore: showScore,
+    showAxis: showAxis,
+    showPareto: showPareto,
+    move: move,
+    hide: function () { hide(false); },
+    close: function () { hide(true); },
+    isPinned: function () { return pinned; }
+  };
 })();
 </script>
