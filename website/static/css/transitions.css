@@ -1,6 +1,11 @@
-/* Pure-CSS cross-document View Transitions & top-bar micro-animations across /, /docs/, /compare/ */
+/* Pure-CSS cross-document View Transitions (no-JS fallback) + live soft-router
+ * continuous animations & top-bar micro-animations across /, /docs/, /compare/ */
 @view-transition {
   navigation: auto;
+}
+
+html {
+  background: var(--bg);
 }
 
 /* ====== Top status bar indicators (shared across /, /compare/, /docs/) ====== */
@@ -275,28 +280,143 @@ nav.top .nav-indicator {
   animation: vt-rise-in 270ms cubic-bezier(0.22, 1, 0.36, 1) 145ms both;
 }
 
-/* ====== Progressive JS fallback for browsers without cross-document View Transitions ====== */
+/* ====== Live soft-router continuous OUT -> swap -> IN choreography ======
+ * Runs inside the live DOM (no full page reload) in every browser (Firefox, Safari,
+ * Chromium, mobile), eliminating blank-frame flickers completely. */
+html.sr-animating,
+html.sr-in,
+html.sr-in-ch {
+  overflow-x: clip;
+}
+
+/* Phase 2 — IN transitions (active when sr-in / sr-in-ch is removed) */
+html.sr-animating .page-main,
+html.sr-animating #doc-main {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+html.sr-animating .toc-right-inner {
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1), opacity 210ms ease;
+}
+html.sr-animating nav.top .search-trigger {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1) 40ms, opacity 220ms ease 40ms;
+}
+html.sr-animating .docs-page .pager {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1) 70ms, opacity 240ms ease 70ms;
+}
 @media (min-width: 901px) {
-  html.vt-fb-docs aside.toc-left {
-    animation: vt-from-left 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  html.sr-animating aside.toc-left {
+    transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
   }
 }
 @media (min-width: 1181px) {
-  html.vt-fb-docs aside.toc-right {
-    animation: vt-from-right 340ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+  html.sr-animating aside.toc-right {
+    transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1) 45ms, opacity 240ms ease 45ms;
   }
-}
-html.vt-fb-docs .pager {
-  animation: vt-from-bottom 320ms cubic-bezier(0.22, 1, 0.36, 1) 65ms both;
-}
-html.vt-fb-docs .doc-main,
-html.vt-fb-page .page-main {
-  animation: vt-rise-in 270ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @media (min-width: 981px) {
-  html.vt-fb-page .radar-box {
-    animation: vt-from-right 340ms cubic-bezier(0.22, 1, 0.36, 1) 45ms both;
+  html.sr-animating .radar-box {
+    transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1) 45ms, opacity 240ms ease 45ms;
   }
+}
+
+/* Phase 1 — OUT (cross-section): snappy ease-in clear before atomic DOM+CSS swap */
+html.sr-animating.sr-out .page-main,
+html.sr-animating.sr-out #doc-main {
+  transition: transform 145ms cubic-bezier(0.4, 0, 1, 1), opacity 140ms ease;
+  opacity: 0;
+  transform: translateY(-8px);
+}
+html.sr-animating.sr-out nav.top .search-trigger {
+  transition: transform 140ms cubic-bezier(0.4, 0, 1, 1), opacity 120ms ease;
+  opacity: 0;
+  transform: translateX(-14px);
+}
+html.sr-animating.sr-out.sr-to-home nav.top .nav-indicator {
+  transform-origin: left center;
+  transition: transform 140ms cubic-bezier(0.4, 0, 1, 1), opacity 120ms ease;
+  opacity: 0;
+  transform: scaleX(0);
+}
+html.sr-animating.sr-out .docs-page .pager {
+  transition: transform 150ms cubic-bezier(0.4, 0, 1, 1), opacity 140ms ease;
+  opacity: 0;
+  transform: translateY(28px);
+}
+@media (min-width: 901px) {
+  html.sr-animating.sr-out aside.toc-left {
+    transition: transform 160ms cubic-bezier(0.4, 0, 1, 1), opacity 145ms ease;
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+@media (min-width: 1181px) {
+  html.sr-animating.sr-out aside.toc-right {
+    transition: transform 155ms cubic-bezier(0.4, 0, 1, 1), opacity 145ms ease;
+    opacity: 0;
+    transform: translateX(48px);
+  }
+}
+@media (min-width: 981px) {
+  html.sr-animating.sr-out .radar-box {
+    transition: transform 155ms cubic-bezier(0.4, 0, 1, 1), opacity 145ms ease;
+    opacity: 0;
+    transform: translateX(48px);
+  }
+}
+
+/* Phase 2 — Pre-entry positions (snapped with zero transition before gliding in) */
+html.sr-in .page-main,
+html.sr-in #doc-main {
+  transition: none !important;
+  opacity: 0;
+  transform: translateY(12px);
+}
+html.sr-in nav.top .search-trigger {
+  transition: none !important;
+  opacity: 0;
+  transform: translateX(-14px);
+}
+html.sr-in .docs-page .pager {
+  transition: none !important;
+  opacity: 0;
+  transform: translateY(32px);
+}
+@media (min-width: 901px) {
+  html.sr-in aside.toc-left {
+    transition: none !important;
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+@media (min-width: 1181px) {
+  html.sr-in aside.toc-right {
+    transition: none !important;
+    opacity: 0;
+    transform: translateX(48px);
+  }
+}
+@media (min-width: 981px) {
+  html.sr-in .radar-box {
+    transition: none !important;
+    opacity: 0;
+    transform: translateX(48px);
+  }
+}
+
+/* Fast path — Docs chapter switch (sidebar, top bar, search stay pinned in place) */
+html.sr-animating.sr-out-ch #doc-main,
+html.sr-animating.sr-out-ch .toc-right-inner,
+html.sr-animating.sr-out-ch .docs-page .pager {
+  transition: transform 115ms cubic-bezier(0.4, 0, 1, 1), opacity 110ms ease;
+  opacity: 0;
+  transform: translateY(-6px);
+}
+html.sr-in-ch #doc-main,
+html.sr-in-ch .toc-right-inner,
+html.sr-in-ch .docs-page .pager {
+  transition: none !important;
+  opacity: 0;
+  transform: translateY(10px);
 }
 
 /* ====== Respect reduced motion everywhere ====== */
@@ -314,15 +434,16 @@ html.vt-fb-page .page-main {
   html.theme-animating .doc-body pre,
   html.theme-animating .search-trigger,
   html.theme-animating .card,
-  html.theme-animating .approach-box {
+  html.theme-animating .approach-box,
+  html.sr-animating .page-main,
+  html.sr-animating #doc-main,
+  html.sr-animating .toc-right-inner,
+  html.sr-animating nav.top .search-trigger,
+  html.sr-animating nav.top .nav-indicator,
+  html.sr-animating .docs-page .pager,
+  html.sr-animating aside.toc-left,
+  html.sr-animating aside.toc-right,
+  html.sr-animating .radar-box {
     transition: none !important;
-  }
-  html.vt-fb-docs aside.toc-left,
-  html.vt-fb-docs aside.toc-right,
-  html.vt-fb-docs .pager,
-  html.vt-fb-docs .doc-main,
-  html.vt-fb-page .page-main,
-  html.vt-fb-page .radar-box {
-    animation: none !important;
   }
 }

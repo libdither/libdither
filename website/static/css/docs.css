@@ -75,6 +75,7 @@
 * { box-sizing: border-box; }
 
 html {
+  background: var(--bg);
   scroll-padding-top: calc(var(--header-h) + 20px);
 }
 

@@ -9,7 +9,7 @@
   <title>{{ $proj.name }} vs Dither · Dither</title>
   <meta name="description" content="Head-to-head comparison of {{ $proj.name }} and Dither across {{ len $data.axes }} decentralized protocol axes.">
 {{ partial "theme-head.html" . }}{{ partial "transitions-head.html" . }}  <link rel="stylesheet" href="/css/transitions.css">
-  <link rel="stylesheet" href="/css/compare.css">
+  <link rel="stylesheet" href="/css/compare.css" data-page-css>
 </head>
 <body>
 <div class="page versus-page">
@@ -109,42 +109,6 @@
 
 {{ partial "footer.html" . }}</div>
 {{ partial "score-tip.html" . }}<script id="versus-tip-data" type="application/json">{{ dict "axes" $data.axes "proj" $proj "dither" $data.dither | jsonify | safeJS }}</script>
-<script>
-(function () {
-  var TIP = window.DitherScoreTip;
-  if (!TIP) return;
-  var D = JSON.parse(document.getElementById('versus-tip-data').textContent);
-  var axById = {};
-  D.axes.forEach(function (a) { axById[a.id] = a; });
-  var isTouch = window.matchMedia && window.matchMedia('(hover: none)').matches;
-  document.querySelectorAll('[data-bell-ax]').forEach(function (row) {
-    var ax = axById[row.dataset.bellAx];
-    if (!ax) return;
-    row.removeAttribute('title');
-    var ps = D.proj.scores[ax.id];
-    var th = D.dither.theory[ax.id];
-    var td = D.dither.today[ax.id];
-    var foot = 'Dither in theory: <strong>' + th.pct + '%</strong> (' + th.vals.join(' · ') + ') · today ' + td.pct + '%';
-    function trigger(ev, pin) {
-      TIP.showScore(ev, row, D.proj.name, ax, ps, { isDither: false, footerHtml: foot, pin: pin });
-    }
-    if (!isTouch) {
-      row.addEventListener('mouseenter', function (ev) { trigger(ev, false); });
-      row.addEventListener('mousemove', function (ev) { TIP.move(ev, row); });
-      row.addEventListener('mouseleave', TIP.hide);
-    }
-    row.addEventListener('click', function (ev) {
-      ev.stopPropagation();
-      trigger(ev, true);
-    });
-    row.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Enter' || ev.key === ' ') {
-        ev.preventDefault();
-        trigger(null, true);
-      }
-    });
-  });
-})();
-</script>
+<script src="/js/compare.js" defer data-page-js></script>
 {{ partial "theme-script.html" . }}</body>
 </html>
