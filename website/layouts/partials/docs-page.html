@@ -13,9 +13,9 @@
   <link rel="canonical" href="{{ . }}">
   {{- end }}
 {{ partial "theme-head.html" . }}{{ partial "transitions-head.html" . }}  <link rel="stylesheet" href="/css/transitions.css">
-  <link rel="stylesheet" href="/css/docs.css">
+  <link rel="stylesheet" href="/css/docs.css" data-page-css>
   {{- if .Params.hasMath }}
-  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css" data-page-css>
   {{- end }}
 </head>
 <body class="docs-page">
@@ -117,6 +117,6 @@
     </div>
   </div>
 
-  <script src="/js/docs.js" defer></script>
+  <script src="/js/docs.js" defer data-page-js></script>
 {{ partial "theme-script.html" . }}</body>
 </html>
