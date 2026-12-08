@@ -1,0 +1,20 @@
+{{- $data := .Site.Data.compare -}}
+{{- $ditherTheory := dict -}}
+{{- range $axId, $sc := $data.dither.theory -}}
+  {{- $ditherTheory = merge $ditherTheory (dict $axId (dict "pct" $sc.pct "dots" $sc.dots "how" $sc.how "vals" $sc.vals "why" $sc.why "prov" $sc.prov "ahead" $sc.ahead)) -}}
+{{- end -}}
+{{- $ditherToday := dict -}}
+{{- range $axId, $sc := $data.dither.today -}}
+  {{- $ditherToday = merge $ditherToday (dict $axId (dict "pct" $sc.pct "dots" $sc.dots "how" $sc.how "vals" $sc.vals "why" $sc.why "prov" $sc.prov "ahead" $sc.ahead)) -}}
+{{- end -}}
+{{- $dither := dict "theoryAvg" $data.dither.theoryAvg "todayAvg" $data.dither.todayAvg "todayNote" $data.dither.todayNote "theory" $ditherTheory "today" $ditherToday -}}
+{{- $projects := slice -}}
+{{- range $data.projects -}}
+  {{- $p := . -}}
+  {{- $scores := dict -}}
+  {{- range $axId, $sc := $p.scores -}}
+    {{- $scores = merge $scores (dict $axId (dict "pct" $sc.pct "dots" $sc.dots "how" $sc.how "vals" $sc.vals "why" $sc.why "prov" $sc.prov "ahead" $sc.ahead)) -}}
+  {{- end -}}
+  {{- $projects = $projects | append (dict "slug" $p.slug "name" $p.name "kind" $p.kind "status" $p.status "url" $p.url "familyIndex" $p.familyIndex "paretoLayer" $p.paretoLayer "avg" $p.avg "scores" $scores "issues" $p.issues "approach" $p.approach "learn" $p.learn "honesty" $p.honesty) -}}
+{{- end -}}
+{{- dict "axes" $data.axes "defaultPicks" $data.defaultPicks "dither" $dither "projects" $projects | jsonify -}}

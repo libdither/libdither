@@ -42,14 +42,15 @@ nav.top .links a {
   position: absolute;
   left: 0;
   bottom: 0;
+  width: 1px;
   height: 1.5px;
   background: var(--fg);
   border-radius: 1px;
   pointer-events: none;
   opacity: 0;
+  transform-origin: left center;
   transition:
     transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 260ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 140ms ease,
     background-color 220ms ease;
 }
@@ -73,59 +74,59 @@ html.theme-animating .approach-box {
     border-color 240ms ease;
 }
 
-/* ====== Named View Transition regions ====== */
+/* ====== Named View Transition regions (no-JS MPA fallback only) ====== */
 /* Every top-bar item glides individually across /, /compare/, /docs/ */
-nav.top .brand {
+html:not(.sr-enabled) nav.top .brand {
   view-transition-name: site-brand;
 }
 
-nav.top .search-trigger {
+html:not(.sr-enabled) nav.top .search-trigger {
   view-transition-name: site-search;
 }
 
-nav.top a[data-nav-item="docs"] {
+html:not(.sr-enabled) nav.top a[data-nav-item="docs"] {
   view-transition-name: nav-docs;
 }
 
-nav.top a[data-nav-item="compare"] {
+html:not(.sr-enabled) nav.top a[data-nav-item="compare"] {
   view-transition-name: nav-compare;
 }
 
-nav.top a[data-nav-item="github"] {
+html:not(.sr-enabled) nav.top a[data-nav-item="github"] {
   view-transition-name: nav-github;
 }
 
-nav.top .theme-toggle {
+html:not(.sr-enabled) nav.top .theme-toggle {
   view-transition-name: nav-theme;
 }
 
-nav.top .nav-indicator {
+html:not(.sr-enabled) nav.top .nav-indicator {
   view-transition-name: nav-indicator;
 }
 
-.page-main,
-.doc-main {
+html:not(.sr-enabled) .page-main,
+html:not(.sr-enabled) .doc-main {
   view-transition-name: page-main;
 }
 
-.docs-page .pager {
+html:not(.sr-enabled) .docs-page .pager {
   view-transition-name: docs-pager;
 }
 
 @media (min-width: 901px) {
-  .docs-page aside.toc-left {
+  html:not(.sr-enabled) .docs-page aside.toc-left {
     view-transition-name: docs-sidebar;
   }
 }
 
 @media (min-width: 1181px) {
-  .docs-page aside.toc-right {
+  html:not(.sr-enabled) .docs-page aside.toc-right {
     view-transition-name: docs-rail;
   }
 }
 
 @media (min-width: 981px) {
-  .radar-box {
+  html:not(.sr-enabled) .radar-box {
     view-transition-name: compare-radar;
   }
 }
@@ -287,6 +288,29 @@ html.sr-animating,
 html.sr-in,
 html.sr-in-ch {
   overflow-x: clip;
+}
+
+/* Promote animated panels strictly during active transitions so Frame 1 of IN
+ * never pays a layer-promotion repaint spike on low-end devices. */
+html.sr-animating .page-main,
+html.sr-animating #doc-main,
+html.sr-animating .toc-right-inner,
+html.sr-animating nav.top .search-trigger,
+html.sr-animating .docs-page .pager,
+html.sr-animating aside.toc-left,
+html.sr-animating aside.toc-right,
+html.sr-animating .radar-box,
+html.sr-in .page-main,
+html.sr-in #doc-main,
+html.sr-in nav.top .search-trigger,
+html.sr-in .docs-page .pager,
+html.sr-in aside.toc-left,
+html.sr-in aside.toc-right,
+html.sr-in .radar-box,
+html.sr-in-ch #doc-main,
+html.sr-in-ch .toc-right-inner,
+html.sr-in-ch .docs-page .pager {
+  will-change: transform, opacity;
 }
 
 /* Phase 2 — IN transitions (active when sr-in / sr-in-ch is removed) */

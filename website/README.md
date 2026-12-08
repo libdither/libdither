@@ -28,6 +28,7 @@ nix develop                 # hugo-extended, nodejs, lychee
 node scripts/stage-docs.mjs # stage research/ chapters for live server
 hugo server                 # live preview of /, /compare/, and /docs/
 ./build.sh                  # full build (stages docs + Hugo + lychee) into public/
+node scripts/perf-transitions.mjs # low-end CPU (4x) page-transition perf test
 ```
 
 CI pins the same tool versions the devshell provides, so a local `./build.sh`
