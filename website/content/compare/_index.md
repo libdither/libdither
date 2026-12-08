@@ -1,6 +1,7 @@
 ---
 title: "How Dither compares"
 description: "Comparing decentralized, peer-to-peer, and privacy networks against the 6 things Dither has to get right."
+outputs: ["HTML", "JSON"]
 ---
 
 This page is a living *reference source* compiled via *AI-autoresearch* from protocol specs, papers, and repos ([AI disclosure](/docs/stack/ai-disclosure.html)). You should treat it as a (potentially unaccurate) map to compare Dither to other projects. Projects are scored on Dither's six general specification goals, so great single-purpose tools like Tor or BitTorrent score low simply because they target only part of the stack. *Dither in theory* is what the current design docs claims it might reach; *Dither today* is what is actually implemented (most projects here are deployed and Dither is not, so read the second row first).

@@ -339,12 +339,15 @@ small, .small {
   border-bottom: 1.5px solid var(--fg);
   scrollbar-width: thin;
   scrollbar-color: var(--link-ul) transparent;
+  contain: layout paint;
 }
 
 table.matrix {
   border-collapse: separate;
   border-spacing: 0;
   width: 100%;
+  min-width: 660px;
+  table-layout: fixed;
   font-size: 13.5px;
 }
 
@@ -552,6 +555,7 @@ table.matrix thead th.on .sort-ic path.on {
 table.matrix th.name,
 table.matrix td.name {
   text-align: left;
+  width: 190px;
   min-width: 168px;
   max-width: 205px;
 }
@@ -822,6 +826,8 @@ aside.radar-box p {
   margin-top: 38px;
   border-top: 1px solid var(--rule);
   padding-top: 14px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 44px;
 }
 
 .approach-box summary {
@@ -1046,6 +1052,8 @@ table.approach thead th {
   grid-template-columns: 1fr 1fr;
   gap: 36px;
   margin-top: 30px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
 }
 
 .cols h2 {
@@ -1112,6 +1120,8 @@ table.approach thead th {
   padding-top: 8px;
   border-top: 1px solid var(--rule);
   max-width: 780px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
 }
 
 .writeup h2 {

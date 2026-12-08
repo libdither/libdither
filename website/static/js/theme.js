@@ -16,14 +16,18 @@
 
     function placeIndicator(btn, instant) {
       if (!ind || !btn) return;
+      var w = btn.offsetWidth;
+      var l = btn.offsetLeft;
       if (instant) ind.style.transition = 'none';
-      ind.style.width = btn.offsetWidth + 'px';
-      ind.style.transform = 'translateX(' + btn.offsetLeft + 'px)';
+      else ind.style.transition = '';
+      ind.style.transform = 'translateX(' + l + 'px) scaleX(' + w + ')';
       ind.classList.add('ready');
       wrap.classList.add('has-ind');
       if (instant) {
-        ind.offsetWidth;
-        ind.style.transition = '';
+        requestAnimationFrame(function () {
+          if (signal && signal.aborted) return;
+          ind.style.transition = '';
+        });
       }
     }
 

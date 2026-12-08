@@ -24,14 +24,14 @@
         <span class="hint js-only hover-only"><strong>Hover for details</strong> · <strong>Click header to sort</strong> · <strong>Check two to compare below</strong></span>
         <span class="hint js-only touch-only"><strong>Tap cell or <em>i</em></strong> for grading · <strong>Tap header</strong> to sort · <strong>Check two below</strong></span>
         <span class="hint nojs-only"><strong>Hover any cell for grading notes</strong> · <strong>Click <em>vs →</em> for a head-to-head breakdown</strong></span>
-        <span class="sort-status" id="sort-status"></span>
+        <span class="sort-status" id="sort-status"><span class="js-only">default: <strong>Pareto frontier ↓</strong></span></span>
       </div>
       {{- $defaultPicks := $data.defaultPicks | default (slice "nostr" "gnunet") -}}
       {{- $pickColors := slice "var(--c1)" "var(--c2)" -}}
-      <div class="wrap"><table class="matrix" id="matrix-table">
+      <div class="wrap"><table class="matrix" id="matrix-table" data-compare-src="/compare/index.json" data-default-picks="{{ delimit $defaultPicks "," }}">
         <thead>
           <tr>
-            <th class="name on" aria-sort="descending">
+            <th class="name on" aria-sort="descending" data-tip-pareto="1">
               <div class="th-wrap th-name-wrap">
                 <div class="th-top">
                   <button type="button" class="th-sort-id" data-sort="frontier" title="Pareto frontier sort (default): non-dominated frontier first, ties broken by 6-axis average">
@@ -46,7 +46,7 @@
               </div>
             </th>
             {{- range $data.axes }}
-            <th aria-sort="none">
+            <th aria-sort="none" data-tip-header="{{ .id }}">
               <div class="th-wrap">
                 <div class="th-top">
                   <button type="button" class="th-sort-id" data-sort="{{ .id }}" title="{{ .id }} {{ .name }} — {{ .blurb }}">
@@ -89,7 +89,7 @@
             {{- range $i, $slug := $defaultPicks }}{{- if eq $slug $p.slug }}{{ $slot = $i }}{{- end }}{{- end -}}
             <tr{{ if ge $slot 0 }} class="picked" style="{{ printf "--pc:%s" (index $pickColors $slot) | safeCSS }}"{{ end }}>
               <td class="name">
-                <button type="button" data-toggle="{{ $p.slug }}"><i class="sw"></i>{{ $p.name }}</button>
+                <button type="button" data-toggle="{{ $p.slug }}" aria-pressed="{{ if ge $slot 0 }}true{{ else }}false{{ end }}"><i class="sw" aria-hidden="true"></i>{{ $p.name }}</button>
                 <span class="avg num">{{ $p.avg }}%</span>
                 <span class="kind">{{ if eq (int $p.paretoLayer) 0 }}<span class="fr-tag" title="On the 6-axis Pareto frontier: no surveyed protocol matches or beats it on every axis at once">frontier</span> {{ end }}{{ $p.kind }} · <a class="vs-link" href="{{ $p.url }}">vs →</a></span>
               </td>
@@ -211,7 +211,6 @@
   </main>
 
 {{ partial "footer.html" . }}</div>
-{{ partial "score-tip.html" . }}<script id="compare-data" type="application/json">{{ $data | jsonify | safeJS }}</script>
-<script src="/js/compare.js" defer data-page-js></script>
+{{ partial "score-tip.html" . }}<script src="/js/compare.js" defer data-page-js></script>
 {{ partial "theme-script.html" . }}</body>
 </html>

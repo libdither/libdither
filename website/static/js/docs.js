@@ -25,11 +25,14 @@
     if (sidebar) {
       var active = sidebar.querySelector('a.active');
       if (active && active.scrollIntoView) {
-        var r = active.getBoundingClientRect();
-        var sr = sidebar.getBoundingClientRect();
-        if (r.top < sr.top + 40 || r.bottom > sr.bottom - 40) {
-          active.scrollIntoView({ block: 'center', behavior: 'instant' });
-        }
+        requestAnimationFrame(function () {
+          if (signal && signal.aborted) return;
+          var r = active.getBoundingClientRect();
+          var sr = sidebar.getBoundingClientRect();
+          if (r.top < sr.top + 40 || r.bottom > sr.bottom - 40) {
+            active.scrollIntoView({ block: 'center', behavior: 'instant' });
+          }
+        });
       }
     }
 
@@ -115,11 +118,16 @@
 
     /* Keep header height CSS variable accurate for sticky rails & anchor offsets */
     var header = document.querySelector('.docs-header');
+    var lastHeaderH = 56;
     function syncHeaderHeight() {
-      if (!header) return;
-      document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+      if (!header || (signal && signal.aborted)) return;
+      var h = header.offsetHeight;
+      if (h && h !== lastHeaderH) {
+        lastHeaderH = h;
+        document.documentElement.style.setProperty('--header-h', h + 'px');
+      }
     }
-    syncHeaderHeight();
+    requestAnimationFrame(syncHeaderHeight);
     window.addEventListener('resize', syncHeaderHeight, passiveOpts);
 
     /* Enhance pure-CSS mobile chapter drawer with keyboard support & link auto-close */
@@ -310,6 +318,10 @@
       var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 180); };
       function startIdlePreload() {
         if (signal && signal.aborted) return;
+        if (document.documentElement.classList.contains('sr-animating')) {
+          timer = setTimeout(startIdlePreload, 300);
+          return;
+        }
         loadIndex(function () {});
         var links = Array.from(sidebar.querySelectorAll('a[href^="/docs/"]'));
         var urls = [];
@@ -332,6 +344,10 @@
         var idx = 0;
         function pump() {
           if ((signal && signal.aborted) || idx >= queue.length) return;
+          if (document.documentElement.classList.contains('sr-animating')) {
+            timer = setTimeout(function () { idle(pump); }, 300);
+            return;
+          }
           if (document.hidden) {
             document.addEventListener('visibilitychange', function onVis() {
               if (!document.hidden) {
@@ -350,7 +366,7 @@
         idle(pump);
       }
 
-      var timer = setTimeout(startIdlePreload, 320);
+      var timer = setTimeout(startIdlePreload, 700);
       if (signal) signal.addEventListener('abort', function () { clearTimeout(timer); }, { once: true });
     }
   }

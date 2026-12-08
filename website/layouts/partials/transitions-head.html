@@ -17,13 +17,15 @@
   {{- end }}
   <script type="speculationrules">
     {
-      "prerender": [
+      "prefetch": [
         {
           "where": {
             "or": [
               { "selector_matches": "nav.top .links a[href^='/']" },
               { "selector_matches": "nav.top a.brand" },
-              { "selector_matches": "a[data-nav-next]" }
+              { "selector_matches": "a[data-nav-next]" },
+              { "selector_matches": "a[data-nav-prev]" },
+              { "selector_matches": ".toc-left a[href^='/docs/']" }
             ]
           },
           "eagerness": "eager"
@@ -37,17 +39,6 @@
             ]
           },
           "eagerness": "moderate"
-        }
-      ],
-      "prefetch": [
-        {
-          "where": {
-            "or": [
-              { "selector_matches": "a[data-nav-prev]" },
-              { "selector_matches": ".toc-left a[href^='/docs/']" }
-            ]
-          },
-          "eagerness": "eager"
         }
       ]
     }
