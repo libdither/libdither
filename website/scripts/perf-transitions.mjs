@@ -584,7 +584,8 @@ async function runViewportSuite(chromeBin, baseUrl, { name, viewport, cpuThrottl
       const maxAnimBudget = Math.round(70 * throttleScale);
       const maxSwapBudget = Math.round((step.heavy ? 260 : 160) * throttleScale);
       const maxLongTaskBudget = Math.round((step.heavy ? 240 : 140) * throttleScale);
-      const maxLayoutCount = 11;
+      // Heavy /compare/ transitions also append deferred off-screen matrix rows in 6 tiny 5-row rAF chunks after IN finishes.
+      const maxLayoutCount = step.heavy ? 14 : 10;
 
       const stepFails = [];
       if (!r.sentinelIntact) stepFails.push('full page reload detected (soft router bypassed)');
