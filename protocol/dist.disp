@@ -1,0 +1,104 @@
+// Spec-wise probability distributions (`Dist`, `Dist.brier`, `ListDist`).
+// lint-allow-file(no-unused-field)
+// lint-allow-file(no-deep-pair-chain)
+
+open use "lib/surface.disp"
+open use "prob.disp"
+
+let SCALE_SQ : Nat := 100
+let TWO_SCALE : Nat := 20
+
+/// Exact integer Brier score formula `SCALE^2 + sum_sq - 2 * SCALE * p_y`.
+brier_score : {sum_sq : Nat, p_y : Nat} -> Nat :=>
+	sub_nat(add_nat(sum_sq, SCALE_SQ), mul_nat(p_y, TWO_SCALE))
+
+let brier_score_c := as(Nat -> Nat -> Nat, brier_score)
+
+/// Representation-independent discrete distribution over `A` (`expect` returns `SCALE * E[f]`).
+/// `const_ok` certifies linearity on constants (`E[const k] = k * SCALE`), subsuming total mass = 1 (`k = 1`) and `E[0] = 0` (`k = 0`).
+Dist : {A : Type_0} -> Type_0 :=> Record {
+	prob : A -> Prob
+	expect : (A -> Nat) -> Nat
+	const_ok : {k : Nat} -> Eq(expect({_x} => k), mul_nat(k, SCALE))
+}
+
+/// Concrete weighted-list entry `(key, weight)` for `ListDist`.
+// lint-allow(no-tree-type)
+DistEntry : Type_0 := Pair(Tree, Nat)
+
+/// Expected value over a weighted list of `(key, weight)` pairs.
+// lint-allow(no-tree-type)
+rec entries_expect : {xs : List(DistEntry), f : Tree -> Nat} -> Nat :=>
+	match xs {
+		[] => 0
+		[hd, ...tl] => add_nat(mul_nat(f(hd.fst), hd.snd), entries_expect(tl, f))
+	}
+
+/// Total weight assigned to `target` in a weighted list.
+// lint-allow(no-tree-type)
+rec entries_prob : {xs : List(DistEntry), target : Tree} -> Nat :=>
+	match xs {
+		[] => 0
+		[hd, ...tl] =>
+			if (eq_tree(hd.fst, target)) { add_nat(hd.snd, entries_prob(tl, target)) }
+			else { entries_prob(tl, target) }
+	}
+
+/// Concrete list-backed distribution holding its own normalization and lookup-consistency proofs.
+ListDist : {A : Type_0} -> Type_0 :=> Record {
+	entries : List(DistEntry)
+	mass_ok : {k : Nat} -> Eq(entries_expect(entries, {_x} => k), mul_nat(k, SCALE))
+	lookup_prob : A -> Prob
+	lookup_eq : {x : A} -> Eq(Prob.val(lookup_prob(x)), entries_prob(entries, x))
+}
+
+impl ListDist {
+	new : [A : Type_0] -> {
+		entries : List(DistEntry),
+		mass_ok : {k : Nat} -> Eq(entries_expect(entries, {_x} => k), mul_nat(k, SCALE)),
+		lookup_prob : A -> Prob,
+		lookup_eq : {x : A} -> Eq(Prob.val(lookup_prob(x)), entries_prob(entries, x))
+	} -> ListDist(A) :=> (entries, (mass_ok, (lookup_prob, lookup_eq)))
+}
+
+impl Dist {
+	new : [A : Type_0] -> {
+		prob : A -> Prob,
+		expect : (A -> Nat) -> Nat,
+		const_ok : {k : Nat} -> Eq(expect({_x} => k), mul_nat(k, SCALE))
+	} -> Dist(A) :=> (prob, (expect, const_ok))
+
+	/// Strictly proper integer Brier score derived purely from `(prob, expect)`: `S^2 + E[p(X)] - 2*S*p(truth)`.
+	brier : [A : Type_0] -> {d : Dist(A), truth : A} -> Nat :=> {
+		let (prob_fn, expect_fn, _) := d
+		let p_y := Prob.val(prob_fn(truth))
+		let sum_sq := expect_fn({x} => Prob.val(prob_fn(x)))
+		brier_score_c(sum_sq, p_y)
+	}
+
+	/// Dirac point mass at `x0`.
+	point : [A : Type_0] -> {x0 : A} -> Dist(A) :=> Dist.new(
+		{y} => if (eq_tree(y, x0)) { Prob.one } else { Prob.zero },
+		{f} => mul_nat(f(x0), SCALE),
+		{_k} => qed
+	)
+
+	/// Binary distribution putting `p` on `a` and `q` on `b` (`a != b`, `p + q = SCALE`).
+	binary : [A : Type_0] -> {
+		a : A,
+		b : A,
+		p : Prob,
+		q : Prob,
+		const_ok : {k : Nat} -> Eq(add_nat(mul_nat(k, Prob.val(p)), mul_nat(k, Prob.val(q))), mul_nat(k, SCALE))
+	} -> Dist(A) :=> Dist.new(
+		{y} => if (eq_tree(y, a)) { p } else if (eq_tree(y, b)) { q } else { Prob.zero },
+		{f} => add_nat(mul_nat(f(a), Prob.val(p)), mul_nat(f(b), Prob.val(q))),
+		const_ok
+	)
+
+	/// Lift a lawful concrete `ListDist(A)` into a spec-wise `Dist(A)`.
+	of_list : [A : Type_0] -> {ld : ListDist(A)} -> Dist(A) :=> {
+		let (es, (mass_ok, (lookup_prob, _))) := ld
+		Dist.new(lookup_prob, {f} => entries_expect(es, f), mass_ok)
+	}
+}

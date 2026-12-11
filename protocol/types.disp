@@ -1,0 +1,83 @@
+// Wire and application boundary types for the Dither protocol.
+// lint-allow-file(no-unused-field)
+
+open use "lib/surface.disp"
+open use "lib/nat.disp"
+open use "lib/option.disp"
+open use "prob.disp"
+open use "dist.disp"
+
+/// Hash-verified value carrying its digest-match proof.
+VerifiedBlob : {V : Type_0} -> Type_0 :=> Record {
+	val : V
+	digest : Nat
+	hash_ok : Eq(tree_size(val), digest)
+}
+
+impl VerifiedBlob {
+	new : [V : Type_0] -> {val : V, digest : Nat, hash_ok : Eq(tree_size(val), digest)} -> VerifiedBlob(V) :=>
+		(val, (digest, hash_ok))
+}
+
+/// Strict separation between hash-verified canonical data and approximate model completions.
+data Confidence(V : Type_0) :=
+	Certain(blob : VerifiedBlob(V))
+	| Approx(dist : Dist(V))
+
+/// How a remote peer, content digest, or onion intro point enters the node brain.
+data WireWitness :=
+	PubKeyWitness(pk : Nat, sig : Nat)
+	| HashWitness(digest : Nat)
+	| IntroPoint(tag : Nat, hint : Nat)
+
+/// Raw wire observations streamed into `NetworkBrain.observe`.
+data WireEvent(H : Type_0) :=
+	PingObs(from_h : H, to_h : H, rtt_ms : Nat, bw_kbps : Nat)
+	| DataHit(from_h : H, query_id : Nat, blob : VerifiedBlob(Nat), hops : Nat)
+	| DataMiss(from_h : H, query_id : Nat, hops : Nat)
+	| QuoteObs(from_h : H, service_id : Nat, price : Nat)
+	| WorkObs(from_h : H, task_id : Nat, stake : Nat, ok : Bool)
+
+/// Exact content-hash lookup or partial-context query with a confidence floor.
+data Query :=
+	ExactHash(digest : Nat)
+	| ContextQuery(ctx : Nat, min_conf : Prob)
+
+/// Application-layer request carrying the user's latency, privacy, stake, and price dials.
+export Record.new("AppGoal") {
+	target : Query
+	max_latency_ms : Nat
+	min_privacy : Prob
+	stake : Nat
+	max_price : Nat
+}
+
+/// Human- and app-legible summary extracted from an opaque `Handle`.
+export Record.new("AppCard") {
+	est_latency_ms : Nat
+	est_price : Nat
+	reliability : Prob
+	uncertainty : Prob
+}
+
+/// Verification escalation tier chosen by `NetworkBrain.act`.
+data VerifyLevel :=
+	SniffCheck
+	| Replicate(k : Nat)
+	| Bisect
+	| FullReexec
+
+/// Action plan emitted by `NetworkBrain.act` (route, verification depth, bid, optional probe).
+export Record.poly("Decision", {H} => {
+	route : List(H)
+	verify : VerifyLevel
+	bid : Nat
+	probe : Option(H)
+})
+
+/// Concrete next-hop message emitted onto the wire.
+export Record.poly("WireMsg", {H} => {
+	next_hop : H
+	payload : List(H)
+	escrow : Nat
+})

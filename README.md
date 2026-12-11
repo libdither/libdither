@@ -18,7 +18,8 @@ On top of these, services for identity, consensus, and storage combine into a co
 
 | Path | Contents |
 |---|---|
-| `src/`, `node/` | Rust implementation: the node, networking, routing, and simulation binaries |
+| [`protocol/`](protocol/) | Kernel-verified [Disp](https://github.com/libdither/disp) protocol foundation: spec-wise distributions, wire/app types, existential node-brain contract, and Pareto adversarial objectives |
+| `src/`, `node/` | Earlier Rust prototype: node, networking, routing, and simulation binaries |
 | [`research/`](research/) | The Dither spec & design documents, rendered to [dither.link/docs](https://dither.link/docs/dither.html) |
 | [`website/`](website/) | The [dither.link](https://dither.link) site; deploys via GitHub Actions on pushes to `main` |
 | [`learner-theory/`](learner-theory/) | Research on land markets, neural networks and learning algorithms as one kind of price system, with interactive pages and tests, published at [dither.link/learner-theory](https://dither.link/learner-theory/) |
