@@ -1,0 +1,104 @@
+// Bounded probability & verified fixed-point arithmetic primitives (`SCALE`, `ProbAt`, `Prob`, `tree_size`).
+// lint-allow-file(no-unused-field)
+
+open use "lib/surface.disp"
+
+raw let use_eq := {pf, body} => if (is_leaf(pf)) { body } else { body }
+
+/// Fixed-point probability unit (`SCALE = 1.0`; `10` in Tier-0 Peano, lowerable to `1000` in Wasm-1 `U64`).
+SCALE : Nat := 10
+
+/// Kernel-checked `<=` on `Nat`.
+rec le_nat : {a : Nat, b : Nat} -> Bool :=>
+	match a {
+		0 => true
+		succ(a1) => match b { 0 => false, succ(b1) => le_nat(a1, b1) }
+	}
+
+/// Kernel-checked `+` on `Nat`.
+rec add_nat : {a : Nat, b : Nat} -> Nat :=>
+	match a {
+		0 => b
+		succ(a1) => succ(add_nat(a1, b))
+	}
+
+/// Kernel-checked saturating `-` on `Nat`.
+rec sub_nat : {a : Nat, b : Nat} -> Nat :=>
+	match a {
+		0 => 0
+		succ(a1) => match b { 0 => a, succ(b1) => sub_nat(a1, b1) }
+	}
+
+/// Kernel-checked `*` on `Nat`.
+rec mul_nat : {a : Nat, b : Nat} -> Nat :=>
+	match a {
+		0 => 0
+		succ(a1) => add_nat(b, mul_nat(a1, b))
+	}
+
+/// Kernel-cut structural equality so `if (eq_tree(a, b))` splits cleanly on `Bool`.
+// lint-allow(no-tree-type)
+eq_tree : Tree -> Tree -> Bool := as(Tree -> Tree -> Bool, tree_eq)
+
+/// Reflexivity of `le_nat`.
+rec nat_le_refl : {n : Nat} -> Eq(le_nat(n, n), true) :=>
+	match n {
+		0 => qed
+		succ(k) => nat_le_refl(k)
+	}
+
+/// Right-successor monotonicity of `le_nat`.
+rec nat_le_step : {x : Nat, y : Nat, h : Eq(le_nat(x, y), true)} -> Eq(le_nat(x, succ(y)), true) :=>
+	match x {
+		0 => qed
+		succ(x1) => match y {
+			0 => h
+			succ(y1) => nat_le_step(x1, y1, h)
+		}
+	}
+
+/// Saturating subtraction never exceeds its minuend: `a - b <= a`.
+rec sub_le : {a : Nat, b : Nat} -> Eq(le_nat(sub_nat(a, b), a), true) :=>
+	match a {
+		0 => qed
+		succ(a1) => match b {
+			0 => nat_le_refl(a)
+			succ(b1) => nat_le_step(sub_nat(a1, b1), a1, sub_le(a1, b1))
+		}
+	}
+
+/// Associativity of `add_nat`.
+rec add_assoc : {a : Nat, b : Nat, c : Nat} -> Eq(add_nat(add_nat(a, b), c), add_nat(a, add_nat(b, c))) :=>
+	match a {
+		0 => qed
+		succ(k) => add_assoc(k, b, c)
+	}
+
+/// Left distributivity of `mul_nat` over `add_nat`: `(a + b) * c = a * c + b * c`.
+rec mul_add_l : {a : Nat, b : Nat, c : Nat} ->
+	Eq(mul_nat(add_nat(a, b), c), add_nat(mul_nat(a, c), mul_nat(b, c))) :=>
+	match a {
+		0 => qed
+		succ(k) => use_eq(mul_add_l(k, b, c), use_eq(add_assoc(c, mul_nat(k, c), mul_nat(b, c)), qed))
+	}
+
+/// Precision-indexed bounded natural in `[0, k]`.
+ProbAt : Nat -> Type_0 := {k} => Refine(Nat, {v} => le_nat(v, k))
+
+/// Complement `k - p` preserving the `[0, k]` bound for any precision `k`.
+compl_at : {k : Nat, p : ProbAt(k)} -> ProbAt(k) :=> use_eq(sub_le(k, p), sub_nat(k, p))
+
+/// Probability in `[0, SCALE]`, refined directly on `Nat`.
+Prob : Type_0 := ProbAt(SCALE)
+
+impl Prob {
+	val : {p : Prob} -> Nat :=> p
+	zero : Prob := 0
+	half : Prob := 5
+	one : Prob := SCALE
+}
+
+/// Structural tree footprint of any opaque value (meters RAM of black-box `State` and `Handle`).
+// lint-allow(no-tree-type)
+rec tree_size : {x : Tree} -> Nat :=>
+	triage(1, {u} => add_nat(tree_size(u), 1), {l, r} => add_nat(add_nat(tree_size(l), tree_size(r)), 1), x)

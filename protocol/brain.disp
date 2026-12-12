@@ -1,0 +1,64 @@
+// Existential black-box node brain contract (`HandleBridge`, `WorldQueries`, `EffCount`, `BrainCore`, `NetworkBrain`).
+// Hides internal state (`St`) and app-layer handles (`H`) so implementations and Disp's optimizer
+// can freely choose any representation that satisfies the behavioral laws.
+// lint-allow-file(no-unused-field)
+// lint-allow-file(no-deep-pair-chain)
+
+open use "lib/surface.disp"
+open use "lib/data.disp"
+open use "lib/option.disp"
+open use "prob.disp"
+open use "dist.disp"
+open use "types.disp"
+
+/// First-order data predicate for opaque app- and wire-facing handles (`Nat`, structs, ADTs, etc.).
+// lint-allow(no-tree-type)
+HandlePred : Type_0 := Tree -> Bool
+
+/// Wire <-> opaque state <-> application-layer handle bridge, with local `escrow <= bid` guarantee.
+HandleBridge : {St : Type_0, H : Type_0} -> Type_0 :=> Record {
+	admit : St -> WireWitness -> St * H
+	describe : St -> H -> AppCard
+	to_wire : St -> H -> Decision(H) -> WireMsg(H)
+	escrow_ok : {s : St, h : H, d : Decision(H)} -> Eq(le_nat(to_wire(s, h, d).escrow, d.bid), true)
+}
+
+/// Four predictive queries the opaque state must answer with lawful spec-wise distributions.
+WorldQueries : {St : Type_0, H : Type_0} -> Type_0 :=> Record {
+	predict_link : St -> H -> H -> Dist(Nat)
+	locate : St -> Query -> Dist(H)
+	predict_price : St -> H -> Nat -> Dist(Nat)
+	predict_work : St -> H -> Nat -> Dist(Bool)
+}
+
+/// Anti-Sybil effective independent actor count holding all 5 structural axioms as proofs.
+EffCount : {St : Type_0, H : HandlePred} -> Type_0 :=> Record {
+	eval : St -> ListP(H) -> Nat
+	empty_zero : {s : St} -> Eq(eval(s, []), 0)
+	unit_bound : {s : St, a : Data(H)} -> Eq(le_nat(eval(s, [a]), SCALE), true)
+	clone_inv : {s : St, a : Data(H)} -> Eq(eval(s, [a, a]), eval(s, [a]))
+	sym : {s : St, a : Data(H), b : Data(H)} -> Eq(eval(s, [a, b]), eval(s, [b, a]))
+	mono : {s : St, a : Data(H), b : Data(H)} -> Eq(le_nat(eval(s, [a]), eval(s, [a, b])), true)
+	submod : {s : St, a : Data(H), b : Data(H), c : Data(H)} ->
+		Eq(le_nat(sub_nat(eval(s, [a, b, c]), eval(s, [a, b])), sub_nat(eval(s, [a, c]), eval(s, [a]))), true)
+}
+
+/// Core state machine transitions for an opaque node brain (`init`, `observe`, `act`) with `bid <= max_price`.
+BrainCore : {St : Type_0, H : Type_0} -> Type_0 :=> Record {
+	init : St
+	observe : St -> WireEvent(H) -> St
+	act : St -> AppGoal -> Decision(H)
+	bid_ok : {s : St, g : AppGoal} -> Eq(le_nat(act(s, g).bid, g.max_price), true)
+}
+
+/// Existential node brain bundling opaque `(St, H)`, core loop, handle bridge, world queries, and `EffCount`.
+/// Together, `BrainCore.bid_ok` (`bid <= max_price`) and `HandleBridge.escrow_ok` (`escrow <= bid`)
+/// guarantee `escrow <= max_price` on every emitted wire message by transitivity of `le_nat`.
+NetworkBrain : Type_1 := Record {
+	St : Type_0
+	H : HandlePred
+	core : as({St : Type_0, H : Type_0} -> Type_0, BrainCore)(St, Data(H))
+	bridge : as({St : Type_0, H : Type_0} -> Type_0, HandleBridge)(St, Data(H))
+	queries : as({St : Type_0, H : Type_0} -> Type_0, WorldQueries)(St, Data(H))
+	eff : as({St : Type_0, H : HandlePred} -> Type_0, EffCount)(St, H)
+}

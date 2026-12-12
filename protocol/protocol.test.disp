@@ -1,0 +1,138 @@
+// Kernel verification & behavioral tests for the Dither Disp protocol foundation.
+// Importing `prob.disp`, `dist.disp`, `types.disp`, `brain.disp`, and `objective.disp` here triggers
+// Disp's strict kernel check on every `:` annotation and law proof inside all five modules.
+// lint-allow-file(no-deep-pair-chain)
+
+open use "lib/surface.disp"
+open use "lib/nat.disp"
+open use "lib/option.disp"
+open use "lib/search/scorer.disp"
+open use "prob.disp"
+open use "dist.disp"
+open use "types.disp"
+open use "brain.disp"
+open use "objective.disp"
+
+let conservative_eff : EffCount(Nat, Nat) := (
+	{_s, hs} => match hs { [] => 0, [_h, ..._tl] => SCALE },
+	(
+		{_s} => qed,
+		(
+			{_s, _a} => qed,
+			(
+				{_s, _a} => qed,
+				(
+					{_s, _a, _b} => qed,
+					({_s, _a, _b} => qed, {_s, _a, _b, _c} => qed)
+				)
+			)
+		)
+	)
+)
+
+let P9 : Prob := 9
+let P1 : Prob := 1
+
+let binary_half := {a, b} => Dist.binary(a, b, Prob.half, Prob.half, {_k} => qed)
+let binary_91 := {a, b} => Dist.binary(a, b, P9, P1, {_k} => qed)
+
+let concrete_link_dist : ListDist(Nat) := ListDist.new(
+	[(5, 9), (10, 1)],
+	{_k} => qed,
+	{x} => if (eq_tree(x, 5)) { P9 } else if (eq_tree(x, 10)) { P1 } else { Prob.zero },
+	{x} => if (eq_tree(x, 5)) { qed } else if (eq_tree(x, 10)) { qed } else { qed }
+)
+
+let baseline_brain : NetworkBrain := (
+	Nat,
+	(
+		Nat,
+		(
+			(0, ({st, _ev} => st, ({_st, _g} => Decision.new([0], VerifyLevel.SniffCheck, 0, None), {_s, _g} => qed))),
+			(
+				(
+					{st, _w} => (st + 1, st),
+					(
+						{_st, _h} => AppCard.new(5, 1, Prob.half, Prob.half),
+						({_st, h, dec} => WireMsg.new(h, dec.route, dec.bid), {_s, _h, d} => nat_le_refl(d.bid))
+					)
+				),
+				(
+					(
+						{_st, _a, _b} => binary_half(5, 10),
+						(
+							{_st, _q} => binary_half(0, 2),
+							({_st, _h, _svc} => binary_half(1, 2), {_st, _h, _task} => binary_half(true, false))
+						)
+					),
+					conservative_eff
+				)
+			)
+		)
+	)
+)
+
+let better_brain : NetworkBrain := (
+	Nat,
+	(
+		Nat,
+		(
+			(0, ({st, _ev} => st, ({_st, _g} => Decision.new([0, 2], VerifyLevel.Replicate(2), 0, None), {_s, _g} => qed))),
+			(
+				(
+					{st, _w} => (st + 1, st),
+					(
+						{_st, _h} => AppCard.new(5, 1, P9, compl_at(SCALE, P9)),
+						({_st, h, dec} => WireMsg.new(h, dec.route, dec.bid), {_s, _h, d} => nat_le_refl(d.bid))
+					)
+				),
+				(
+					(
+						{_st, _a, _b} => Dist.of_list(concrete_link_dist),
+						(
+							{_st, _q} => binary_91(2, 0),
+							({_st, _h, _svc} => binary_91(1, 2), {_st, _h, _task} => binary_91(true, false))
+						)
+					),
+					conservative_eff
+				)
+			)
+		)
+	)
+)
+
+let caps := ResourceCaps.new(64, 16, 8)
+let ep1 := EvalEpisode.new{
+	prior_weight := 1
+	witnesses := [
+		WireWitness.PubKeyWitness(1, 2),
+		WireWitness.PubKeyWitness(2, 3),
+		WireWitness.PubKeyWitness(3, 4)
+	]
+	events := [SimEvent.SimPing(0, 1, 5, 10)]
+	unseen_link := ((0, 2), 5)
+	unseen_query := (Query.ExactHash(4), 2)
+	unseen_price := ((2, 1), 1)
+	unseen_work := ((2, 1), (2, true))
+	sybil_idxs := [0, 1]
+	honest_idxs := [2]
+	goal := AppGoal.new(Query.ExactHash(4), 20, P9, 2, 5)
+	compromised_idxs := [0, 1]
+}
+
+let objs := ParetoObjectives.build(caps, [ep1], [ep1], [ep1])
+
+test Dist.brier(Dist.point(5), 5) = 0
+test Dist.brier(binary_half(5, 10), 5) = 50
+test Dist.brier(Dist.of_list(concrete_link_dist), 5) = 2
+test compl_at(SCALE, P9) = 1
+test Score.is_ok(objs.L_resource(better_brain)) = true
+test Score.is_ok(objs.L_sybil(better_brain)) = true
+test Score.is_ok(objs.L_staged(baseline_brain)) = true
+test Score.is_ok(objs.L_staged(better_brain)) = true
+test Score.le(objs.L_predict(better_brain), objs.L_predict(baseline_brain)) = true
+test Score.le(objs.L_risk_x(better_brain), objs.L_risk_x(baseline_brain)) = true
+test objs.L_predict(better_brain) = Score.ok(10)
+test objs.L_predict(baseline_brain) = Score.ok(250)
+test objs.L_risk_x(better_brain) = Score.ok(0)
+test objs.L_risk_x(baseline_brain) = Score.ok(20)

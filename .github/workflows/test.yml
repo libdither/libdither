@@ -1,0 +1,98 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its older run; runs on main never cancel each other.
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Decide whether Disp protocol or CI files changed. Docs/website-only PRs skip the Disp
+  # build so the single required `check` gate still runs and auto-merge fires cleanly.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.changes.outputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: changes
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            echo "code=true (${{ github.event_name }} event)"
+            exit 0
+          fi
+          files=$(git diff --name-only HEAD^1 HEAD || true)
+          echo "$files"
+          if [ -z "$files" ] || printf '%s\n' "$files" | grep -qE '^(protocol/|scripts/check-disp\.sh$|\.github/workflows/test\.yml$)'; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            echo "code=true: protocol/CI paths changed"
+          else
+            echo "code=false" >> "$GITHUB_OUTPUT"
+            echo "code=false: no protocol/CI paths changed"
+          fi
+
+  # Lint and strict-kernel verify all Disp modules and tests under `protocol/` against a pinned
+  # `libdither/disp` toolchain checkout.
+  disp:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout disp toolchain
+        uses: actions/checkout@v4
+        with:
+          repository: libdither/disp
+          ref: 83fa2b156112bb19029b97f409162deb1a86c15d
+          path: .disp-toolchain
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: .disp-toolchain/package-lock.json
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            .disp-toolchain/evaluators/wasm-eval/crate
+      - name: Install disp dependencies
+        working-directory: .disp-toolchain
+        run: npm ci
+      - name: Build wasm-eval (native Cranelift JIT addon + standalone wasm-cli)
+        working-directory: .disp-toolchain
+        run: ./evaluators/wasm-eval/build-native.sh
+      - name: Lint and kernel-verify protocol/*.disp
+        env:
+          DISP_DIR: ${{ github.workspace }}/.disp-toolchain
+          DISP_MEMO_CACHE: '0'
+        run: ./scripts/check-disp.sh
+
+  # Branch protection requires this job by name. It passes only when every job passed,
+  # or was skipped solely because `changes` said the PR does not touch protocol/CI paths.
+  # It runs on failure and cancellation too, so it never reads as skipped (which GitHub counts as passed).
+  check:
+    needs: [changes, disp]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<<"$NEEDS"
+          code=$(jq -r '.changes.outputs.code // ""' <<<"$NEEDS")
+          bad=$(jq -r --arg code "$code" 'to_entries[] | select(.value.result != "success" and (.key == "changes" or .value.result != "skipped" or $code != "false")) | .key' <<<"$NEEDS")
+          if [ -n "$bad" ]; then echo "not passed: $(echo $bad)"; exit 1; fi
+          echo "code=$code: all passed"

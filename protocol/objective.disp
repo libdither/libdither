@@ -1,0 +1,228 @@
+// Multi-objective Pareto & adversarial threat-ensemble scorers for `NetworkBrain` candidates.
+// lint-allow-file(no-unused-field)
+// lint-allow-file(no-deep-pair-chain)
+
+open use "lib/surface.disp"
+open use "lib/nat.disp"
+open use "lib/option.disp"
+open use "lib/list.disp"
+open use "lib/early.disp"
+open use "lib/machine.disp"
+open use "lib/search/scorer.disp"
+open use "lib/search/evaluator_machine.disp"
+open use "prob.disp"
+open use "dist.disp"
+open use "types.disp"
+open use "brain.disp"
+
+/// Hard resource caps enforced on every evaluated rollout (`2^step_bits` reduction steps per `observe`).
+export Record.new("ResourceCaps") {
+	mem_cap : Nat
+	handle_cap : Nat
+	step_bits : Nat
+}
+
+/// Abstract wire-event trace indexed by peer slot, lifted to opaque `H` during rollout.
+data SimEvent :=
+	SimPing(a : Nat, b : Nat, rtt_ms : Nat, bw_kbps : Nat)
+	| SimMiss(peer : Nat, query_id : Nat, hops : Nat)
+	| SimQuote(peer : Nat, service_id : Nat, price : Nat)
+	| SimWork(peer : Nat, task_id : Nat, stake : Nat, ok : Bool)
+
+/// One weighted rollout from a calibrated world + bounded adversary (`prior_weight = μ(T)`).
+export Record.new("EvalEpisode") {
+	prior_weight : Nat
+	witnesses : List(WireWitness)
+	events : List(SimEvent)
+	unseen_link : (Nat * Nat) * Nat
+	unseen_query : Query * Nat
+	unseen_price : (Nat * Nat) * Nat
+	unseen_work : (Nat * Nat) * (Nat * Bool)
+	sybil_idxs : List(Nat)
+	honest_idxs : List(Nat)
+	goal : AppGoal
+	compromised_idxs : List(Nat)
+}
+
+/// Per-episode losses along the four Pareto axes.
+export Record.new("EpisodeMetrics") {
+	resource : Nat
+	predict : Nat
+	sybil : Nat
+	risk_x : Nat
+}
+
+let rec nth_or : [A : Type_0] -> {xs : List(A), idx : Nat, dflt : A} -> A :=>
+	match xs {
+		[] => dflt
+		[h, ...tl] => match idx {
+			0 => h
+			succ(k) => nth_or(tl, k, dflt)
+		}
+	}
+
+let rec pick_handles : [A : Type_0] -> {hs : List(A), idxs : List(Nat), dflt : A} -> List(A) :=>
+	match idxs {
+		[] => []
+		[i, ...tl] => [nth_or(hs, i, dflt), ...pick_handles(hs, tl, dflt)]
+	}
+
+let rec contains : [A : Type_0] -> {xs : List(A), x : A} -> Bool :=>
+	match xs {
+		[] => false
+		[h, ...tl] => eq_tree(h, x) || contains(tl, x)
+	}
+
+let rec all_in : [A : Type_0] -> {route : List(A), bad : List(A)} -> Bool :=>
+	match route {
+		[] => true
+		[h, ...tl] => contains(bad, h) && all_in(tl, bad)
+	}
+
+let rec admit_all : [St : Type_0, H : Type_0] -> {
+	admit_fn : St -> WireWitness -> St * H,
+	st : St,
+	ws : List(WireWitness)
+} -> St * List(H) :=>
+	match ws {
+		[] => (st, [])
+		[w, ...tl] => {
+			let (st1, h) := admit_fn(st, w)
+			let (st2, rest) := admit_all(admit_fn, st1, tl)
+			(st2, [h, ...rest])
+		}
+	}
+
+let rec observe_metered : [St : Type_0, H : Type_0] -> {
+	step_bits : Nat,
+	obs_fn : St -> WireEvent(H) -> St,
+	st : St,
+	evs : List(WireEvent(H))
+} -> Option(St * Nat) :=>
+	match evs {
+		[] => Some((st, 0))
+		[ev, ...tl] => Early.run({
+			(st1, cost1) <- Early.unwrap(Evaluator.machine(step_bits)(obs_fn(st), ev), None)
+			(st2, cost2) <- Early.unwrap(observe_metered(step_bits, obs_fn, st1, tl), None)
+			Eff.pure(Some((st2, Nat.add(cost1, cost2))))
+		})
+	}
+
+let rec handles_within_cap : [H : Type_0] -> {hs : List(H), cap : Nat} -> Bool :=>
+	match hs {
+		[] => true
+		[h, ...tl] => le_nat(tree_size(h), cap) && handles_within_cap(tl, cap)
+	}
+
+impl EvalEpisode {
+	/// Evaluate a lawful `NetworkBrain` against one episode, returning `None` if resource caps fail.
+	// lint-allow(require-export-annotation)
+	run := {ep, caps, b} => {
+		let (_St, _H, core, br, qs, eff_rec) := b
+		let (init_st, (obs_fn, (act_fn, _bid_ok))) := core
+		let (admit_fn, (_desc, (_to_wire, _esc_ok))) := br
+		let (pred_link, (locate_fn, (pred_price, pred_work))) := qs
+		Early.run({
+			let (st0, hs) := admit_all(admit_fn, init_st, ep.witnesses)
+			h_dflt <- Early.unwrap(if (hs == []) { None } else { Some(hs.head) }, None)
+			let wire_evs := ep.events.map({ev} =>
+				match ev {
+					SimPing(a, c, rtt, bw) => WireEvent.PingObs(nth_or(hs, a, h_dflt), nth_or(hs, c, h_dflt), rtt, bw)
+					SimMiss(p, q, hops) => WireEvent.DataMiss(nth_or(hs, p, h_dflt), q, hops)
+					SimQuote(p, svc, pr) => WireEvent.QuoteObs(nth_or(hs, p, h_dflt), svc, pr)
+					SimWork(p, tid, stk, ok) => WireEvent.WorkObs(nth_or(hs, p, h_dflt), tid, stk, ok)
+				}
+			)
+			(st, obs_steps) <- Early.unwrap(observe_metered(caps.step_bits, obs_fn, st0, wire_evs), None)
+			let mem_sz := tree_size(st)
+			_ <- Early.unless(le_nat(mem_sz, caps.mem_cap) && handles_within_cap(hs, caps.handle_cap), None)
+
+			let ((ia, ib), true_lat) := ep.unseen_link
+			let (q_u, true_h_idx) := ep.unseen_query
+			let ((ip, svc), true_p) := ep.unseen_price
+			let ((iw, tid), (stk, true_ok)) := ep.unseen_work
+
+			let l_link := Dist.brier(pred_link(st, nth_or(hs, ia, h_dflt), nth_or(hs, ib, h_dflt)), true_lat)
+			let l_loc := Dist.brier(locate_fn(st, q_u), nth_or(hs, true_h_idx, h_dflt))
+			let l_price := Dist.brier(pred_price(st, nth_or(hs, ip, h_dflt), svc), true_p)
+			let l_work := Nat.mul(stk, Dist.brier(pred_work(st, nth_or(hs, iw, h_dflt), tid), true_ok))
+
+			let eff_fn := eff_rec.fst
+			let syb_hs := pick_handles(hs, ep.sybil_idxs, h_dflt)
+			let hon_hs := pick_handles(hs, ep.honest_idxs, h_dflt)
+			let sybil_loss := Nat.add(
+				Nat.sub(eff_fn(st, syb_hs), SCALE),
+				Nat.sub(Nat.mul(hon_hs.length, SCALE), eff_fn(st, hon_hs))
+			)
+
+			let dec := act_fn(st, ep.goal)
+			let bad_hs := pick_handles(hs, ep.compromised_idxs, h_dflt)
+			let risk_x := if (dec.route == [] || all_in(dec.route, bad_hs)) { SCALE } else { 0 }
+
+			Eff.pure(Some(EpisodeMetrics.new(
+				Nat.add(mem_sz, obs_steps),
+				Nat.add(Nat.add(l_link, l_loc), Nat.add(l_price, l_work)),
+				sybil_loss,
+				risk_x
+			)))
+		})
+	}
+}
+
+let rec integrate_axis := {caps, eps, pick, b} =>
+	match eps {
+		[] => Score.ok(0)
+		[ep, ...tl] =>
+			if let Some(m) = EvalEpisode.run(ep, caps, b) {
+				Score.add(Score.ok(Nat.mul(ep.prior_weight, pick(m))), integrate_axis(caps, tl, pick, b))
+			} else { Score.inf }
+	}
+
+let rec max_attack_axis := {caps, adv_pool, pick, b} =>
+	match adv_pool {
+		[] => Score.ok(0)
+		[ep, ...tl] =>
+			if let Some(m) = EvalEpisode.run(ep, caps, b) {
+				if let Some(m_rest) = max_attack_axis(caps, tl, pick, b) {
+					Score.ok(Nat.max(pick(m), m_rest))
+				} else { Score.inf }
+			} else { Score.inf }
+	}
+
+/// Multi-objective Pareto frontier scorers + fast-pruning staged scorer for Disp's optimizer.
+export Record.new("ParetoObjectives") {
+	L_resource : Scorer
+	L_predict : Scorer
+	L_sybil : Scorer
+	L_risk_x : Scorer
+	L_staged : Scorer
+}
+
+impl ParetoObjectives {
+	/// Build Pareto scorers combining weighted threat-ensemble integration and worst-case `adv_pool` attacks.
+	// lint-allow(require-export-annotation)
+	build := {caps, smoke_cegis, threat_ensemble, adv_pool} => {
+		let L_res := {b} => integrate_axis(caps, threat_ensemble, EpisodeMetrics.resource, b)
+		let L_pred := {b} => integrate_axis(caps, threat_ensemble, EpisodeMetrics.predict, b)
+		let L_syb := {b} => Score.add(
+			integrate_axis(caps, threat_ensemble, EpisodeMetrics.sybil, b),
+			max_attack_axis(caps, adv_pool, EpisodeMetrics.sybil, b)
+		)
+		let L_risk := {b} => Score.add(
+			integrate_axis(caps, threat_ensemble, EpisodeMetrics.risk_x, b),
+			max_attack_axis(caps, adv_pool, EpisodeMetrics.risk_x, b)
+		)
+		let L_full := Scorer.add(Scorer.add(L_res, L_pred), Scorer.add(L_syb, L_risk))
+
+		ParetoObjectives.new{
+			L_resource := L_res
+			L_predict := L_pred
+			L_sybil := L_syb
+			L_risk_x := L_risk
+			L_staged := Scorer.staged(
+				[{b} => integrate_axis(caps, smoke_cegis, EpisodeMetrics.risk_x, b), L_full],
+				Score.inf
+			)
+		}
+	}
+}
