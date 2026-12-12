@@ -6,7 +6,6 @@ open use "lib/surface.disp"
 open use "lib/nat.disp"
 open use "lib/option.disp"
 open use "lib/list.disp"
-open use "lib/early.disp"
 open use "lib/machine.disp"
 open use "lib/search/scorer.disp"
 open use "lib/search/evaluator_machine.disp"
@@ -101,17 +100,17 @@ let rec observe_metered : [St : Type_0, H : Type_0] -> {
 } -> Option(St * Nat) :=>
 	match evs {
 		[] => Some((st, 0))
-		[ev, ...tl] => Early.run({
-			(st1, cost1) <- Early.unwrap(Evaluator.machine(step_bits)(obs_fn(st), ev), None)
-			(st2, cost2) <- Early.unwrap(observe_metered(step_bits, obs_fn, st1, tl), None)
-			Eff.pure(Some((st2, Nat.add(cost1, cost2))))
-		})
+		[ev, ...tl] => {
+			let (st1, cost1) := Evaluator.machine(step_bits)(obs_fn(st), ev)?
+			let (st2, cost2) := observe_metered(step_bits, obs_fn, st1, tl)?
+			Some((st2, cost1 + cost2))
+		}
 	}
 
 let rec handles_within_cap : [H : Type_0] -> {hs : List(H), cap : Nat} -> Bool :=>
 	match hs {
 		[] => true
-		[h, ...tl] => le_nat(tree_size(h), cap) && handles_within_cap(tl, cap)
+		[h, ...tl] => le_nat(size_of(h), cap) && handles_within_cap(tl, cap)
 	}
 
 impl EvalEpisode {
@@ -122,21 +121,20 @@ impl EvalEpisode {
 		let (init_st, (obs_fn, (act_fn, _bid_ok))) := core
 		let (admit_fn, (_desc, (_to_wire, _esc_ok))) := br
 		let (pred_link, (locate_fn, (pred_price, pred_work))) := qs
-		Early.run({
-			let (st0, hs) := admit_all(admit_fn, init_st, ep.witnesses)
-			h_dflt <- Early.unwrap(if (hs == []) { None } else { Some(hs.head) }, None)
-			let wire_evs := ep.events.map({ev} =>
-				match ev {
-					SimPing(a, c, rtt, bw) => WireEvent.PingObs(nth_or(hs, a, h_dflt), nth_or(hs, c, h_dflt), rtt, bw)
-					SimMiss(p, q, hops) => WireEvent.DataMiss(nth_or(hs, p, h_dflt), q, hops)
-					SimQuote(p, svc, pr) => WireEvent.QuoteObs(nth_or(hs, p, h_dflt), svc, pr)
-					SimWork(p, tid, stk, ok) => WireEvent.WorkObs(nth_or(hs, p, h_dflt), tid, stk, ok)
-				}
-			)
-			(st, obs_steps) <- Early.unwrap(observe_metered(caps.step_bits, obs_fn, st0, wire_evs), None)
-			let mem_sz := tree_size(st)
-			_ <- Early.unless(le_nat(mem_sz, caps.mem_cap) && handles_within_cap(hs, caps.handle_cap), None)
-
+		let (st0, hs) := admit_all(admit_fn, init_st, ep.witnesses)
+		let h_dflt := List.first(hs)?
+		let wire_evs := ep.events.map({ev} =>
+			match ev {
+				SimPing(a, c, rtt, bw) => WireEvent.PingObs(nth_or(hs, a, h_dflt), nth_or(hs, c, h_dflt), rtt, bw)
+				SimMiss(p, q, hops) => WireEvent.DataMiss(nth_or(hs, p, h_dflt), q, hops)
+				SimQuote(p, svc, pr) => WireEvent.QuoteObs(nth_or(hs, p, h_dflt), svc, pr)
+				SimWork(p, tid, stk, ok) => WireEvent.WorkObs(nth_or(hs, p, h_dflt), tid, stk, ok)
+			}
+		)
+		let (st, obs_steps) := observe_metered(caps.step_bits, obs_fn, st0, wire_evs)?
+		let mem_sz := size_of(st)
+		let within_caps := le_nat(mem_sz, caps.mem_cap) && handles_within_cap(hs, caps.handle_cap)
+		if (within_caps) {
 			let ((ia, ib), true_lat) := ep.unseen_link
 			let (q_u, true_h_idx) := ep.unseen_query
 			let ((ip, svc), true_p) := ep.unseen_price
@@ -145,27 +143,19 @@ impl EvalEpisode {
 			let l_link := Dist.brier(pred_link(st, nth_or(hs, ia, h_dflt), nth_or(hs, ib, h_dflt)), true_lat)
 			let l_loc := Dist.brier(locate_fn(st, q_u), nth_or(hs, true_h_idx, h_dflt))
 			let l_price := Dist.brier(pred_price(st, nth_or(hs, ip, h_dflt), svc), true_p)
-			let l_work := Nat.mul(stk, Dist.brier(pred_work(st, nth_or(hs, iw, h_dflt), tid), true_ok))
+			let l_work := stk * Dist.brier(pred_work(st, nth_or(hs, iw, h_dflt), tid), true_ok)
 
 			let eff_fn := eff_rec.fst
 			let syb_hs := pick_handles(hs, ep.sybil_idxs, h_dflt)
 			let hon_hs := pick_handles(hs, ep.honest_idxs, h_dflt)
-			let sybil_loss := Nat.add(
-				Nat.sub(eff_fn(st, syb_hs), SCALE),
-				Nat.sub(Nat.mul(hon_hs.length, SCALE), eff_fn(st, hon_hs))
-			)
+			let sybil_loss := (eff_fn(st, syb_hs) - SCALE) + (hon_hs.length * SCALE - eff_fn(st, hon_hs))
 
 			let dec := act_fn(st, ep.goal)
 			let bad_hs := pick_handles(hs, ep.compromised_idxs, h_dflt)
 			let risk_x := if (dec.route == [] || all_in(dec.route, bad_hs)) { SCALE } else { 0 }
 
-			Eff.pure(Some(EpisodeMetrics.new(
-				Nat.add(mem_sz, obs_steps),
-				Nat.add(Nat.add(l_link, l_loc), Nat.add(l_price, l_work)),
-				sybil_loss,
-				risk_x
-			)))
-		})
+			Some(EpisodeMetrics.new(mem_sz + obs_steps, l_link + l_loc + l_price + l_work, sybil_loss, risk_x))
+		} else { None }
 	}
 }
 
@@ -174,7 +164,7 @@ let rec integrate_axis := {caps, eps, pick, b} =>
 		[] => Score.ok(0)
 		[ep, ...tl] =>
 			if let Some(m) = EvalEpisode.run(ep, caps, b) {
-				Score.add(Score.ok(Nat.mul(ep.prior_weight, pick(m))), integrate_axis(caps, tl, pick, b))
+				Score.add(Score.ok(ep.prior_weight * pick(m)), integrate_axis(caps, tl, pick, b))
 			} else { Score.inf }
 	}
 
