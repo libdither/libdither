@@ -1,4 +1,4 @@
-// Bounded probability & verified fixed-point arithmetic primitives (`SCALE`, `ProbAt`, `Prob`, `tree_size`).
+// Bounded probability & verified fixed-point arithmetic primitives (`SCALE`, `ProbAt`, `Prob`).
 // lint-allow-file(no-unused-field)
 
 open use "lib/surface.disp"
@@ -98,7 +98,3 @@ impl Prob {
 	one : Prob := SCALE
 }
 
-/// Structural tree footprint of any opaque value (meters RAM of black-box `State` and `Handle`).
-// lint-allow(no-tree-type)
-rec tree_size : {x : Tree} -> Nat :=>
-	triage(1, {u} => add_nat(tree_size(u), 1), {l, r} => add_nat(add_nat(tree_size(l), tree_size(r)), 1), x)
