@@ -136,3 +136,13 @@ test objs.L_predict(better_brain) = Score.ok(10)
 test objs.L_predict(baseline_brain) = Score.ok(250)
 test objs.L_risk_x(better_brain) = Score.ok(0)
 test objs.L_risk_x(baseline_brain) = Score.ok(20)
+test objs.L_resource(better_brain) = Score.ok(8)
+test objs.L_resource(baseline_brain) = Score.ok(8)
+test objs.L_sybil(better_brain) = Score.ok(0)
+test objs.L_staged(better_brain) = Score.ok(18)
+test objs.L_staged(baseline_brain) = Score.ok(278)
+test EvalEpisode.run(ep1, caps, better_brain) = Some(EpisodeMetrics.new(8, 10, 0, 0))
+test EvalEpisode.run(ep1, ResourceCaps.new(1, 16, 8), better_brain) = None
+let ep_no_peers := EvalEpisode.new(1, [], ep1.events, ep1.unseen_link, ep1.unseen_query, ep1.unseen_price,
+	ep1.unseen_work, ep1.sybil_idxs, ep1.honest_idxs, ep1.goal, ep1.compromised_idxs)
+test EvalEpisode.run(ep_no_peers, caps, better_brain) = None

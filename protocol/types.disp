@@ -11,11 +11,11 @@ open use "dist.disp"
 VerifiedBlob : {V : Type_0} -> Type_0 :=> Record {
 	val : V
 	digest : Nat
-	hash_ok : Eq(tree_size(val), digest)
+	hash_ok : Eq(size_of(val), digest)
 }
 
 impl VerifiedBlob {
-	new : [V : Type_0] -> {val : V, digest : Nat, hash_ok : Eq(tree_size(val), digest)} -> VerifiedBlob(V) :=>
+	new : [V : Type_0] -> {val : V, digest : Nat, hash_ok : Eq(size_of(val), digest)} -> VerifiedBlob(V) :=>
 		(val, (digest, hash_ok))
 }
 
