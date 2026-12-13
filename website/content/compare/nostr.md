@@ -4,7 +4,7 @@ projectSlug: "nostr"
 projectName: "Nostr"
 kind: "signed events over relays"
 status: "live, ~900 relays (2023)"
-weight: 34
+weight: 35
 ---
 
 ## What it is

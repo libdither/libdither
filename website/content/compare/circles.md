@@ -4,7 +4,7 @@ projectSlug: "circles"
 projectName: "Circles"
 kind: "trust-graph personal currencies"
 status: "v2 live on Gnosis Chain"
-weight: 36
+weight: 37
 ---
 
 ## What it is

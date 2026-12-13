@@ -4,7 +4,7 @@ projectSlug: "matrix"
 projectName: "Matrix"
 kind: "federated chat servers"
 status: "live, 25+ countries deploying"
-weight: 33
+weight: 34
 ---
 
 ## What it is

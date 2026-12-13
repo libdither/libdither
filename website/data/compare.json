@@ -557,7 +557,7 @@
       "url": "/compare/nostr/",
       "docsUrl": "/docs/comparisons.html#nostr",
       "sourceFile": "research/awesome-protocols/nostr.md",
-      "familyIndex": 33,
+      "familyIndex": 34,
       "avg": 62,
       "scores": {
         "D1": {
@@ -1379,7 +1379,7 @@
       "url": "/compare/ethereum/",
       "docsUrl": "/docs/comparisons.html#ethereum",
       "sourceFile": "research/awesome-protocols/ethereum.md",
-      "familyIndex": 37,
+      "familyIndex": 38,
       "avg": 56,
       "scores": {
         "D1": {
@@ -1723,7 +1723,7 @@
       "url": "/compare/circles/",
       "docsUrl": "/docs/comparisons.html#circles",
       "sourceFile": "research/awesome-protocols/circles.md",
-      "familyIndex": 35,
+      "familyIndex": 36,
       "avg": 53,
       "scores": {
         "D1": {
@@ -2100,7 +2100,7 @@
       "url": "/compare/radicle/",
       "docsUrl": "/docs/comparisons.html#radicle",
       "sourceFile": "research/awesome-protocols/radicle.md",
-      "familyIndex": 24,
+      "familyIndex": 25,
       "avg": 52,
       "scores": {
         "D1": {
@@ -2264,7 +2264,7 @@
       "url": "/compare/briar/",
       "docsUrl": "/docs/comparisons.html#briar",
       "sourceFile": "research/awesome-protocols/briar.md",
-      "familyIndex": 26,
+      "familyIndex": 27,
       "avg": 52,
       "scores": {
         "D1": {
@@ -2430,7 +2430,7 @@
       "url": "/compare/simplex/",
       "docsUrl": "/docs/comparisons.html#simplex",
       "sourceFile": "research/awesome-protocols/simplex.md",
-      "familyIndex": 27,
+      "familyIndex": 28,
       "avg": 52,
       "scores": {
         "D1": {
@@ -2591,7 +2591,7 @@
       "url": "/compare/retroshare/",
       "docsUrl": "/docs/comparisons.html#retroshare",
       "sourceFile": "research/awesome-protocols/retroshare.md",
-      "familyIndex": 30,
+      "familyIndex": 31,
       "avg": 51,
       "scores": {
         "D1": {
@@ -2756,7 +2756,7 @@
       "url": "/compare/atproto/",
       "docsUrl": "/docs/comparisons.html#at-protocol",
       "sourceFile": "research/awesome-protocols/atproto.md",
-      "familyIndex": 31,
+      "familyIndex": 32,
       "avg": 51,
       "scores": {
         "D1": {
@@ -2910,7 +2910,7 @@
       "url": "/compare/matrix/",
       "docsUrl": "/docs/comparisons.html#matrix",
       "sourceFile": "research/awesome-protocols/matrix.md",
-      "familyIndex": 32,
+      "familyIndex": 33,
       "avg": 51,
       "scores": {
         "D1": {
@@ -3400,7 +3400,7 @@
       "url": "/compare/session/",
       "docsUrl": "/docs/comparisons.html#session",
       "sourceFile": "research/awesome-protocols/session.md",
-      "familyIndex": 28,
+      "familyIndex": 29,
       "avg": 46,
       "scores": {
         "D1": {
@@ -3565,7 +3565,7 @@
       "url": "/compare/monero/",
       "docsUrl": "/docs/comparisons.html#monero",
       "sourceFile": "research/awesome-protocols/monero.md",
-      "familyIndex": 36,
+      "familyIndex": 37,
       "avg": 45,
       "scores": {
         "D1": {
@@ -3880,6 +3880,154 @@
         "<strong>Lessons on what not to copy.</strong> (1) A scarce, sellable identity hierarchy turns governance into whoever bought the most address space, and the founders and early investors start with a majority. (2) Self-hosting UX loses to a free hosted default, and once most users are hosted, &quot;your own server&quot; becomes one company&#x27;s data center. Dither&#x27;s market has to make running your own node, or paying many independent hosts, the <em>easier</em> path, or it will drift the same way. (3) Defaults that point at one domain become the real root no matter what the protocol allows."
       ],
       "honesty": "Urbit has run on the open internet for years (the explorer&#x27;s identity data starts in <a href=\"https://network-explorer-api.arvo.network/get-aggregate-status?nodeType=planet\">late 2018</a>): real users, a working messenger, app distribution over its own network, an identity system people paid for, and a governance process that has actually replaced a board. Dither has a routing simulator and design docs. But Urbit&#x27;s own numbers show the cost of its choices: about 1,300 planets online on the reference date, a few dozen galaxies holding up discovery, defaults pointed at one domain, and onboarding through one company&#x27;s hosting. Its deterministic personal-computer core is a real achievement worth learning from. Its scarce hierarchical identity and default hosting show what happens when anti-capture is left to the market for address space.",
+      "hasNotes": true,
+      "paretoLayer": 0
+    },
+    {
+      "slug": "goblins",
+      "name": "Spritely Goblins",
+      "kind": "distributed app framework",
+      "status": "0.18.0 for Guile, experimental network protocol",
+      "anchor": "spritely-goblins",
+      "url": "/compare/goblins/",
+      "docsUrl": "/docs/comparisons.html#spritely-goblins",
+      "sourceFile": "research/awesome-protocols/goblins.md",
+      "familyIndex": 24,
+      "avg": 41,
+      "scores": {
+        "D1": {
+          "dots": [
+            "0",
+            "0.5",
+            "0.5"
+          ],
+          "vals": [
+            "0",
+            "½(known objects)",
+            "½(self-hosted actors)"
+          ],
+          "pct": 32,
+          "how": "direct references",
+          "why": "a shared reference locates a known object and pipelining cuts round trips. Peers can host their own objects, but Goblins does no latency-based placement or load balancing",
+          "prov": false,
+          "ahead": false,
+          "tip": "Spritely Goblins · D1 Speed & scale: 32% (direct references) — latency/bandwidth-aware routing & placement (35%): not met; low-round-trip lookup (35%): half (known objects); capacity scales with users (30%): half (self-hosted actors). a shared reference locates a known object and pipelining cuts round trips. Peers can host their own objects, but Goblins does no latency-based placement or load balancing"
+        },
+        "D2": {
+          "dots": [
+            "0.5",
+            "0.5",
+            "0.5"
+          ],
+          "vals": [
+            "½(opt-in Tor)",
+            "½(relay can read)",
+            "½(per-reference transport)"
+          ],
+          "pct": 50,
+          "how": "Tor or direct TLS",
+          "why": "apps choose a transport when sharing a reference. Tor hides endpoints, direct TLS exposes addresses, and the optional 0.18.0 relay can read calls",
+          "prov": false,
+          "ahead": false,
+          "tip": "Spritely Goblins · D2 Adaptive privacy: 50% (Tor or direct TLS) — hides who talks to whom (35%): half (opt-in Tor); hides what you fetch or look up (35%): half (relay can read); tunable dial per app or trust boundary (30%): half (per-reference transport). apps choose a transport when sharing a reference. Tor hides endpoints, direct TLS exposes addresses, and the optional 0.18.0 relay can read calls"
+        },
+        "D3": {
+          "dots": [
+            "1",
+            "0",
+            "1"
+          ],
+          "vals": [
+            "1",
+            "0",
+            "1"
+          ],
+          "pct": 70,
+          "how": "actors + subscriptions",
+          "why": "clients can subscribe to updates and call remote actors without copying the archive. Saving an actor to disk lets its host restart, but calls need a live host",
+          "prov": false,
+          "ahead": false,
+          "tip": "Spritely Goblins · D3 Apps & light clients: 70% (actors + subscriptions) — general mutable apps with live updates (40%): met; async offline reachability (30%): not met; light devices hold only their share (30%): met. clients can subscribe to updates and call remote actors without copying the archive. Saving an actor to disk lets its host restart, but calls need a live host"
+        },
+        "D4": {
+          "dots": [
+            "0",
+            "0",
+            "0"
+          ],
+          "vals": [
+            "0",
+            "0",
+            "0"
+          ],
+          "pct": 0,
+          "how": "access control",
+          "why": "capabilities limit who can call an object. A caller gets no built-in content hash, verifiable history or proof of a remote result, and running untrusted code needs a separate sandbox",
+          "prov": false,
+          "ahead": false,
+          "tip": "Spritely Goblins · D4 Verification: 0% (access control) — static content checks itself (35%): not met; mutable state & history verify locally (35%): not met; untrusted code & delegated work are verifiable (30%): not met. capabilities limit who can call an object. A caller gets no built-in content hash, verifiable history or proof of a remote result, and running untrusted code needs a separate sandbox"
+        },
+        "D5": {
+          "dots": [
+            "0",
+            "1",
+            "0.5",
+            "0"
+          ],
+          "vals": [
+            "0",
+            "1",
+            "½(peer introductions)",
+            "0"
+          ],
+          "pct": 38,
+          "how": "shared references",
+          "why": "groups can run privately and introduce peers by passing references. Apps handle merging histories, paying hosts and bridging to other protocols",
+          "prov": false,
+          "ahead": false,
+          "tip": "Spritely Goblins · D5 Coordination pressure: 38% (shared references) — in-protocol mutual resource pressure (35%): not met; local-first mutualism (25%): met; gradual, reversible merging (25%): half (peer introductions); bridging / transition ramp (15%): not met. groups can run privately and introduce peers by passing references. Apps handle merging histories, paying hosts and bridging to other protocols"
+        },
+        "D6": {
+          "dots": [
+            "1",
+            "0.5",
+            "0",
+            "0.5"
+          ],
+          "vals": [
+            "1",
+            "½(explicit grants)",
+            "0",
+            "½(local state only)"
+          ],
+          "pct": 55,
+          "how": "object capabilities",
+          "why": "peers need no central directory. Extra identities confer no extra permissions, but one host can control a shared object. Apps set group rules and users can export only the state they hold",
+          "prov": false,
+          "ahead": false,
+          "tip": "Spritely Goblins · D6 Anti-capture: 55% (object capabilities) — no structural chokepoint (30%): met; Sybil & concentration resistance (30%): half (explicit grants); collective moderation & governance (20%): not met; cheap exit & survivable forks (20%): half (local state only). peers need no central directory. Extra identities confer no extra permissions, but one host can control a shared object. Apps set group rules and users can export only the state they hold"
+        }
+      },
+      "issues": [
+        "<strong>The host can go offline.</strong> <a href=\"https://files.spritely.institute/docs/guile-goblins/0.18.0/Persistence.html\">Persistence</a> lets your laptop restore the notebook after a restart. If it holds the only copy, your friend has to wait for it to come back online.",
+        "<strong>The host can give a wrong answer.</strong> Your friend can ask for all comments by a particular author. The reference alone gives them no way to check whether the host ran the search correctly or left out a result.",
+        "<strong>Privacy depends on the connection.</strong> Apps can expose an object through a <a href=\"https://files.spritely.institute/docs/guile-goblins/0.18.0/Tor-Onion-Services.html\">Tor onion service</a> or use <a href=\"https://files.spritely.institute/docs/guile-goblins/0.18.0/TCP-_002b-TLS.html\">direct TLS</a>, which exposes peer addresses. With <a href=\"https://files.spritely.institute/docs/guile-goblins/0.18.0/Prelay.html\">Prelay</a>, the optional relay in Goblins 0.18.0, the relay operator can read and change messages."
+      ],
+      "issuesPlain": [
+        "The host can go offline. Persistence lets your laptop restore the notebook after a restart. If it holds the only copy, your friend has to wait for it to come back online.",
+        "The host can give a wrong answer. Your friend can ask for all comments by a particular author. The reference alone gives them no way to check whether the host ran the search correctly or left out a result.",
+        "Privacy depends on the connection. Apps can expose an object through a Tor onion service or use direct TLS, which exposes peer addresses. With Prelay, the optional relay in Goblins 0.18.0, the relay operator can read and change messages."
+      ],
+      "approach": [
+        "Dither&#x27;s proposed <a href=\"/docs/stack/03-market.html\">resource market</a> would pay other peers to hold copies and serve them while the author is offline.",
+        "Dither&#x27;s design lets the reader <a href=\"/docs/stack/01-agent.html#certainty-has-a-price-list\">check delegated work</a>, for example by asking independent peers to repeat a search on the same snapshot.",
+        "Dither aims to let each app set <a href=\"/docs/dither/02-routing.html\">privacy and latency targets</a> for its traffic. The routing design still leaks some information about a peer&#x27;s location."
+      ],
+      "learn": [
+        "<strong>Make limited access easy to share.</strong> A <a href=\"https://files.spritely.institute/docs/guile-goblins/0.18.0/Facet.html\">facet</a> wraps an object and exposes just the operations the recipient needs. A search worker could get read access to one snapshot and a place to send results.",
+        "<strong>Send dependent requests together.</strong> With <a href=\"https://files.spritely.institute/docs/guile-goblins/0.18.0/Promise-pipelining.html\">promise pipelining</a>, a client can ask a peer to open a notebook and immediately ask the returned object for its first page. That saves a network round trip when the peer can handle both requests."
+      ],
+      "honesty": "This scores <a href=\"https://files.spritely.institute/docs/guile-goblins/0.18.0/\">Guile Goblins 0.18.0</a>, which ships distributed objects and <a href=\"https://files.spritely.institute/docs/guile-goblins/0.18.0/Pubsub.html\">live subscriptions</a>. Spritely announced <a href=\"https://spritely.institute/news/end-to-end-encrypted-relays-for-ocapn.html\">end-to-end encrypted relays</a> for a later release. Its separate <a href=\"https://spritely.institute/news/mandy-activitypub-on-goblins.html\">ActivityPub prototype</a> handles HTTP requests but leaves federation for future work. Dither&#x27;s storage market and checks on delegated searches are still design proposals.",
       "hasNotes": true,
       "paretoLayer": 0
     },
@@ -4544,7 +4692,7 @@
       "url": "/compare/worldcoin/",
       "docsUrl": "/docs/comparisons.html#worldcoin",
       "sourceFile": "research/awesome-protocols/worldcoin.md",
-      "familyIndex": 38,
+      "familyIndex": 39,
       "avg": 45,
       "scores": {
         "D1": {
@@ -5192,7 +5340,7 @@
       "url": "/compare/cwtch/",
       "docsUrl": "/docs/comparisons.html#cwtch",
       "sourceFile": "research/awesome-protocols/cwtch.md",
-      "familyIndex": 29,
+      "familyIndex": 30,
       "avg": 42,
       "scores": {
         "D1": {
@@ -5356,7 +5504,7 @@
       "url": "/compare/activitypub/",
       "docsUrl": "/docs/comparisons.html#activitypub",
       "sourceFile": "research/awesome-protocols/activitypub.md",
-      "familyIndex": 34,
+      "familyIndex": 35,
       "avg": 42,
       "scores": {
         "D1": {
@@ -6323,7 +6471,7 @@
       "url": "/compare/quiet/",
       "docsUrl": "/docs/comparisons.html#quiet",
       "sourceFile": "research/awesome-protocols/quiet.md",
-      "familyIndex": 25,
+      "familyIndex": 26,
       "avg": 33,
       "scores": {
         "D1": {
@@ -7182,6 +7330,16 @@
           "Deterministic per-ship event log + snapshots (Arvo on Nock)",
           "Address-space sales; Tlon-subsidized hosting",
           "Nock 4K combinator VM (trusted C jets)"
+        ]
+      },
+      {
+        "name": "Spritely Goblins",
+        "cells": [
+          "OCapN CapTP over Tor onion services, TCP + TLS or other transports",
+          "Transport-specific peer IDs and object capabilities",
+          "Local transactions within one event loop, asynchronous messages between loops, optional persistence",
+          "No built-in resource incentives",
+          "Access control only, remote results require separate checks"
         ]
       },
       {

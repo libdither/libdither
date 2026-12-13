@@ -4,7 +4,7 @@ projectSlug: "radicle"
 projectName: "Radicle"
 kind: "P2P Git code forge"
 status: "live, transport fix pending"
-weight: 25
+weight: 26
 ---
 
 ## What it is

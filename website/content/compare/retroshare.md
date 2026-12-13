@@ -4,7 +4,7 @@ projectSlug: "retroshare"
 projectName: "RetroShare"
 kind: "friend-to-friend darknet"
 status: "active, no release since 2023"
-weight: 31
+weight: 32
 ---
 
 ## What it is

@@ -4,7 +4,7 @@ projectSlug: "briar"
 projectName: "Briar"
 kind: "friend-to-friend messenger"
 status: "shipped, now maintenance-only"
-weight: 27
+weight: 28
 ---
 
 ## What it is

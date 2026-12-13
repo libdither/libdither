@@ -4,7 +4,7 @@ projectSlug: "ethereum"
 projectName: "Ethereum"
 kind: "global smart-contract chain"
 status: "live since 2015"
-weight: 38
+weight: 39
 ---
 
 ## What it is

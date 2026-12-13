@@ -4,7 +4,7 @@ projectSlug: "simplex"
 projectName: "SimpleX"
 kind: "identifier-free relay messaging"
 status: "~480k monthly users"
-weight: 28
+weight: 29
 ---
 
 ## What it is
