@@ -22,8 +22,6 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import net from 'node:net';
-import crypto from 'node:crypto';
 import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -115,51 +113,48 @@ function startStaticServer(publicDir) {
   });
 }
 
-// Minimal RFC 6455 WebSocket client for Chrome DevTools Protocol (works in Node 18+, zero deps).
+// Chrome's debugging pipe uses NUL-delimited JSON on file descriptors 3 and 4.
+// Request our own tab so readiness means we have a working page session.
 class CDPClient {
-  constructor(wsUrl) {
-    this.wsUrl = wsUrl;
+  constructor(proc) {
     this.id = 0;
     this.pending = new Map();
     this.listeners = new Map();
-    this.buf = Buffer.alloc(0);
-    this.chunks = [];
+    this.input = proc.stdio[3];
+    const output = proc.stdio[4];
+    let buffer = '';
+    output.setEncoding('utf8');
+    output.on('data', (chunk) => {
+      const messages = (buffer + chunk).split('\0');
+      buffer = messages.pop();
+      for (const message of messages) {
+        const msg = JSON.parse(message);
+        if (this.pending.has(msg.id)) {
+          const { resolve, reject } = this.pending.get(msg.id);
+          this.pending.delete(msg.id);
+          if (msg.error) reject(new Error(msg.error.message));
+          else resolve(msg.result);
+        } else if (msg.sessionId === this.sessionId) {
+          for (const cb of this.listeners.get(msg.method) || []) cb(msg.params);
+        }
+      }
+    });
+    this.input.on('error', (err) => this.fail(err));
+    output.on('error', (err) => this.fail(err));
+    output.on('end', () => this.fail(new Error('Chrome closed the debugging pipe')));
+    proc.once('error', (err) => this.fail(err));
   }
 
-  connect() {
-    return new Promise((resolve, reject) => {
-      const u = new URL(this.wsUrl);
-      const key = crypto.randomBytes(16).toString('base64');
-      const sock = net.connect(Number(u.port), u.hostname, () => {
-        sock.write(
-          `GET ${u.pathname}${u.search} HTTP/1.1\r\n` +
-          `Host: ${u.host}\r\n` +
-          `Upgrade: websocket\r\n` +
-          `Connection: Upgrade\r\n` +
-          `Sec-WebSocket-Key: ${key}\r\n` +
-          `Sec-WebSocket-Version: 13\r\n\r\n`
-        );
-      });
-      this.sock = sock;
-      let upgraded = false;
-      sock.on('error', reject);
-      sock.on('data', (chunk) => {
-        this.buf = Buffer.concat([this.buf, chunk]);
-        if (!upgraded) {
-          const idx = this.buf.indexOf('\r\n\r\n');
-          if (idx === -1) return;
-          const header = this.buf.slice(0, idx).toString('utf8');
-          if (!header.includes('101')) {
-            reject(new Error('WebSocket upgrade failed: ' + header.split('\r\n')[0]));
-            return;
-          }
-          this.buf = this.buf.slice(idx + 4);
-          upgraded = true;
-          resolve();
-        }
-        this._drain();
-      });
-    });
+  fail(err) {
+    this.error ??= err;
+    for (const request of this.pending.values()) request.reject(this.error);
+    this.pending.clear();
+  }
+
+  async connect() {
+    const { targetId } = await this.send('Target.createTarget', { url: 'about:blank' });
+    const { sessionId } = await this.send('Target.attachToTarget', { targetId, flatten: true });
+    this.sessionId = sessionId;
   }
 
   on(method, cb) {
@@ -167,112 +162,14 @@ class CDPClient {
     this.listeners.get(method).push(cb);
   }
 
-  _drain() {
-    while (this.buf.length >= 2) {
-      const b0 = this.buf[0];
-      const b1 = this.buf[1];
-      const fin = (b0 & 0x80) !== 0;
-      const opcode = b0 & 0x0f;
-      const masked = (b1 & 0x80) !== 0;
-      let len = b1 & 0x7f;
-      let off = 2;
-      if (len === 126) {
-        if (this.buf.length < 4) return;
-        len = this.buf.readUInt16BE(2);
-        off = 4;
-      } else if (len === 127) {
-        if (this.buf.length < 10) return;
-        len = Number(this.buf.readBigUInt64BE(2));
-        off = 10;
-      }
-      const maskLen = masked ? 4 : 0;
-      if (this.buf.length < off + maskLen + len) return;
-      const payload = this.buf.slice(off + maskLen, off + maskLen + len);
-      if (masked) {
-        const mask = this.buf.slice(off, off + 4);
-        for (let i = 0; i < payload.length; i++) payload[i] ^= mask[i & 3];
-      }
-      this.buf = this.buf.slice(off + maskLen + len);
-
-      if (opcode === 0x8) {
-        this.sock.end();
-        return;
-      }
-      if (opcode === 0x9) {
-        this._sendFrame(0xA, payload);
-        continue;
-      }
-      if (opcode === 0x1 || opcode === 0x0) {
-        this.chunks.push(payload);
-        if (fin) {
-          const text = Buffer.concat(this.chunks).toString('utf8');
-          this.chunks = [];
-          const msg = JSON.parse(text);
-          if (msg.id && this.pending.has(msg.id)) {
-            const p = this.pending.get(msg.id);
-            this.pending.delete(msg.id);
-            if (msg.error) p.reject(new Error(msg.error.message));
-            else p.resolve(msg.result);
-          } else if (msg.method) {
-            const cbs = this.listeners.get(msg.method);
-            if (cbs) cbs.forEach((cb) => cb(msg.params));
-          }
-        }
-      }
-    }
-  }
-
-  _sendFrame(opcode, payloadBuf) {
-    const mask = crypto.randomBytes(4);
-    const len = payloadBuf.length;
-    let hdr;
-    if (len < 126) {
-      hdr = Buffer.alloc(6);
-      hdr[0] = 0x80 | opcode;
-      hdr[1] = 0x80 | len;
-      mask.copy(hdr, 2);
-    } else if (len < 65536) {
-      hdr = Buffer.alloc(8);
-      hdr[0] = 0x80 | opcode;
-      hdr[1] = 0x80 | 126;
-      hdr.writeUInt16BE(len, 2);
-      mask.copy(hdr, 4);
-    } else {
-      hdr = Buffer.alloc(14);
-      hdr[0] = 0x80 | opcode;
-      hdr[1] = 0x80 | 127;
-      hdr.writeBigUInt64BE(BigInt(len), 2);
-      mask.copy(hdr, 10);
-    }
-    const masked = Buffer.alloc(len);
-    for (let i = 0; i < len; i++) masked[i] = payloadBuf[i] ^ mask[i & 3];
-    this.sock.write(Buffer.concat([hdr, masked]));
-  }
-
   send(method, params = {}) {
+    if (this.error) return Promise.reject(this.error);
     const id = ++this.id;
     return new Promise((resolve, reject) => {
       this.pending.set(id, { resolve, reject });
-      this._sendFrame(0x1, Buffer.from(JSON.stringify({ id, method, params }), 'utf8'));
+      this.input.write(JSON.stringify({ id, method, params, sessionId: this.sessionId }) + '\0');
     });
   }
-
-  close() {
-    try { this.sock.end(); } catch {}
-  }
-}
-
-function httpGetJson(url) {
-  return new Promise((resolve, reject) => {
-    http.get(url, (res) => {
-      let body = '';
-      res.setEncoding('utf8');
-      res.on('data', (chunk) => { body += chunk; });
-      res.on('end', () => {
-        try { resolve(JSON.parse(body)); } catch (err) { reject(err); }
-      });
-    }).on('error', reject);
-  });
 }
 
 async function launchChrome(chromeBin) {
@@ -287,49 +184,38 @@ async function launchChrome(chromeBin) {
     '--disable-dev-shm-usage',
     '--disable-background-timer-throttling',
     '--disable-renderer-backgrounding',
-    '--remote-debugging-port=0',
+    '--no-first-run',
+    '--no-default-browser-check',
+    '--disable-background-networking',
+    '--remote-debugging-pipe',
+    '--no-startup-window',
     `--user-data-dir=${userDataDir}`,
     '--window-size=1280,800',
-    'about:blank',
-  ], { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TMPDIR: tmpBase } });
+  ], { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'], env: { ...process.env, TMPDIR: tmpBase } });
 
-  const wsUrl = await new Promise((resolve, reject) => {
-    let stderr = '';
-    const timer = setTimeout(() => reject(new Error(`Timed out waiting for Chrome DevTools:\n${stderr}`)), 15000);
-    proc.stderr.on('data', (d) => {
-      stderr += d.toString();
-      const m = stderr.match(/DevTools listening on (ws:\/\/[^\s]+)/);
-      if (m) {
-        clearTimeout(timer);
-        resolve(m[1]);
-      }
-    });
-    proc.once('exit', (code) => {
-      clearTimeout(timer);
-      reject(new Error(`Chrome exited early (${code}):\n${stderr}`));
-    });
-  });
-
-  const port = new URL(wsUrl).port;
-  const targets = await httpGetJson(`http://127.0.0.1:${port}/json/list`);
-  const pageTarget = targets.find((t) => t.type === 'page');
-  if (!pageTarget) throw new Error('No page target found in Chromium');
-  const cdp = new CDPClient(pageTarget.webSocketDebuggerUrl);
-  await cdp.connect();
+  const cdp = new CDPClient(proc);
+  const closed = new Promise((resolve) => proc.once('close', resolve));
+  let stderr = '';
+  proc.stderr.setEncoding('utf8').on('data', (chunk) => { stderr = (stderr + chunk).slice(-4096); });
 
   async function close() {
-    cdp.close();
-    const exited = new Promise((r) => proc.once('exit', r));
     proc.kill('SIGTERM');
-    await Promise.race([
-      exited,
-      new Promise((r) => setTimeout(() => { try { proc.kill('SIGKILL'); } catch {} r(); }, 3000)),
-    ]);
-    await new Promise((r) => setTimeout(r, 80));
+    const kill = setTimeout(() => proc.kill('SIGKILL'), 3000);
+    await closed;
+    clearTimeout(kill);
     fs.rmSync(userDataDir, { recursive: true, force: true });
   }
 
-  return { cdp, close };
+  const timer = setTimeout(() => cdp.fail(new Error('Timed out attaching to Chrome')), 15000);
+  try {
+    await cdp.connect();
+    return { cdp, close };
+  } catch (err) {
+    await close();
+    throw new Error(`${err.message}:\n${stderr}`, { cause: err });
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function evalJs(cdp, expression) {
