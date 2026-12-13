@@ -28,7 +28,7 @@
       </div>
       {{- $defaultPicks := $data.defaultPicks | default (slice "nostr" "gnunet") -}}
       {{- $pickColors := slice "var(--c1)" "var(--c2)" -}}
-      <div class="wrap"><table class="matrix" id="matrix-table" data-compare-src="/compare/index.json" data-default-picks="{{ delimit $defaultPicks "," }}">
+      <div class="wrap"><table class="matrix" id="matrix-table" data-compare-src="/compare/index.json?v={{ sha256 (jsonify $data) }}" data-default-picks="{{ delimit $defaultPicks "," }}">
         <thead>
           <tr>
             <th class="name on" aria-sort="descending" data-tip-pareto="1">

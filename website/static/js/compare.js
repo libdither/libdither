@@ -1,6 +1,6 @@
 (function () {
-  var dataCache = null;
-  var dataPromise = null;
+  // Soft navigation can mount a newer matrix without reloading this script.
+  var dataBySrc = new Map();
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
@@ -9,26 +9,20 @@
   }
 
   function loadCompareData(src) {
-    if (dataCache) return Promise.resolve(dataCache);
-    if (dataPromise) return dataPromise;
+    src = src || '/compare/index.json';
+    if (dataBySrc.has(src)) return dataBySrc.get(src);
     var inlineEl = document.getElementById('compare-data');
-    if (inlineEl) {
-      dataCache = JSON.parse(inlineEl.textContent);
-      return Promise.resolve(dataCache);
-    }
-    dataPromise = fetch(src || '/compare/index.json', { credentials: 'same-origin' })
+    if (inlineEl) return Promise.resolve(JSON.parse(inlineEl.textContent));
+    var dataPromise = fetch(src, { credentials: 'same-origin' })
       .then(function (r) {
         if (!r.ok) throw new Error('compare data ' + r.status);
         return r.json();
       })
-      .then(function (d) {
-        dataCache = d;
-        return d;
-      })
       .catch(function (err) {
-        dataPromise = null;
+        dataBySrc.delete(src);
         throw err;
       });
+    dataBySrc.set(src, dataPromise);
     return dataPromise;
   }
 
@@ -77,8 +71,8 @@
     }
 
     function withState(fn) {
-      if (dataCache) {
-        fn(getState(dataCache));
+      if (state) {
+        fn(state);
         return;
       }
       loadCompareData(src).then(function (d) {
@@ -478,7 +472,7 @@
     }
 
     /* Warm JSON data politely after any page-switch animation settles */
-    if (!dataCache) {
+    if (!dataBySrc.has(src)) {
       var warmData = function () {
         if (signal && signal.aborted) return;
         if (document.documentElement.classList.contains('sr-animating')) {

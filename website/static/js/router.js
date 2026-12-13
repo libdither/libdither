@@ -571,7 +571,8 @@
       if (cur.indexOf('/docs/') !== 0) prefetch('/docs/dither.html');
       if (cur.indexOf('/compare/') !== 0) prefetch('/compare/');
       ['/css/home.css', '/css/compare.css', '/css/docs.css'].forEach(preloadStylesheet);
-      ['/js/docs.js', '/js/compare.js', '/js/score-tip.js', '/compare/index.json'].forEach(function (asset) {
+      // The matrix warms its own versioned data URL when mounted.
+      ['/js/docs.js', '/js/compare.js', '/js/score-tip.js'].forEach(function (asset) {
         fetch(asset, { credentials: 'same-origin' }).catch(function () {});
       });
     });

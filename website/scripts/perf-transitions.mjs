@@ -505,14 +505,35 @@ async function runViewportSuite(chromeBin, baseUrl, { name, viewport, cpuThrottl
 
     // Verify /compare/ interactive hydration after soft navigation (sort, toggle, score-tip, all rows)
     if (!viewport.mobile) {
+      // Simulate an open tab with the previous, unversioned project list cached.
+      await evalJs(cdp, `(async () => {
+        const previous = await window.DitherCompare.prefetch('/compare/index.json');
+        previous.projects = previous.projects.filter(p => p.slug !== 'goblins');
+      })()`);
       await evalJs(cdp, `(() => { document.querySelector('nav.top a[data-nav-item="compare"]').click(); return window.__waitTransitionDone('/compare/'); })()`);
       const compareCheck = await evalJs(cdp, `new Promise((resolve, reject) => {
         const t0 = performance.now();
+        const toggle = '#matrix-table [data-toggle="goblins"]';
+        const count = parseInt(document.querySelector('#matrix-table th.name .id').textContent, 10);
         function waitRows() {
-          const rows = document.querySelectorAll('#matrix-table tbody tr').length;
-          if (rows >= 40) return testControls(rows);
+          const rows = document.querySelectorAll('#matrix-table [data-toggle]').length;
+          if (rows === count && document.querySelector(toggle)) {
+            document.querySelector(toggle).click();
+            return waitSelected();
+          }
           if (performance.now() - t0 > 3000) return reject(new Error('Deferred rows did not finish hydrating: ' + rows));
           requestAnimationFrame(waitRows);
+        }
+        function waitSelected() {
+          const btn = document.querySelector(toggle);
+          if (!btn || document.querySelectorAll('#matrix-table [data-toggle]').length !== count) {
+            return reject(new Error('Selecting Goblins dropped a project from the matrix'));
+          }
+          if (btn.getAttribute('aria-pressed') === 'true' && document.querySelector('#compare-cards [data-remove="goblins"]')) {
+            return testControls(count);
+          }
+          if (performance.now() - t0 > 3000) return reject(new Error('Goblins selection did not update the card'));
+          requestAnimationFrame(waitSelected);
         }
         function testControls(initialRows) {
           const sortBtn = document.querySelector('#matrix-table th[data-tip-header="D1"] [data-sort="D1"]');
