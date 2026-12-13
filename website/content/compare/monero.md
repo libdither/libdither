@@ -4,7 +4,7 @@ projectSlug: "monero"
 projectName: "Monero"
 kind: "private digital cash"
 status: "live since 2014"
-weight: 37
+weight: 38
 ---
 
 ## What it is

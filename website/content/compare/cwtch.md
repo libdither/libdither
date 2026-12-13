@@ -4,7 +4,7 @@ projectSlug: "cwtch"
 projectName: "Cwtch"
 kind: "metadata-resistant group chat"
 status: "ships desktop & Android"
-weight: 30
+weight: 31
 ---
 
 ## What it is

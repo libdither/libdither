@@ -4,7 +4,7 @@ projectSlug: "session"
 projectName: "Session"
 kind: "onion-routed messenger"
 status: "live, millions of users"
-weight: 29
+weight: 30
 ---
 
 ## What it is

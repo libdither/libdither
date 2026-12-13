@@ -4,7 +4,7 @@ projectSlug: "worldcoin"
 projectName: "Worldcoin"
 kind: "biometric personhood registry"
 status: "live, ~18M Orb-verified"
-weight: 39
+weight: 40
 ---
 
 ## What it is

@@ -2,7 +2,7 @@
 
 A structured, primary-source comparison of decentralized, peer-to-peer, and privacy networks against the six axes Dither has to get right. See [`_AXES.md`](./_AXES.md) for the rubric, clauses, and where Dither stands in theory vs. today, and [`_SCORES.md`](./_SCORES.md) for the single-source-of-truth clause table.
 
-> **39-protocol primary-source survey (December 2026):** Covers routing & privacy overlays, storage & resource markets, local-first & agent-centric platforms, private messaging & darknets, and federated/economic/identity baselines. Every score is computed from [`_SCORES.md`](./_SCORES.md).
+> **40-protocol primary-source survey (December 2026):** Covers routing & privacy overlays, storage & resource markets, local-first & agent-centric platforms, private messaging & darknets, and federated/economic/identity baselines. Every score is computed from [`_SCORES.md`](./_SCORES.md).
 
 ## Master Scorecard
 
@@ -35,6 +35,7 @@ A structured, primary-source comparison of decentralized, peer-to-peer, and priv
 | [**Hypercore**](./hypercore.md) | ◐ 48% | ✗ 18% | **✅ 100%** | ✅ 85% | ◐ 25% | ◐ 60% | 56% |
 | [**Iroh**](./iroh.md) | ◐ 50% | ◐ 32% | **✅ 85%** | ◐ 52% | ◐ 45% | ◐ 35% | 50% |
 | [**Urbit**](./urbit.md) | ◐ 68% | ✗ 18% | **✅ 85%** | ◐ 50% | ✗ 8% | ◐ 35% | 44% |
+| [**Spritely Goblins**](./goblins.md) | ◐ 32% | ◐ 50% | ◐ 70% | ✗ 0% | ◐ 38% | ◐ 55% | 41% |
 | [**Radicle**](./radicle.md) | ◐ 32% | ◐ 32% | ◐ 65% | ◐ 70% | ◐ 52% | ◐ 60% | 52% |
 | [**Quiet**](./quiet.md) | ✗ 18% | ◐ 70% | ✗ 20% | ◐ 52% | ◐ 25% | ✗ 15% | 33% |
 | [**Briar**](./briar.md) | ◐ 35% | **✅ 85%** | ◐ 35% | ◐ 70% | ◐ 45% | ◐ 40% | 52% |

@@ -4,7 +4,7 @@ projectSlug: "activitypub"
 projectName: "ActivityPub"
 kind: "federated social servers"
 status: "W3C standard, ~1M monthly users"
-weight: 35
+weight: 36
 ---
 
 ## What it is
