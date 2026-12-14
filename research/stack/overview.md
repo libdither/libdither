@@ -37,7 +37,13 @@ There is one precedent for strangers cooperating at scale with nobody in charge,
 
 So that is the design: every institution in this book — the market, the money, the identity machinery, the governance — is a *shipped prior*, a good default with an explicit update path, not a claim of correctness. The network pays its participants to refine the priors against reality (that's the market), refines deliberately what evidence can't settle (that's governance), and keeps exit cheap so better-run networks can win (that's evolution, and it is load-bearing, not decorative).
 
-The walls from the descent, and where each one falls:
+## What should survive a change?
+
+Every layer chooses between alternatives. If a relay loses all traffic, who will find out when it gets better? If a member loses their income, how will the market learn what they still need?
+
+[Continuity under selection](continuity.md) proposes a common constraint on those choices. Specify what can lose and what the people affected must still be able to do. Then test whether they can actually do it before the change becomes irreversible. This applies to the rules for changing Dither itself.
+
+## Where each problem is addressed
 
 | The wall | Who handles it for you today | Where |
 |---|---|---|

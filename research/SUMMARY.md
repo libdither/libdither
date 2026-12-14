@@ -19,6 +19,7 @@
   - [Fractional Funding](./applications/fractional-funding.md)
 - [*The Decentralization Stack*](./stack/overview.md)
   - [*About These Docs*](./stack/ai-disclosure.md)
+  - [*Continuity under selection*](./stack/continuity.md)
   - [*1 · The Agent*](./stack/01-agent.md)
   - [*2 · Coupling*](./stack/02-coupling.md)
   - [*3 · The Market*](./stack/03-market.md)

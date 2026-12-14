@@ -279,6 +279,8 @@ Scale for signal: on the order of 30–100 resolvers, 100–300 questions with s
 
 ## 7. The viability envelope
 
+The proposed [continuity constraint](continuity.md) concerns the path between arrangements. Even if both endpoints satisfy V1–V5, a transition can close a participant's only way to respond. Test this separately for each affected group. The conjecture below makes no claim about continuity.
+
 The load-bearing problems from [Evolution](07-evolution.md) are now five inequalities. **The organism is viable iff:**
 
 ```

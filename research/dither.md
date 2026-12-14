@@ -22,6 +22,9 @@ See the [application document](applications.md) for outlines of various applicat
 # Core Design Tenets
 It seems helpful for projects to have guidelines to help aid design and collaboration. These are the ones I've chosen for now, as with everything, they are subject to change.
 
+**Proposed common constraint — [continuity under selection](stack/continuity.md)**
+ - When Dither replaces a program, provider or rule, what else does that decision take away? Give affected people time and means to adapt, carry useful work forward and influence the replacement. Test those promises before choosing the fastest or cheapest design.
+
 **Dither should be useful**
  - Dither is a project. Projects should be useful.
  - This one probably doesn't even need to be said, but it is always important while thinking about design, to keep in mind that you eventually want to create something useful.
