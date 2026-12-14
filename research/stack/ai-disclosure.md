@@ -2,7 +2,7 @@
 
 > This notice is itself AI-drafted. It seemed only fair.
 
-Every document in the Decentralization Stack section whose sidebar entry is *italicized* — which, at the moment, is all of them — was drafted by an AI collaborator (Anthropic's Claude), working from the human author's designs, critiques, and direction across many iterative sessions.
+Italics in the Decentralization Stack sidebar mark AI-drafted documents. Anthropic's Claude drafted the original chapters. OpenAI's Codex drafted [Continuity under selection](continuity.md) and the passages introducing it. Both worked from the human author's designs, critiques and direction.
 
 The division of labor, as accurately as we can state it: the **human** supplied the goals and tenets, the core ideas (the currency-as-local-shares intuition, the predictive-memory idea, the zone-merging crux, the protocols-as-priors reframe, among others), every architectural decision, the critiques that drove each rewrite, and the final call on what ships. The **AI** supplied synthesis, structure, formalization sketches, connections to existing literature, and most of the actual sentences, including the jokes.
 

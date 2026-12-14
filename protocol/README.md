@@ -2,6 +2,8 @@
 
 Kernel-verified foundation for Dither's protocol specification and multi-objective adversarial search, written in [Disp](https://github.com/libdither/disp).
 
+The proposed [continuity constraint](../research/stack/continuity.md) asks what participants can still do after a series of decisions. The current scorers evaluate individual episodes. To test continuity, follow the same participants across a change, including those who stop sending requests, and check whether they can still obtain service or switch providers within their budgets.
+
 ## Layout
 
 | File | Role |
