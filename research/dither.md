@@ -42,6 +42,8 @@ It seems helpful for projects to have guidelines to help aid design and collabor
 
 # Structure
 
+> **Historical draft:** The Core Process / Service Swarm layout below predates the current six-process log/view node architecture in [The Node as Software](stack/notes/node-as-software.md) and [The Decentralization Stack](stack/overview.md). It is kept here for context alongside the earlier routing and search notes.
+
 Following the first tenet of Dither, in the future the lines between these layers will blur and everything will be a module. However, the design of current operating systems don't easily allow for shared code and data, requiring a more formal structure. In the future this layered structure will be replaced with a more [flexible system](dither/structure.md).
 
 ## Core Process

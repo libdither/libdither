@@ -9,7 +9,7 @@
 
 | # | Layer | Project / doc | Maturity |
 |---|-------|---------------|----------|
-| 1 | Language & verification | [Disp](https://disp-lang.net) ([libdither/disp](https://github.com/libdither/disp)) | **Working prototype.** Kernel + elaboration stages 0–3 self-hosted; effects, erasure, optimizer pending. |
+| 1 | Language & verification | [Disp](https://disp-lang.net) ([libdither/disp](https://github.com/libdither/disp)) | **Self-hosted native compiler.** Zero-TS native compiler, Lean 4 / Rocq 9 compiled-tree kernel soundness proofs, algebraic IO/effects, pure-Disp SHA-256, and verified first-order/x86/recursive optimization flywheel; networking/sockets, async daemon runtime, asymmetric crypto, and general synthesis remain open. Initial kernel-verified Dither spec/scorer foundation lives in `protocol/`. |
 | 2 | Routing & data | Dither: DAR ([dither/02-routing.md](../dither/02-routing.md)), DTS, RHL, identity | **Detailed design (DAR) → sketches (DTS/RHL/identity).** No implementation; simulator work exists (`dither-sim`). |
 | 3 | Currency & incentives | [Money](04-money.md); [Math Core](mathematical-core.md) §4; routing incentives, [fractional funding](../applications/fractional-funding.md) | **Redesigned (draft).** Pool-equity shares + per-zone demurrage; egalitarian-attractor and δ-dial formalized; payments are consensus-number-1. Open: zone definition, the δ-floor / global baseline, the exchange-rate field, threat model. |
 | 4 | Data & compute trading | [dither/decentralized-data-ideas.md](../dither/decentralized-data-ideas.md) | **Research agenda only.** No protocol design. |
@@ -40,10 +40,9 @@ These interactions are the actual argument for building this as *one* stack rath
 ## What's missing — per layer
 
 ### Layer 1 — disp
-- Effects (`Eff` monad) and the erasure (`strip`) pass — needed before disp programs can do real I/O efficiently.
-- Self-hosted parser + module resolution (elaborator stages 4–5) — last host-trusted pieces.
-- Optimizer / synthesis engine (the long-term payoff; not on the critical path for the stack).
-- **Stack-specific gap:** serialization + content-addressed code distribution format, and any networking story at all. Nothing connects disp to Dither today beyond intent.
+- General systems-class codegen and open-ended synthesis (the current flywheel covers verified first-order/x86/recursive rewrites and representation swaps, not synthesizing whole distributed protocols from specs).
+- Native networking (TCP/UDP sockets, async event loop) and asymmetric cryptography (Ed25519, X25519/Noise, blind signatures/ZK; pure-Disp SHA-256 already exists).
+- **Stack-specific gap:** canonical wire/content-addressed code distribution, session-type transcript predicates, and wiring Disp protocol specs to a live network transport. An initial kernel-verified spec/scorer foundation now exists in `protocol/` (still to be moved off the retired TS runner onto native `bin/disp`).
 
 ### Layer 2 — routing & data
 - DAR implementation; incentive game theory unresolved (pricing/bargaining for relays).
@@ -86,7 +85,7 @@ Two observations drive the ordering:
 - Decide the identity and timestamping primitives' requirements (consumers: currency, markets, governance).
 
 ### Phase 1 — Independent kernels (months, parallelizable)
-- **disp:** land effects + erasure + stages 4–5 → a language someone can actually write a tool in. Then: content-addressed module distribution format.
+- **disp:** mature general codegen/synthesis; add a socket + crypto IO boundary (or bridge to a thin Rust host shell) and move `protocol/` onto native `bin/disp`.
 - **Routing:** revive `dither-sim`; validate routing coordinates + DAR relay selection in simulation; publish results. Implementation only after simulation says the design works.
 - **Truth machine:** build the centralized MVP (forecast publication, per-resolver retroactive scoring, skill rankings). Run the science impact-market pilot. Instrument it to study reflexivity and reference-belief gaming.
 - **Theory:** agent-based simulation of the reflexive governance loop; formalize or refute convergence.
