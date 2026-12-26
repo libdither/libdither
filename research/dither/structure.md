@@ -1,5 +1,7 @@
 # Structure
 
+> **Superseded draft:** This earlier Rust System Manager / Service Swarm outline has been superseded by the six-process log/view node architecture in [The Node as Software](../stack/notes/node-as-software.md) and [The Decentralization Stack](../stack/overview.md). It is kept for historical context alongside the earlier routing and search notes.
+
 This document outlines the major structure of Dither.
 
 ## System Manager

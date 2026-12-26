@@ -1,8 +1,8 @@
 {
   "meta": {
     "draft": true,
-    "todayCommit": "6f9663b9c60f",
-    "todayDate": "2026-12-01",
+    "todayCommit": "ac241ac49f20",
+    "todayDate": "2026-12-25",
     "todayNote": "routing sim + Noise TCP node"
   },
   "axes": [
@@ -387,10 +387,10 @@
         ],
         "pct": 0,
         "how": "designed",
-        "why": "design docs only in libdither (Disp language prototype is separate)",
+        "why": "design docs plus an initial kernel-verified Disp spec/scorer foundation in protocol/; no live verification yet",
         "prov": false,
         "ahead": false,
-        "tip": "Dither today · D4 Verification: 0% (designed) — static content checks itself (35%): not met; mutable state & history verify locally (35%): not met; untrusted code & delegated work are verifiable (30%): not met. design docs only in libdither (Disp language prototype is separate)"
+        "tip": "Dither today · D4 Verification: 0% (designed) — static content checks itself (35%): not met; mutable state & history verify locally (35%): not met; untrusted code & delegated work are verifiable (30%): not met. design docs plus an initial kernel-verified Disp spec/scorer foundation in protocol/; no live verification yet"
       },
       "D5": {
         "dots": [

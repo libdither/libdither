@@ -166,7 +166,7 @@ Weights: 35 · 35 · 30
 | Project | a | b | c | % | How | Why |
 |---|:-:|:-:|:-:|--:|---|---|
 | Dither (in theory) | 1 | 1 | 1 | 100 | DAG + Disp | immutable hash DAG, signed mutable links + gossip receipts, and Disp predicate/sampled/bisection verification ladder |
-| Dither (today) | 0 | 0 | 0 | 0 | designed | design docs only in libdither (Disp language prototype is separate) |
+| Dither (today) | 0 | 0 | 0 | 0 | designed | design docs plus an initial kernel-verified Disp spec/scorer foundation in protocol/; no live verification yet |
 | Tor | 0 | 0 | 0 | 0 | transport only | encrypted transport only; does not verify application data, state, or compute |
 | I2P | 0 | 0 | 0 | 0 | transport only | encrypted transport only; does not verify application data, state, or compute |
 | Nym | 0 | 0 | ½(loop probes) | 15 | monitored relaying | no data or state verification; relaying is checked by clients' own loop packets and a quorum-run network monitor that sets rewards, not by proofs |
